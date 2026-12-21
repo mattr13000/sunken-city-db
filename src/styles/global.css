@@ -1,0 +1,116 @@
+/* Base layout and shared element styles. Values come from tokens.css. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+body {
+	margin: 0;
+	background: var(--color-background);
+	color: var(--color-text);
+	font: var(--font-size-body) / 1.5 var(--font-body);
+}
+
+a {
+	color: var(--color-link);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.15;
+	margin: 0 0 var(--space-3);
+}
+
+h1 {
+	font-size: var(--font-size-title);
+}
+
+h2 {
+	font-size: var(--font-size-section);
+	margin-top: var(--space-8);
+}
+
+h3 {
+	font-size: var(--font-size-body);
+}
+
+.page {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: var(--space-6) max(var(--space-4), 4vw);
+}
+
+.muted {
+	color: var(--color-text-muted);
+}
+
+.scroll {
+	overflow-x: auto;
+}
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	gap: var(--space-3);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.card {
+	display: flex;
+	gap: var(--space-3);
+	padding: var(--space-3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+}
+
+.class-dot {
+	display: inline-block;
+	width: 0.7em;
+	height: 0.7em;
+	border-radius: 50%;
+	background: var(--class-color);
+	border: 1px solid var(--color-border);
+	margin-inline-end: var(--space-2);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th,
+td {
+	text-align: left;
+	vertical-align: top;
+	padding: var(--space-2) var(--space-3);
+	border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 40rem) {
+	.stack thead {
+		display: none;
+	}
+
+	.stack tr {
+		display: grid;
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.stack td {
+		border: 0;
+		padding: var(--space-1) 0;
+	}
+}

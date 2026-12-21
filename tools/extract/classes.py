@@ -1,0 +1,157 @@
+"""Build the playable class records from the map script and object data.
+
+The hero selection triggers (Trig_Select_<Attr>_Hero_Actions) are the source of truth:
+each branch names the hero unit, its talent shop items, its abilities and its
+specialization ability. Specializations are the levels of that ability, limited by its
+level count; its higher levels hold stale texts the game never reads.
+"""
+import re
+
+from objects import field
+
+ATTRIBUTES = {'Str': 'Strength', 'Agi': 'Agility', 'Int': 'Intelligence'}
+PAGE_BUTTON_ITEMS = {'I0MD', 'I0MC'}  # "Next Page" and "Previous Page" in the talent shop
+TALENTS_PER_PAGE_SLOTS = 10
+MAXIMUM_SPECIALIZATIONS = 3
+COLOR_CODE = re.compile(r'\|c[0-9a-fA-F]{8}|\|r')
+LEADING_BULLET = re.compile(r'^\s*(\|c[0-9a-fA-F]{8})?[\u2022\ufffd](\|r)?\s*')
+SPEC_INTRO = re.compile(r'^.*?switches between the different [^\n]*?Specializations(\|r)?\.\s*', re.S)
+
+
+def plain(text):
+    return COLOR_CODE.sub('', text or '')
+
+
+def clean(text):
+    return (text or '').replace('\r', '').replace('�', '•')
+
+
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+
+
+def _function_body(script, name):
+    match = re.search(r'function ' + re.escape(name) + r' takes.*?endfunction', script, re.S)
+    return match.group(0) if match else ''
+
+
+def find_hero_branches(script):
+    """Yield one dict per playable hero found in the three hero selection triggers."""
+    for short_attribute in ATTRIBUTES:
+        actions = _function_body(script, 'Trig_Select_%s_Hero_Actions' % short_attribute)
+        parts = re.split(r'if\((Trig_Select_%s_Hero_Func\w+C)\(\)\)then' % short_attribute, actions)
+        for condition, branch in zip(parts[1::2], parts[2::2]):
+            branch = branch.split('if(Trig_Select')[0]
+            if 'set udg_Talents_%s[1]' % short_attribute not in branch:
+                continue
+            unit_ids = re.findall(r"'(\w{4})'", _function_body(script, condition))
+            yield {
+                'attribute': ATTRIBUTES[short_attribute],
+                'unit_id': unit_ids[0],
+                'talents': _indexed_ids(branch, 'udg_Talents_' + short_attribute),
+                'abilities': _indexed_ids(branch, 'udg_Ability_' + short_attribute),
+                'spec_candidates': re.findall(r"BlzGetAbilityExtendedTooltip\('(\w{4})'", branch),
+            }
+
+
+def _indexed_ids(branch, variable):
+    pairs = re.findall(r"set %s\[(\d+)\]='(\w{4})'" % re.escape(variable), branch)
+    return [object_id for _, object_id in sorted(pairs, key=lambda pair: int(pair[0]))]
+
+
+def build_specializations(ability):
+    level_count = int(field(ability, 'alev') or MAXIMUM_SPECIALIZATIONS)
+    specializations = []
+    for level in range(1, min(level_count, MAXIMUM_SPECIALIZATIONS) + 1):
+        title = ability['fields'].get('atp1', {}).get(level)
+        if not title:
+            continue
+        name = plain(title).split(':')[-1].strip()
+        body = SPEC_INTRO.sub('', clean(ability['fields'].get('aub1', {}).get(level)))
+        lines = [LEADING_BULLET.sub('', line) for line in body.split('\n') if line.strip()]
+        if lines and plain(lines[0]).strip().rstrip(':').strip() == name:
+            lines = lines[1:]
+        specializations.append({
+            'name': name,
+            'mastery': [line for line in lines if 'Mastery' in line],
+            'effects': [line for line in lines if 'Mastery' not in line],
+        })
+    return specializations
+
+
+def _pick_spec_ability(candidates, abilities):
+    named = [ability_id for ability_id in candidates if plain(field(abilities[ability_id], 'anam')) == 'Specialization']
+    return named[0] if named else candidates[-1]
+
+
+def build_class(branch, objects, icon_index):
+    units, items, abilities = objects['units'], objects['items'], objects['abilities']
+    unit = units[branch['unit_id']]
+    spec_ability_id = _pick_spec_ability(branch['spec_candidates'], abilities)
+    name_with_color = field(unit, 'unam')
+    color = re.match(r'\|c[0-9a-fA-F]{2}([0-9a-fA-F]{6})', name_with_color)
+    return {
+        'id': slug(plain(name_with_color)),
+        'name': plain(name_with_color),
+        'color': '#' + color.group(1).lower() if color else None,
+        'hero': field(unit, 'upro'),
+        'attribute': branch['attribute'],
+        'unitId': branch['unit_id'],
+        'stats': _base_stats(unit),
+        'description': clean(field(unit, 'utub')),
+        'icon': icon_index.get(field(unit, 'uico'), -1),
+        'specIcon': icon_index.get(field(abilities[spec_ability_id], 'aart'), -1),
+        'specializations': build_specializations(abilities[spec_ability_id]),
+        'talents': _talents(branch['talents'], items, icon_index),
+        'abilities': [_ability(ability_id, abilities.get(ability_id), icon_index) for ability_id in branch['abilities']],
+    }
+
+
+def _base_stats(unit):
+    keys = {
+        'strength': 'ustr', 'agility': 'uagi', 'intelligence': 'uint',
+        'strengthPerLevel': 'ustp', 'agilityPerLevel': 'uagp', 'intelligencePerLevel': 'uinp',
+        'health': 'uhpm', 'mana': 'umpm', 'armor': 'udef', 'range': 'ua1r', 'attackCooldown': 'ua1c',
+    }
+    stats = {name: field(unit, field_id) for name, field_id in keys.items()}
+    return {name: round(value, 2) if isinstance(value, float) else value for name, value in stats.items()}
+
+
+def _talents(talent_ids, items, icon_index):
+    talents = []
+    for slot, talent_id in enumerate(talent_ids, 1):
+        if talent_id in PAGE_BUTTON_ITEMS:
+            continue
+        item = items.get(talent_id)
+        talents.append({
+            'id': talent_id,
+            'name': field(item, 'unam'),
+            'tooltip': clean(field(item, 'utub')),
+            'icon': icon_index.get(field(item, 'iico'), -1),
+            'page': 1 if slot <= TALENTS_PER_PAGE_SLOTS else 2,
+        })
+    return talents
+
+
+def _ability(ability_id, ability, icon_index):
+    title = (ability or {}).get('fields', {}).get('atp1', {}).get(1)
+    return {
+        'id': ability_id,
+        'name': plain(title or field(ability, 'anam') or ability_id).split(' [')[0].strip(),
+        'hotkey': field(ability, 'ahky') or None,
+        'tooltip': clean((ability or {}).get('fields', {}).get('aub1', {}).get(1)),
+        'icon': icon_index.get(field(ability, 'aart'), -1),
+    }
+
+
+def icon_paths(branches, objects):
+    """Every icon path used by the classes, in a stable order."""
+    units, items, abilities = objects['units'], objects['items'], objects['abilities']
+    paths = []
+    for branch in branches:
+        spec_ability = abilities[_pick_spec_ability(branch['spec_candidates'], abilities)]
+        paths.append(field(units[branch['unit_id']], 'uico'))
+        paths.append(field(spec_ability, 'aart'))
+        paths += [field(items.get(talent_id), 'iico') for talent_id in branch['talents']]
+        paths += [field(abilities.get(ability_id), 'aart') for ability_id in branch['abilities']]
+    return list(dict.fromkeys(path for path in paths if path))

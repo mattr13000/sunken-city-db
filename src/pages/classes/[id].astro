@@ -1,0 +1,184 @@
+---
+// One page per class: base stats, specializations with their Mastery effect, talents by shop page, abilities.
+import Icon from '../../components/Icon.astro';
+import Tooltip from '../../components/Tooltip.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { listClasses, talentsOnPage } from '../../lib/classes.js';
+
+export function getStaticPaths() {
+	return listClasses().map(heroClass => ({ params: { id: heroClass.id }, props: { heroClass } }));
+}
+
+const { heroClass } = Astro.props;
+const { stats } = heroClass;
+const talentPages = [1, 2].map(pageNumber => ({ pageNumber, talents: talentsOnPage(heroClass, pageNumber) }));
+const statRows = [
+	['Strength', `${stats.strength} (+${stats.strengthPerLevel}/level)`],
+	['Agility', `${stats.agility} (+${stats.agilityPerLevel}/level)`],
+	['Intelligence', `${stats.intelligence} (+${stats.intelligencePerLevel}/level)`],
+	['Health', stats.health],
+	['Mana', stats.mana],
+	['Armor', stats.armor],
+	['Attack range', stats.range],
+	['Attack cooldown', `${stats.attackCooldown} s`],
+];
+const specNames = heroClass.specializations.map(spec => spec.name).join(', ');
+const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: ${specNames} specializations, Mastery effects, talents and abilities.`;
+---
+
+<BaseLayout title={heroClass.name} description={description}>
+	<div class="class-header" style={`--class-color:${heroClass.color}`}>
+		<Icon index={heroClass.icon} size={72} label={heroClass.name} />
+		<div>
+			<h1><span class="class-dot" />{heroClass.name}</h1>
+			<p class="muted">{heroClass.hero} · {heroClass.attribute} hero</p>
+		</div>
+	</div>
+
+	<dl class="stats">
+		{
+			statRows.map(([label, value]) => (
+				<div>
+					<dt class="muted">{label}</dt>
+					<dd>{value ?? '–'}</dd>
+				</div>
+			))
+		}
+	</dl>
+	{heroClass.description && <Tooltip text={heroClass.description} />}
+
+	<h2>Specializations and Mastery</h2>
+	<ul class="card-grid">
+		{
+			heroClass.specializations.map(spec => (
+				<li class="card spec">
+					<h3>{spec.name}</h3>
+					{spec.mastery.map(line => (
+						<div>
+							<p class="mastery-label">Mastery</p>
+							<Tooltip text={line} />
+						</div>
+					))}
+					{spec.effects.length > 0 && <Tooltip text={spec.effects.join('\n')} />}
+				</li>
+			))
+		}
+	</ul>
+
+	<h2>Talents</h2>
+	<div class="talent-pages">
+		{
+			talentPages.map(({ pageNumber, talents }) => (
+				<section>
+					<h3 class="muted">Page {pageNumber}</h3>
+					<ul class="plain-list">
+						{talents.map(talent => (
+							<li class="entry">
+								<Icon index={talent.icon} label={talent.name} />
+								<div>
+									<strong>{talent.name}</strong>
+									<Tooltip text={talent.tooltip} />
+								</div>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+
+	<h2>Abilities</h2>
+	<ul class="plain-list">
+		{
+			heroClass.abilities.map(ability => (
+				<li class="entry">
+					<Icon index={ability.icon} label={ability.name} />
+					<div>
+						<strong>{ability.name}</strong>
+						{ability.hotkey && <kbd>{ability.hotkey}</kbd>}
+						{ability.tooltip ? (
+							<Tooltip text={ability.tooltip} />
+						) : (
+							<p class="muted">No tooltip in the map.</p>
+						)}
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>
+
+<style>
+	.class-header {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		margin-bottom: var(--space-4);
+	}
+
+	.class-header h1,
+	.class-header p {
+		margin: 0;
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		gap: var(--space-2) var(--space-4);
+		margin: 0 0 var(--space-4);
+	}
+
+	.stats dt {
+		font-size: var(--font-size-small);
+	}
+
+	.stats dd {
+		margin: 0;
+	}
+
+	.spec {
+		flex-direction: column;
+	}
+
+	.spec h3 {
+		margin: 0;
+	}
+
+	.mastery-label {
+		margin: 0 0 var(--space-1);
+		font-size: var(--font-size-small);
+		font-weight: 700;
+	}
+
+	.talent-pages {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+		gap: var(--space-6);
+	}
+
+	.plain-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.entry {
+		display: flex;
+		gap: var(--space-3);
+		padding-block: var(--space-3);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.entry strong {
+		display: inline-block;
+		margin-bottom: var(--space-1);
+	}
+
+	kbd {
+		margin-inline-start: var(--space-2);
+		padding: 0 var(--space-1);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		font-size: var(--font-size-small);
+	}
+</style>

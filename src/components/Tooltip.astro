@@ -1,0 +1,19 @@
+---
+// In-game tooltip text with its WC3 colour codes, on the dark surface the colours were made for.
+import { tooltipToHtml } from '../lib/tooltip.js';
+
+const { text } = Astro.props;
+---
+
+<div class="tooltip" set:html={tooltipToHtml(text)} />
+
+<style>
+	.tooltip {
+		background: var(--color-tooltip-background);
+		color: var(--color-tooltip-text);
+		border-radius: var(--radius);
+		padding: var(--space-2) var(--space-3);
+		font-size: var(--font-size-small);
+		line-height: 1.5;
+	}
+</style>

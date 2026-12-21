@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": { "correctness": "error" },
+  "plugins": [],
+  "ignorePatterns": ["src/config/**", ".harness/**"],
+  "rules": {
+    "no-magic-numbers": ["error", {
+      "ignore": [-1, 0, 1, 2],
+      "ignoreArrayIndexes": true,
+      "ignoreDefaultValues": true,
+      "ignoreEnums": true,
+      "ignoreNumericLiteralTypes": true,
+      "ignoreTypeIndexes": true,
+      "detectObjects": false
+    }]
+  },
+  "overrides": [
+    {
+      "files": ["src/**"],
+      "rules": {
+        "id-length": ["error", { "min": 2, "exceptions": ["x", "y", "i", "j", "_"], "properties": "never" }],
+        "id-denylist": ["error", "data", "item", "val", "tmp", "res"],
+        "max-params": ["error", 4],
+        "max-lines-per-function": ["error", { "max": 50, "skipBlankLines": true, "skipComments": true }],
+        "max-depth": ["error", 3],
+        "complexity": ["error", 10],
+        "curly": ["error", "multi-line"]
+      }
+    }
+  ]
+}

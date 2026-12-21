@@ -1,0 +1,41 @@
+---
+// Overview of what Mastery does in every specialization of every class.
+import Tooltip from '../components/Tooltip.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { groupClassesByAttribute } from '../lib/classes.js';
+
+const rows = groupClassesByAttribute().flatMap(group =>
+	group.classes.flatMap(heroClass => heroClass.specializations.map(spec => ({ heroClass, spec }))),
+);
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Mastery by specialization" description="What one point of Mastery does in every Sunken City specialization.">
+	<h1>Mastery by specialization</h1>
+	<p class="muted">
+		Mastery has no class-wide bonus: each specialization decides what it scales. {rows.length} specializations.
+	</p>
+	<div class="scroll">
+		<table class="stack">
+			<thead>
+				<tr><th>Class</th><th>Specialization</th><th>Mastery effect</th></tr>
+			</thead>
+			<tbody>
+				{
+					rows.map(({ heroClass, spec }) => (
+						<tr>
+							<td style={`--class-color:${heroClass.color}`}>
+								<span class="class-dot" />
+								<a href={`${base}classes/${heroClass.id}/`}>{heroClass.name}</a>
+							</td>
+							<td><strong>{spec.name}</strong></td>
+							<td>
+								<Tooltip text={spec.mastery.join('\n')} />
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</BaseLayout>
