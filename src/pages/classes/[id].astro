@@ -10,6 +10,7 @@ import Icon from '../../components/Icon.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listClasses, talentsOnPage } from '../../lib/classes.js';
+import { specializationAnchor } from '../../lib/search.js';
 import { classSeo } from '../../lib/seo.js';
 
 export function getStaticPaths() {
@@ -115,8 +116,8 @@ const statLine = [
 		<h2>Specializations &amp; Mastery</h2>
 		<ul class="cards">
 			{
-				heroClass.specializations.map(spec => (
-					<li class="card">
+				heroClass.specializations.map((spec, position) => (
+					<li class="card" id={specializationAnchor(position)}>
 						<h3>{spec.name}</h3>
 						{spec.mastery.map(line => (
 							<div class="mastery">

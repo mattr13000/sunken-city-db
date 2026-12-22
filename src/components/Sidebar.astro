@@ -1,6 +1,7 @@
 ---
 // Site browser: foldable Classes, Glyphs and Items sections. The section holding the current page starts open.
 import { classAccentStyle } from '../lib/contrast.js';
+import DatabaseSearch from './DatabaseSearch.astro';
 import Icon from './Icon.astro';
 import { groupClassesByAttribute, listClasses } from '../lib/classes.js';
 import { groupCategories, groupGlyphsByType, listGlyphs, listShopItems } from '../lib/shop.js';
@@ -14,6 +15,7 @@ const isCurrent = href => path === href;
 
 <nav class="sidebar" id="sidebar" aria-label="Browse">
 	<a class="brand" href={base}>Sunken City DB</a>
+	{path !== base && <DatabaseSearch />}
 
 	<details class="section" open={section === 'classes'}>
 		<summary>Classes<span class="count">{listClasses().length}</span></summary>

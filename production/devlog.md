@@ -2,6 +2,18 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-2 (Search corrections after the review)
+
+- What: Find names whatever their punctuation, list classes first, keep the list readable on tablets, mark the opened specialization and close the phone menu after a choice.
+- Why: "shadow word pain" found nothing, and result names were unreadable between 721 and 900 px.
+- Next: Review the search with the user.
+
+## SCDB-2 (Search across talents, specializations and abilities)
+
+- What: Add a shared name search for classes, specializations, talents, abilities, items and glyphs.
+- Why: Let players open the exact database entry from the home or sidebar.
+- Next: Review the search with the user.
+
 ## SCDB-22 (Rebuild the home page)
 
 - What: Add a filterable class grid, item category links with counts and glyph shortcuts by type.
