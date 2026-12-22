@@ -337,12 +337,18 @@ input:is([type='checkbox'], [type='radio']) {
 	accent-color: var(--color-accent);
 }
 
+/* Entry opened by a link, such as a specialization found by the search. */
+.card:target {
+	border-color: var(--color-accent);
+}
+
 .database-search {
 	min-width: 0;
 }
 
 .home-heading .database-search {
-	flex: 0 1 min(42%, 26rem);
+	flex: 1 1 20rem;
+	max-width: 26rem;
 }
 
 .sidebar .database-search {
@@ -368,7 +374,7 @@ input:is([type='checkbox'], [type='radio']) {
 	inset: auto;
 	margin: 0;
 	width: var(--search-input-width);
-	max-height: min(22rem, 55vh);
+	max-height: min(24rem, 55vh);
 	overflow: auto;
 	padding: 0;
 	border: 1px solid var(--color-border-strong);
@@ -422,22 +428,15 @@ input:is([type='checkbox'], [type='radio']) {
 	padding: var(--space-2);
 }
 
-.database-search-popup p:empty {
-	padding: 0;
-}
-
 @media (min-width: 721px) {
-	.home-heading {
-		flex-wrap: nowrap;
-	}
-
-	.sidebar .database-search-popup {
-		width: 20rem;
+	.database-search-popup {
+		width: max(var(--search-input-width), 20rem);
 	}
 }
 
 @media (max-width: 720px) {
 	.home-heading .database-search {
 		flex-basis: 100%;
+		max-width: none;
 	}
 }

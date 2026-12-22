@@ -1,6 +1,6 @@
 // Covers name normalization and search ranking.
 import { expect, test } from 'vitest';
-import { matchSearch } from '../src/lib/search.js';
+import { buildSearchIndex, matchSearch } from '../src/lib/search.js';
 
 test('ranks exact, prefix, word prefix and substring matches', () => {
 	const names = ['Fireproof', 'Wildfire', 'Fire', 'Fae Fire', 'Ice'];
@@ -16,4 +16,37 @@ test('folds apostrophes and Warcraft III colors and requires two characters', ()
 	const entries = [{ name: "|cffaabbccR\u00f3gu\u00e9's Blade|r" }];
 	expect(matchSearch(entries, 'ROGUE\u2019S')).toEqual(entries);
 	expect(matchSearch(entries, 'r')).toEqual([]);
+});
+
+test.each([
+	['shadow word pain', 'Shadow Word: Pain'],
+	['multi shot', 'Multi-Shot'],
+	['multishot', 'Multi-Shot'],
+	['death  knight', 'Death Knight'],
+])('finds "%s" whatever the punctuation and spaces', (query, name) => {
+	expect(matchSearch([{ name: 'Rogue' }, { name }], query)).toEqual([{ name }]);
+});
+
+test('builds one record per entry, classes first, with its kind and exact address', () => {
+	const shaman = {
+		id: 'shaman',
+		name: 'Shaman',
+		icon: 'a',
+		specializations: [{ name: 'Elemental' }],
+		talents: [{ id: 'T1', name: 'Shared Rage', icon: 'b' }],
+		abilities: [{ id: 'A1', name: 'Shock', icon: 'c' }],
+	};
+	const mage = { ...shaman, id: 'mage', name: 'Mage', specializations: [], talents: [], abilities: [] };
+	const shop = [{ id: 'I1', name: 'Shard', icon: 'd' }];
+	const index = buildSearchIndex([shaman, mage], shop, [{ id: 'G1', name: 'Shift', icon: 'e' }], icon => icon);
+	expect(index.map(entry => [entry.name, entry.kind, entry.href])).toEqual([
+		['Shaman', 'Class', 'classes/shaman/'],
+		['Mage', 'Class', 'classes/mage/'],
+		['Elemental', 'Shaman specialization', 'classes/shaman/#specialization-1'],
+		['Shared Rage', 'Shaman talent', 'classes/shaman/#talent-T1'],
+		['Shock', 'Shaman ability', 'classes/shaman/#ability-A1'],
+		['Shard', 'Item', 'items/#item-I1'],
+		['Shift', 'Glyph', 'glyphs/#G1'],
+	]);
+	expect(matchSearch(index, 'sha')[0].name).toBe('Shaman');
 });

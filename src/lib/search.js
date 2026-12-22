@@ -3,11 +3,14 @@ import { tooltipToPlainText } from './tooltip.js';
 
 export const MIN_QUERY_LENGTH = 2;
 
+// Lower case, without accents or apostrophes, and with other punctuation as single spaces.
 export function searchText(text) {
 	return tooltipToPlainText(text)
 		.normalize('NFD')
 		.replace(/\p{M}/gu, '')
 		.replace(/['\u2018\u2019\u02bc]/gu, '')
+		.replace(/[^\p{L}\p{N}]+/gu, ' ')
+		.trim()
 		.toLowerCase();
 }
 
@@ -21,13 +24,17 @@ export function matchSearch(entries, query) {
 			groups.exact.push(entry);
 		} else if (name.startsWith(needle)) {
 			groups.prefix.push(entry);
-		} else if (name.split(/[^\p{L}\p{N}]+/u).some(word => word.startsWith(needle))) {
+		} else if (name.includes(' ' + needle)) {
 			groups.word.push(entry);
 		} else if (name.includes(needle)) {
 			groups.substring.push(entry);
 		}
 	}
-	return Object.values(groups).flat();
+	const matches = Object.values(groups).flat();
+	if (matches.length) return matches;
+	// "multishot" finds Multi-Shot.
+	const joined = text => searchText(text).replaceAll(' ', '');
+	return entries.filter(entry => joined(entry.name).includes(joined(query)));
 }
 
 export function specializationAnchor(position) {
@@ -36,11 +43,12 @@ export function specializationAnchor(position) {
 
 export function buildSearchIndex(classes, shop, glyphs, iconPath) {
 	const record = (name, kind, href, icon) => ({ name: tooltipToPlainText(name), kind, href, icon: iconPath(icon) });
+	// Classes come first: results of the same rank keep this order.
 	return [
+		...classes.map(heroClass => record(heroClass.name, 'Class', `classes/${heroClass.id}/`, heroClass.icon)),
 		...classes.flatMap(heroClass => {
 			const href = `classes/${heroClass.id}/`;
 			return [
-				record(heroClass.name, 'Class', href, heroClass.icon),
 				...heroClass.specializations.map((spec, position) =>
 					record(
 						spec.name,

@@ -1,7 +1,7 @@
 // Loads the name index on demand and manages the shared search combobox.
 import { matchSearch, MIN_QUERY_LENGTH, searchText } from '../lib/search.js';
 
-const RESULT_LIMIT = 12;
+const RESULT_LIMIT = 10;
 
 class SearchBox {
 	constructor(root, basePath) {
@@ -17,9 +17,11 @@ class SearchBox {
 
 	positionPopup() {
 		const bounds = this.input.getBoundingClientRect();
-		this.popup.style.left = bounds.left + 'px';
-		this.popup.style.top = bounds.bottom + 'px';
 		this.popup.style.setProperty('--search-input-width', bounds.width + 'px');
+		// The list can be wider than the box: keep it inside the window.
+		const lastLeft = document.documentElement.clientWidth - this.popup.offsetWidth;
+		this.popup.style.left = Math.min(bounds.left, lastLeft) + 'px';
+		this.popup.style.top = bounds.bottom + 'px';
 	}
 
 	select(position) {
@@ -70,6 +72,12 @@ class SearchBox {
 		return link;
 	}
 
+	describe(count) {
+		if (count > RESULT_LIMIT) return `First ${RESULT_LIMIT} of ${count} results. Type more to narrow the list.`;
+		if (count === 0) return 'No matching names.';
+		return count === 1 ? '1 result' : `${count} results`;
+	}
+
 	async update() {
 		const current = ++this.revision;
 		const query = this.input.value;
@@ -80,9 +88,9 @@ class SearchBox {
 
 		this.list.replaceChildren();
 		this.select(-1);
-		this.status.textContent = 'Loading search index...';
-		this.positionPopup();
+		if (!this.entries) this.status.textContent = 'Loading search index...';
 		this.popup.showPopover();
+		this.positionPopup();
 		this.input.setAttribute('aria-expanded', 'true');
 
 		this.indexRequest ??= fetch(new URL('search.json', this.base))
@@ -96,17 +104,11 @@ class SearchBox {
 			});
 
 		try {
-			const entries = await this.indexRequest;
+			this.entries = await this.indexRequest;
 			if (current !== this.revision) return;
-			const matches = matchSearch(entries, query);
+			const matches = matchSearch(this.entries, query);
 			this.list.append(...matches.slice(0, RESULT_LIMIT).map((entry, position) => this.linkFor(entry, position)));
-			const remaining = matches.length - RESULT_LIMIT;
-			this.status.textContent =
-				matches.length === 0
-					? 'No matching names.'
-					: remaining > 0
-						? `${remaining} more results. Type more to narrow the list.`
-						: '';
+			this.status.textContent = this.describe(matches.length);
 		} catch {
 			if (current === this.revision) {
 				this.status.textContent = 'Search could not load. Type again or press Enter to retry.';
@@ -118,9 +120,9 @@ class SearchBox {
 		if (!this.popup.matches(':popover-open')) {
 			this.update();
 		} else if (this.list.children.length) {
-			const last = this.list.children.length - 1;
-			const next = key === 'ArrowDown' ? Math.min(last, this.active + 1) : this.active - 1;
-			this.select(next < 0 ? last : next);
+			const count = this.list.children.length;
+			const previous = this.active > 0 ? this.active - 1 : count - 1;
+			this.select(key === 'ArrowDown' ? (this.active + 1) % count : previous);
 		}
 	}
 
@@ -146,13 +148,15 @@ class SearchBox {
 		this.input.addEventListener('input', () => this.update());
 		this.input.addEventListener('focus', () => this.update());
 		this.input.addEventListener('keydown', event => this.onKey(event));
-		this.list.addEventListener('pointerdown', event => event.preventDefault());
+		this.popup.addEventListener('pointerdown', event => event.preventDefault());
 		this.list.addEventListener('click', event => {
 			const link = event.target.closest('a');
-			if (!link) return;
-			this.close();
-			const sameEntry = link.hash && link.href === location.href;
-			if (sameEntry && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+			// A click with a modifier key opens a new tab or window: keep the list for the next one.
+			if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			// Losing focus closes the list and the phone keyboard. The open phone menu would stay above the entry.
+			this.input.blur();
+			document.querySelector('[data-menu][aria-expanded="true"]')?.click();
+			if (link.hash && link.href === location.href) {
 				event.preventDefault();
 				window.dispatchEvent(new HashChangeEvent('hashchange'));
 				document.getElementById(decodeURIComponent(link.hash.slice(1)))?.scrollIntoView({ block: 'nearest' });
