@@ -6,6 +6,7 @@ import { hasPortrait } from '../../lib/portraits.js';
 import HeroPortrait from '../../components/HeroPortrait.astro';
 import Icon from '../../components/Icon.astro';
 import ReferenceTable from '../../components/ReferenceTable.astro';
+import ReferenceFilters from '../../components/ReferenceFilters.astro';
 import { tooltipToHtml } from '../../lib/tooltip.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listClasses } from '../../lib/classes.js';
@@ -28,6 +29,23 @@ const { stats } = heroClass;
 const description = descriptionParts(heroClass.description, heroClass.specializations.map(spec => spec.name));
 const { common, specializations } = groupAbilities(heroClass);
 const talents = talentRequirements(heroClass);
+const filterGroups = [
+	{ name: 'spec', label: 'Spec', options: [
+		{ value: '', label: 'All' },
+		...specializations.map(({ name, position }) => ({
+			value: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+			label: name,
+			roles: description.specializations[name]?.roles,
+			position,
+		})),
+	] },
+	{ name: 'show', label: 'Show', options: [
+		{ value: '', label: 'Everything' },
+		{ value: 'abilities', label: 'Abilities' },
+		{ value: 'specs', label: 'Specs' },
+		{ value: 'talents', label: 'Talents' },
+	] },
+];
 
 function entryRow(entry, section) {
 	const { type, values, paragraphs } = tooltipParts(entry.tooltip);
@@ -105,11 +123,17 @@ const statLine = [
 				{description.extra.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
 			</div>
 		</header>
-		<ReferenceTable label={heroClass.name + ' abilities, specializations and talents'} sections={sections} details />
+		<div data-filtered-reference>
+			<ReferenceFilters groups={filterGroups} />
+			<ReferenceTable label={heroClass.name + ' abilities, specializations and talents'} sections={sections} details />
+			<p class="reference-status" data-reference-status role="status"></p>
+		</div>
 	</div>
 </BaseLayout>
 
 <style>
+	.reference-status { margin: 0; padding: var(--space-4); text-align: center; color: var(--color-text-muted); border: 1px solid var(--color-border); }
+	.reference-status:empty { padding: 0; border: 0; }
 	.hero-header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
 	.hero-header { overflow-wrap: anywhere; }
 	.hero-summary { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }

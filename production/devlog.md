@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-25 (Spec, section and text filters on the hero table)
+
+- What: Add shareable specialization, section and text filters to each hero table. Show talent requirements and reveal rows linked from search.
+- Why: Players can focus on one build and share the same view.
+- Next: Reuse the filter bar on the glyph page in SCDB-27.
+
 ## SCDB-24 (Whole names on phones)
 
 - What: Use the compact hero header up to 420 px, and a narrower type column on the smallest phones.

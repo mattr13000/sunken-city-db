@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { descriptionParts } from '../src/lib/hero-text.js';
-import { groupAbilities } from '../src/lib/specializations.js';
+import { groupAbilities, talentRequirements } from '../src/lib/specializations.js';
 import { tooltipToPlainText } from '../src/lib/tooltip.js';
 
 const root = new URL('https://mattr13000.github.io/sunken-city-db/');
@@ -91,7 +91,7 @@ const mapText = text => tooltipToPlainText(text).replace(/\s+/g, ' ');
 const cell = (row, name) => row.match(new RegExp('<td\\b[^>]*class="' + name + '"[^>]*>([\\s\\S]*?)</td>'))?.[1] ?? '';
 const rowsIn = html => Array.from(html.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g));
 
-function checkEntry(table, entry, kind, note = '') {
+function checkEntry(table, entry, kind, note = '', requirement = '') {
 	const id = kind + '-' + entry.id;
 	const row = table.find(([, attributes]) => attributes.includes('id="' + id + '"'))?.[2];
 	assert(row, id);
@@ -100,6 +100,11 @@ function checkEntry(table, entry, kind, note = '') {
 	const values = visibleText(cell(row, 'values'));
 	assert.equal([type, body, values].filter(Boolean).join(' '), mapText(entry.tooltip).replace(/^Type:\s*/, ''), id);
 	assert.equal(visibleText(row.match(/<small\b[^>]*>([\s\S]*?)<\/small>/)?.[1] ?? ''), note, id + ' note');
+	assert.equal(
+		visibleText(row.match(/<span class="requirement" hidden[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? ''),
+		requirement,
+		id + ' requirement',
+	);
 	assert.match(cell(row, 'entry-icon'), /<img\b|class="icon fallback"/, id + ' icon');
 }
 
@@ -143,8 +148,10 @@ for (const hero of classes) {
 			checkEntry(rows, ability, 'ability', replaces ? 'Replaces ' + replaces : '');
 		}
 	}
-	for (const talent of hero.talents) checkEntry(rows, talent, 'talent');
-	const mastery = rows.filter(([, , row]) => /<th[^>]*>Mastery<\/th>/.test(row));
+	for (const { talent, needsAny, unusableIn } of talentRequirements(hero)) {
+		checkEntry(rows, talent, 'talent', '', unusableIn.length ? 'Needs ' + needsAny.join(' or ') : '');
+	}
+	const mastery = rows.filter(([, , row]) => /<span class="entry-name"[^>]*>Mastery<\/span>/.test(row));
 	assert.deepEqual(
 		mastery.map(([, , row]) => visibleText(cell(row, 'effect'))),
 		hero.specializations.map(spec => spec.mastery.map(mapText).join(' ')),

@@ -60,7 +60,7 @@ const { label, sections, details = false } = Astro.props;
 					data-in={(row.owners ?? section.owners)?.join(' ')}
 					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
 					<td class="entry-icon">{!row.label && <Icon name={row.icon} size={28} fallbackLabel={row.name} />}</td>
-					<th scope="row" class="name">{row.name}{row.note && <small>{row.note}</small>}</th>
+					<th scope="row" class="name"><span class="entry-name">{row.name}</span>{row.note && <small>{row.note}</small>}{row.needs && <span class="requirement" hidden>{row.needs}</span>}</th>
 					{details && <td class="key">{row.key}</td>}
 					{details && <td class="type">{row.type && <Fragment set:html={tooltipToHtml(row.type)} />}</td>}
 					<td class="effect" colspan={details && row.label ? 2 : undefined}>
@@ -89,7 +89,8 @@ const { label, sections, details = false } = Astro.props;
 	.has-details thead th:nth-child(4) { width: 120px; }
 	.has-details thead th:last-child { width: 180px; }
 	tbody tr[data-section] { background: var(--color-reference-black); }
-	tbody tr:nth-child(odd of :not([hidden])) { background: var(--color-reference-stripe); }
+	tbody tr:nth-child(even of :not(.group, [hidden])) { background: var(--color-reference-stripe); }
+	.reference-table[hidden], tbody[hidden], tbody tr[hidden], .requirement[hidden] { display: none; }
 	tbody tr:not(.group):hover { background: var(--color-reference-hover); }
 	.group th {
 		background: var(--color-title-bar);
@@ -103,10 +104,13 @@ const { label, sections, details = false } = Astro.props;
 	.name { color: var(--color-tooltip-title); }
 	.name small, .label .name { color: var(--color-mastery-label); }
 	.name small { display: block; font-weight: 400; }
+	.requirement { display: block; font-weight: 400; color: var(--color-mastery-label); }
+	.unavailable .name, .unavailable .effect { color: var(--color-text-muted); }
+	.unavailable .entry-icon { opacity: .5; }
 	.key { text-align: center; }
 	.effect p { margin: 0; }
 	.effect p + p { margin-top: var(--space-1); }
-	tr[id] { scroll-margin-block-start: var(--space-1); }
+	tr[id] { scroll-margin-block-start: calc(var(--reference-filter-height, 0px) + var(--space-1)); }
 	tr:target > :is(th, td) { background: var(--color-hover); }
 	tr:target > :first-child { box-shadow: inset 3px 0 var(--color-accent); }
 
@@ -118,7 +122,6 @@ const { label, sections, details = false } = Astro.props;
 			grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, max-content);
 			border-bottom: 1px solid var(--color-row-line);
 		}
-		tbody[hidden], tbody tr[hidden], tbody tr.group[hidden] { display: none; }
 		th, td { border: 0; }
 		tbody tr.group, .group th { display: block; }
 		.entry-icon { grid-area: 1 / 1 / span 3; }
