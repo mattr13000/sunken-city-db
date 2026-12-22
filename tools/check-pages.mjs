@@ -91,15 +91,20 @@ const visibleText = html =>
 		.trim();
 const mapText = text => tooltipToPlainText(text).replace(/\s+/g, ' ');
 const cell = (row, name) => row.match(new RegExp('<td\\b[^>]*class="' + name + '"[^>]*>([\\s\\S]*?)</td>'))?.[1] ?? '';
+const entryPart = (row, tag, name) =>
+	row.match(new RegExp('<' + tag + '\\b[^>]*class="' + name + '"[^>]*>([\\s\\S]*?)</' + tag + '>'))?.[1] ?? '';
 const rowsIn = html => Array.from(html.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g));
 
 function checkEntry(table, entry, kind, note = '', requirement = '') {
 	const id = kind + '-' + entry.id;
 	const row = table.find(([, attributes]) => attributes.includes('id="' + id + '"'))?.[2];
 	assert(row, id);
-	const type = visibleText(cell(row, 'type'));
-	const body = visibleText(cell(row, 'effect'));
-	const values = visibleText(cell(row, 'values'));
+	const meta = entryPart(row, 'div', 'ability-meta');
+	const type = visibleText(meta.match(/<span class="type"[^>]*>([\s\S]*)<\/span>/)?.[1] ?? '');
+	const body = visibleText(entryPart(row, 'div', 'effect'));
+	const values = visibleText(entryPart(row, 'div', 'values').replaceAll('</span><span', '</span> <span'));
+	assert.equal(visibleText(entryPart(meta, 'span', 'key')), entry.hotkey ?? '', id + ' key');
+	assert.equal(visibleText(meta), [entry.hotkey, type].filter(Boolean).join(' · '), id + ' metadata');
 	assert.equal([type, body, values].filter(Boolean).join(' '), mapText(entry.tooltip).replace(/^Type:\s*/, ''), id);
 	assert.equal(visibleText(row.match(/<small\b[^>]*>([\s\S]*?)<\/small>/)?.[1] ?? ''), note, id + ' note');
 	assert.equal(
@@ -140,7 +145,14 @@ for (const hero of classes) {
 	];
 	assert.deepEqual(anchors.sort(), expected.sort(), hero.id + ': wrong table anchors');
 	const groups = findAll(table, /<tbody\b[^>]*\sdata-section="([^"]+)"/g);
-	assert.deepEqual(groups, ['abilities', ...hero.specializations.map(() => 'specs'), 'talents', 'talents']);
+	assert.deepEqual(groups, ['abilities', ...hero.specializations.map(() => 'specs'), 'talents']);
+	assert.deepEqual(
+		findAll(table, /<tr\b[^>]* id="(talent-[^"]+)"/g),
+		hero.talents.map(talent => 'talent-' + talent.id),
+		hero.id + ' talent order',
+	);
+	assert.doesNotMatch(table, /Page [12]/, hero.id + ' talent page labels');
+	assert.equal(findAll(table, /<th scope="col"[^>]*>([^<]*)/g).join('|'), '|Name|Effect');
 	const { common, specializations } = groupAbilities(hero);
 	for (const { ability, missingFrom } of common) {
 		checkEntry(rows, ability, 'ability', missingFrom.length ? 'Not in ' + missingFrom.join(', ') : '');
@@ -155,7 +167,7 @@ for (const hero of classes) {
 	}
 	const mastery = rows.filter(([, , row]) => /<span class="entry-name"[^>]*>Mastery<\/span>/.test(row));
 	assert.deepEqual(
-		mastery.map(([, , row]) => visibleText(cell(row, 'effect'))),
+		mastery.map(([, , row]) => visibleText(entryPart(row, 'div', 'effect'))),
 		hero.specializations.map(spec => spec.mastery.map(mapText).join(' ')),
 		hero.id + ' Mastery',
 	);
@@ -187,7 +199,7 @@ for (const [, type, body] of glyphGroups) {
 	for (const glyph of entries) {
 		const row = rows.find(([, attributes]) => attributes.includes('id="' + glyph.id + '"'))?.[2];
 		assert(row, glyph.id + ' missing from ' + type);
-		assert.equal(visibleText(cell(row, 'effect')), mapText(glyph.tooltip), glyph.id);
+		assert.equal(visibleText(entryPart(row, 'div', 'effect')), mapText(glyph.tooltip), glyph.id);
 		assert.equal(visibleText(row.match(/<span class="entry-name"[^>]*>([^<]*)<\/span>/)?.[1] ?? ''), glyph.name);
 		assert.match(cell(row, 'entry-icon'), /<img\b|class="icon fallback"/, glyph.id + ' icon');
 	}
