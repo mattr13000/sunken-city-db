@@ -273,7 +273,6 @@ input:is([type='checkbox'], [type='radio']) {
 	accent-color: var(--color-accent);
 }
 
-/* Entry opened by a link, such as a specialization found by the search. */
 .database-search {
 	min-width: 0;
 }

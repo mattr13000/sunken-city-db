@@ -14,15 +14,10 @@ function coloredLines(text) {
 
 export function tooltipParts(text) {
 	const lines = coloredLines(text);
-	const type = /^Type:/.test(tooltipToPlainText(lines[0])) ? lines.shift() : '';
-	const values = [];
-	while (lines.length) {
-		const last = tooltipToPlainText(lines.at(-1));
-		if (last && !/^[^:]+:\s*[+-]?\d[\d.,%+ /-]*$/.test(last)) break;
-		const line = lines.pop();
-		if (last) values.unshift(line);
-	}
-
+	const type = /^Type:/.test(tooltipToPlainText(lines[0]))
+		? lines.shift().replace(/^((?:\|c[\da-f]{8}|\|r)*)Type:\s*/i, '$1')
+		: '';
+	const values = takeValues(lines);
 	const paragraphs = [];
 	let paragraph = [];
 	for (const line of [...lines, '']) {
@@ -37,7 +32,7 @@ export function tooltipParts(text) {
 }
 
 export function descriptionParts(text, names) {
-	const parts = { attackType: '', armorType: '', specializations: {}, offBuilds: [], extra: [] };
+	const parts = { attackType: '', armorType: '', armor: null, specializations: {}, offBuilds: [], extra: [] };
 	let offBuilds = false;
 	for (const line of (text ?? '').split('\n')) {
 		const plain = tooltipToPlainText(line);
@@ -45,10 +40,10 @@ export function descriptionParts(text, names) {
 		if (plain.startsWith('Attack Type:')) {
 			parts.attackType = plain.slice('Attack Type:'.length).trim();
 		} else if (plain.startsWith('Armor Type:')) {
-			parts.armorType = plain
-				.slice('Armor Type:'.length)
-				.trim()
-				.replace(/\s*\(\d+\)$/, '');
+			const armor = plain.slice('Armor Type:'.length).trim();
+			const match = armor.match(/\s*\((\d+)\)$/);
+			parts.armorType = armor.replace(/\s*\(\d+\)$/, '');
+			parts.armor = match ? Number(match[1]) : null;
 		} else if (plain.startsWith('Off-builds:')) {
 			offBuilds = true;
 		} else if (isOffBuild(offBuilds, plain)) {
@@ -74,4 +69,27 @@ function isExtra(plain) {
 
 function isOffBuild(offBuilds, plain) {
 	return offBuilds && plain.startsWith('- ') && plain !== '- N/A';
+}
+
+const valueLine =
+	/^[^:.]+:\s*[+-]?\d[\d.,%+ /-]*(?:\s+of (?:Current|Maximum) (?:Health|Mana)|\s*\(Unaffected by CDR\))?$/i;
+
+const BEFORE_LAST = -2;
+
+function takeValues(lines) {
+	const values = [];
+	while (lines.length) {
+		const last = tooltipToPlainText(lines.at(-1));
+		if (!last) {
+			lines.pop();
+		} else if (valueLine.test(last)) {
+			values.unshift(lines.pop());
+		} else if (last === '(Unaffected by CDR)' && valueLine.test(tooltipToPlainText(lines.at(BEFORE_LAST)))) {
+			const qualifier = lines.pop();
+			values.unshift(lines.pop() + ' ' + qualifier);
+		} else {
+			break;
+		}
+	}
+	return values;
 }

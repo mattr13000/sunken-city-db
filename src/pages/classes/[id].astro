@@ -71,7 +71,7 @@ const statLine = [
 	['Intelligence', stats.intelligence, stats.intelligencePerLevel],
 	['Health', stats.health],
 	['Mana', stats.mana],
-	['Armor', stats.armor, undefined, description.armorType],
+	['Armor', stats.armor ?? description.armor, undefined, description.armorType],
 	['Attack', stats.attackCooldown && stats.attackCooldown + 's', undefined, description.attackType],
 	['Range', stats.range],
 ];
@@ -79,7 +79,7 @@ const statLine = [
 
 <BaseLayout {...classSeo(heroClass)} wide>
 	<div style={classAccentStyle(heroClass.color)}>
-		<header class="hero-header">
+		<header class="hero-header" data-hero-header>
 			{showPortrait && <HeroPortrait id={heroClass.id} hero={heroClass.hero} />}
 			<div class="hero-summary">
 				<div class="page-head">
@@ -93,13 +93,13 @@ const statLine = [
 					{statLine.map(([label, value, perLevel, note]) => (
 						<div class:list={{ primary: label === heroClass.attribute }}>
 							<dt>{label}</dt>
-							<dd><b>{value ?? '–'}</b>{perLevel !== undefined && ' +' + perLevel}{note && ' ' + note}</dd>
+							<dd><b>{value ?? '–'}</b>{perLevel != null && ' +' + perLevel}{note && ' ' + note}</dd>
 						</div>
 					))}
 				</dl>
 				{description.offBuilds.length > 0 && (
 					<p class="off-builds"><b>Off-builds</b>
-						{description.offBuilds.map(text => <span><Fragment set:html={tooltipToHtml(text)} /></span>)}
+						{description.offBuilds.map(text => <Fragment>{' '}<span><Fragment set:html={tooltipToHtml(text)} /></span></Fragment>)}
 					</p>
 				)}
 				{description.extra.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
@@ -111,11 +111,16 @@ const statLine = [
 
 <style>
 	.hero-header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
+	.hero-header { overflow-wrap: anywhere; }
 	.hero-summary { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }
 	.hero-summary :is(.page-head, p, dl, dd) { margin: 0; }
 	.stats { display: flex; flex-wrap: wrap; gap: 2px var(--space-4); color: var(--color-text-muted); }
-	.stats div { display: flex; gap: var(--space-1); }
+	.stats div { display: flex; flex-wrap: wrap; column-gap: var(--space-1); }
 	.stats b { color: var(--color-text); }
 	.stats .primary :is(dt, b), .off-builds b { color: var(--color-accent); }
 	.off-builds { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+	@media (max-width: 380px) {
+		.page-head h1 { font-size: var(--font-size-title-compact); }
+		.page-head :global(.icon) { width: 2rem; height: 2rem; }
+	}
 </style>

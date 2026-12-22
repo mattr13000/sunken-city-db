@@ -50,16 +50,16 @@ const { label, sections, details = false } = Astro.props;
 		<tbody data-section={section.section} data-in={section.owners?.join(' ')}>
 			<tr class="group" id={section.id} data-section={section.section} data-in={section.owners?.join(' ')}>
 				<th scope="rowgroup" colspan={details ? 6 : 3}>
-					{section.title}
-					{section.roles && <span class="roles"><Fragment set:html={tooltipToHtml(section.roles)} /></span>}
-					{section.description && <span class="description"><Fragment set:html={tooltipToHtml(section.description)} /></span>}
+					<h2>{section.title}</h2>
+					{section.roles && <Fragment>{' '}<span class="roles"><Fragment set:html={tooltipToHtml(section.roles)} /></span></Fragment>}
+					{section.description && <Fragment>{' '}<span class="description"><Fragment set:html={tooltipToHtml(section.description)} /></span></Fragment>}
 				</th>
 			</tr>
 			{section.rows.map(row => (
 				<tr id={row.id} class:list={{ label: row.label }} data-section={section.section}
 					data-in={(row.owners ?? section.owners)?.join(' ')}
 					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
-					<td class="entry-icon">{row.icon && <Icon name={row.icon} size={28} />}</td>
+					<td class="entry-icon">{!row.label && <Icon name={row.icon} size={28} fallbackLabel={row.name} />}</td>
 					<th scope="row" class="name">{row.name}{row.note && <small>{row.note}</small>}</th>
 					{details && <td class="key">{row.key}</td>}
 					{details && <td class="type">{row.type && <Fragment set:html={tooltipToHtml(row.type)} />}</td>}
@@ -94,10 +94,12 @@ const { label, sections, details = false } = Astro.props;
 	.group th {
 		background: var(--color-title-bar);
 		color: var(--color-accent);
-		font-size: var(--font-size-body);
+		font-size: var(--font-size-band);
 	}
-	.roles, .description { margin-inline-start: var(--space-2); font-size: var(--font-size-small); font-weight: 400; }
-	.description { color: var(--color-text-muted); font-style: italic; }
+	.group h2 { display: inline; margin: 0; padding: 0; border: 0; font-size: inherit; }
+	.roles, .description { font-size: var(--font-size-small); font-weight: 400; }
+	.roles { background: var(--color-reference-black); padding-inline: var(--space-1); }
+	.description { color: var(--color-text-muted); }
 	.name { color: var(--color-tooltip-title); }
 	.name small, .label .name { color: var(--color-mastery-label); }
 	.name small { display: block; font-weight: 400; }
@@ -113,17 +115,17 @@ const { label, sections, details = false } = Astro.props;
 		thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 		tbody tr {
 			display: grid;
-			grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, auto);
+			grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, max-content);
 			border-bottom: 1px solid var(--color-row-line);
 		}
-		tbody tr[hidden] { display: none; }
+		tbody[hidden], tbody tr[hidden], tbody tr.group[hidden] { display: none; }
 		th, td { border: 0; }
 		tbody tr.group, .group th { display: block; }
 		.entry-icon { grid-area: 1 / 1 / span 3; }
 		.name { grid-column: 2; }
 		.key, .type { grid-row: 1; }
 		.key { grid-column: 3; }
-		.type { grid-column: 4; max-width: 12ch; }
+		.type { grid-column: 4; max-width: 15ch; }
 		td:empty { display: none; }
 		.effect, .values { grid-column: 2 / -1; }
 		.label .name, .label .effect { grid-column: 1 / -1; }

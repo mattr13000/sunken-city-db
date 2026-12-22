@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-24 (Fix hero table and home filter review findings)
+
+- What: Restore the home filter styling, show missing armor and fallback icons, and refine table values, section bands, and narrow layouts.
+- Why: The hero table should preserve the map text and support hiding whole sections when filtering is added.
+- Next: Add hero table filters in SCDB-25.
+
 ## SCDB-24 (Rebuild the hero page as one table)
 
 - What: Show abilities, specializations, and both talent pages in a responsive table below the framed hero portrait and stats.
