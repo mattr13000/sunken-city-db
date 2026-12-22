@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-21 (Colours and depth across the site)
+
+- What: Add square, bordered panels, alternating rows, gold title bars and visible control states across the database.
+- Why: Make dense game data easier to scan in the classic fan database style selected for the site.
+- Next: Review the desktop and phone screenshots with the user.
+
 ## SCDB-10 (Prepare GitHub Pages deployment)
 
 - What: Build under the repository path and check links, assets and version before publishing from main.
