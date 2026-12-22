@@ -336,3 +336,108 @@ input[type='search']::placeholder {
 input:is([type='checkbox'], [type='radio']) {
 	accent-color: var(--color-accent);
 }
+
+.database-search {
+	min-width: 0;
+}
+
+.home-heading .database-search {
+	flex: 0 1 min(42%, 26rem);
+}
+
+.sidebar .database-search {
+	margin-bottom: var(--space-2);
+}
+
+.database-search input {
+	width: 100%;
+	min-height: 36px;
+	padding: var(--space-2);
+	border: 1px solid var(--color-border-strong);
+	border-radius: 0;
+	background: var(--color-surface-deep);
+	color: var(--color-text);
+}
+
+.database-search input::placeholder {
+	color: var(--color-text-muted);
+}
+
+.database-search-popup {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	width: var(--search-input-width);
+	max-height: min(22rem, 55vh);
+	overflow: auto;
+	padding: 0;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface-deep);
+	color: var(--color-text);
+}
+
+.database-search-popup a {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-1) var(--space-2);
+	color: var(--color-text);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.database-search-popup a:nth-child(even) {
+	background: var(--color-background);
+}
+
+.database-search-popup a:hover,
+.database-search-popup a[aria-selected='true'] {
+	background: var(--color-hover);
+}
+
+.database-search-popup img,
+.database-search-icon-fallback {
+	border: 1px solid var(--color-icon-border);
+	width: 24px;
+	height: 24px;
+}
+
+.database-search-icon-fallback {
+	display: grid;
+	place-items: center;
+	background: var(--color-icon-fallback);
+	color: var(--color-icon-fallback-text);
+	font-weight: 700;
+}
+
+.database-search-popup small,
+.database-search-popup p {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-tiny);
+}
+
+.database-search-popup p {
+	margin: 0;
+	padding: var(--space-2);
+}
+
+.database-search-popup p:empty {
+	padding: 0;
+}
+
+@media (min-width: 721px) {
+	.home-heading {
+		flex-wrap: nowrap;
+	}
+
+	.sidebar .database-search-popup {
+		width: 20rem;
+	}
+}
+
+@media (max-width: 720px) {
+	.home-heading .database-search {
+		flex-basis: 100%;
+	}
+}

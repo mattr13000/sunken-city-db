@@ -55,3 +55,23 @@ assert(sitemap.trimEnd().endsWith('</urlset>'), 'Incomplete sitemap.xml');
 const listed = findAll(sitemap, /<loc>([^<]*)<\/loc>/g);
 assert.deepEqual(listed.sort(), pages.sort(), 'The sitemap and the built pages differ');
 console.log(`Checked ${pages.length} pages, their metadata, the sitemap and ${targets.size} distinct local targets.`);
+
+const search = JSON.parse(readFileSync('dist/search.json', 'utf8'));
+const searchPages = new Map();
+for (const entry of search) {
+	const url = new URL(entry.href, root);
+	assert(url.href.startsWith(root.href), `Search result outside the project: ${entry.href}`);
+	const file = url.pathname.slice(root.pathname.length) + 'index.html';
+	assert(files.has(file), `Search result links to missing page: ${entry.href}`);
+	if (!searchPages.has(file)) {
+		searchPages.set(file, new Set(findAll(readFileSync(`dist/${file}`, 'utf8'), /\sid="([^"]+)"/g)));
+	}
+	if (url.hash) {
+		assert(
+			searchPages.get(file).has(decodeURIComponent(url.hash.slice(1))),
+			`Missing search anchor: ${entry.href}`,
+		);
+	}
+	if (entry.icon) assert(files.has(entry.icon), `Missing search icon: ${entry.icon}`);
+}
+console.log(`Checked all ${search.length} search destinations and icons.`);

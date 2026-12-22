@@ -1,5 +1,6 @@
 ---
 // Home shortcuts to classes, shop categories, glyphs and Mastery.
+import DatabaseSearch from '../components/DatabaseSearch.astro';
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ATTRIBUTE_ORDER, listClasses } from '../lib/classes.js';
@@ -21,6 +22,7 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 			<h1>Sunken City DB</h1>
 			<p class="muted">{homeSeo.description}</p>
 		</div>
+		<DatabaseSearch />
 	</header>
 
 	<section class="panel" aria-labelledby="classes-heading">
@@ -111,7 +113,7 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		margin-bottom: var(--space-3);
 	}
 
-	.home-heading > div {
+	.home-heading > div:not(.database-search) {
 		flex: 1 1 300px;
 	}
 
