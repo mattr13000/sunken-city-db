@@ -1,0 +1,17 @@
+---
+// Keep the controls, table and empty message in one filterable region.
+import ReferenceFilters from './ReferenceFilters.astro';
+
+const { groups } = Astro.props;
+---
+
+<div data-filtered-reference>
+	<ReferenceFilters groups={groups} />
+	<slot />
+	<p class="reference-status" data-reference-status></p>
+</div>
+
+<style>
+	.reference-status { margin: 0; padding: var(--space-4); text-align: center; color: var(--color-text-muted); border: 1px solid var(--color-border); }
+	.reference-status:empty { padding: 0; border: 0; }
+</style>

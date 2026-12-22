@@ -1,32 +1,30 @@
 ---
-// Every glyph on one page, one board per type. The sidebar links to a glyph with its id as the URL hash.
-import Board from '../../components/Board.astro';
+// List every glyph and its full effect in a filterable reference table.
+import FilteredReference from '../../components/FilteredReference.astro';
+import ReferenceTable from '../../components/ReferenceTable.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { glyphsSeo } from '../../lib/seo.js';
 import { groupGlyphsByType, listGlyphs } from '../../lib/shop.js';
 
-const GLYPH_COLUMNS = 4;
-const groups = groupGlyphsByType().map(group => ({
-	type: group.type,
-	entries: group.glyphs.map(glyph => ({
-		key: glyph.id,
-		name: glyph.name,
-		icon: glyph.icon,
-		tooltip: glyph.tooltip,
-		note: `${group.type} glyph`,
-	})),
+const groups = groupGlyphsByType().sort((first, second) => first.type.localeCompare(second.type, 'en'));
+const options = groups.map(({ type }) => ({ value: type.toLowerCase(), label: type }));
+const sections = groups.map(({ type, glyphs }) => ({
+	section: type.toLowerCase(),
+	title: type,
+	description: glyphs.length + ' glyphs',
+	rows: glyphs.map(({ id, name, icon, tooltip }) => ({ id, name, icon, effect: [tooltip] })),
 }));
 ---
 
-<BaseLayout {...glyphsSeo}>
+<BaseLayout {...glyphsSeo} wide>
 	<h1>Glyphs</h1>
-	<p class="muted">{listGlyphs().length} glyphs in four types. Click an icon to read its effect.</p>
-	{
-		groups.map(group => (
-			<section>
-				<h2>{group.type}</h2>
-				<Board entries={group.entries} columns={GLYPH_COLUMNS} />
-			</section>
-		))
-	}
+	<p class="muted">{listGlyphs().length} glyphs in four types.</p>
+	<FilteredReference groups={[{ name: 'type', label: 'Type', options: [{ value: '', label: 'All' }, ...options] }]}>
+		<ReferenceTable label="Glyph effects" sections={sections} />
+	</FilteredReference>
 </BaseLayout>
+
+<style>
+	h1 { margin-bottom: 2px; }
+	p { margin: 0 0 var(--space-3); }
+</style>

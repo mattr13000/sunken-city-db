@@ -164,3 +164,30 @@ console.log(
 		classes.length +
 		' heroes.',
 );
+
+const glyphHtml = readFileSync('dist/glyphs/index.html', 'utf8');
+const glyphTables = [...glyphHtml.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)];
+assert.equal(glyphTables.length, 1, 'Expected one glyph table');
+const glyphTable = glyphTables[0][1];
+const { glyphs } = JSON.parse(readFileSync('src/data/glyphs.json', 'utf8'));
+const GLYPH_COUNT = 32;
+assert.equal(glyphs.length, GLYPH_COUNT);
+assert.deepEqual(findAll(glyphTable, /<tr\b[^>]*\sid="([^"]+)"/g).sort(), glyphs.map(glyph => glyph.id).sort());
+const glyphGroups = [...glyphTable.matchAll(/<tbody\b[^>]*data-section="([^"]+)"[^>]*>([\s\S]*?)<\/tbody>/g)];
+assert.deepEqual(
+	glyphGroups.map(([, type]) => type),
+	['defensive', 'offensive', 'support', 'utility'],
+);
+for (const [, type, body] of glyphGroups) {
+	const entries = glyphs.filter(glyph => glyph.type.toLowerCase() === type);
+	const rows = rowsIn(body);
+	assert.equal(rows.length, entries.length + 1, type + ' glyph count');
+	for (const glyph of entries) {
+		const row = rows.find(([, attributes]) => attributes.includes('id="' + glyph.id + '"'))?.[2];
+		assert(row, glyph.id + ' missing from ' + type);
+		assert.equal(visibleText(cell(row, 'effect')), mapText(glyph.tooltip), glyph.id);
+		assert.equal(visibleText(row.match(/<span class="entry-name"[^>]*>([^<]*)<\/span>/)?.[1] ?? ''), glyph.name);
+		assert.match(cell(row, 'entry-icon'), /<img\b|class="icon fallback"/, glyph.id + ' icon');
+	}
+}
+console.log('Checked one glyph table, all 32 anchors, names, icons, types and map effects.');
