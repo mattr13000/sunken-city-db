@@ -1,5 +1,5 @@
 ---
-// Render grouped reference entries with optional hero-specific columns.
+// Render grouped reference entries with optional entry metadata.
 import Icon from './Icon.astro';
 import { tooltipToHtml } from '../lib/tooltip.js';
 
@@ -20,7 +20,6 @@ interface Row {
 
 interface Props {
 	label: string;
-	details?: boolean;
 	sections: {
 		id?: string;
 		section: string;
@@ -32,24 +31,21 @@ interface Props {
 	}[];
 }
 
-const { label, sections, details = false } = Astro.props;
+const { label, sections } = Astro.props;
 ---
 
-<table aria-label={label} class:list={['reference-table', { "has-details": details }]}>
+<table aria-label={label} class="reference-table">
 	<thead>
 		<tr>
 			<th scope="col" aria-label="Icon"></th>
 			<th scope="col">Name</th>
-			{details && <th scope="col">Key</th>}
-			{details && <th scope="col">Type</th>}
 			<th scope="col">Effect</th>
-			{details && <th scope="col">Values</th>}
 		</tr>
 	</thead>
 	{sections.map(section => (
 		<tbody data-section={section.section} data-in={section.owners?.join(' ')}>
 			<tr class="group" id={section.id} data-section={section.section} data-in={section.owners?.join(' ')}>
-				<th scope="rowgroup" colspan={details ? 6 : 3}>
+				<th scope="rowgroup" colspan="3">
 					<h2>{section.title}</h2>
 					{section.roles && <Fragment>{' '}<span class="roles"><Fragment set:html={tooltipToHtml(section.roles)} /></span></Fragment>}
 					{section.description && <Fragment>{' '}<span class="description"><Fragment set:html={tooltipToHtml(section.description)} /></span></Fragment>}
@@ -60,13 +56,28 @@ const { label, sections, details = false } = Astro.props;
 					data-in={(row.owners ?? section.owners)?.join(' ')}
 					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
 					<td class="entry-icon">{!row.label && <Icon name={row.icon} size={28} fallbackLabel={row.name} />}</td>
-					<th scope="row" class="name"><span class="entry-name">{row.name}</span>{row.note && <small>{row.note}</small>}{row.needs && <span class="requirement" hidden>{row.needs}</span>}</th>
-					{details && <td class="key">{row.key}</td>}
-					{details && <td class="type">{row.type && <Fragment set:html={tooltipToHtml(row.type)} />}</td>}
-					<td class="effect" colspan={details && row.label ? 2 : undefined}>
-						{row.effect.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
+					<th scope="row" class="name">
+						<span class="entry-name">{row.name}</span>
+						{(row.key || row.type) && (
+							<div class="ability-meta">
+								{row.key && <Fragment><span class="visually-hidden">Key </span><span class="key">{row.key}</span></Fragment>}
+								{row.key && row.type && ' · '}
+								{row.type && <span class="type"><Fragment set:html={tooltipToHtml(row.type)} /></span>}
+							</div>
+						)}
+						{row.note && <small>{row.note}</small>}
+						{row.needs && <span class="requirement" hidden>{row.needs}</span>}
+					</th>
+					<td>
+						<div class="effect">
+							{row.effect.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
+						</div>
+						{!!row.values?.length && (
+							<div class="values">
+								{row.values.map(text => <span><Fragment set:html={tooltipToHtml(text)} /></span>)}
+							</div>
+						)}
 					</td>
-					{details && !row.label && <td class="values">{row.values?.map(text => <div><Fragment set:html={tooltipToHtml(text)} /></div>)}</td>}
 				</tr>
 			))}
 		</tbody>
@@ -85,9 +96,6 @@ const { label, sections, details = false } = Astro.props;
 	thead th { font-weight: 400; }
 	thead th:first-child { width: 46px; }
 	thead th:nth-child(2) { width: 170px; }
-	.has-details thead th:nth-child(3) { width: 40px; }
-	.has-details thead th:nth-child(4) { width: 120px; }
-	.has-details thead th:last-child { width: 180px; }
 	tbody tr[data-section] { background: var(--color-reference-black); }
 	tbody tr:nth-child(even of :not(.group, [hidden])) { background: var(--color-reference-stripe); }
 	.reference-table[hidden], tbody[hidden], tbody tr[hidden], .requirement[hidden] { display: none; }
@@ -108,7 +116,10 @@ const { label, sections, details = false } = Astro.props;
 	.unavailable .name, .unavailable .effect { color: var(--color-text-muted); }
 	.unavailable .effect :global(span) { color: inherit !important; }
 	.unavailable .entry-icon { opacity: .5; }
-	.key { text-align: center; }
+	.ability-meta, .values { font-size: var(--font-size-tiny); color: var(--color-text-muted); }
+	.ability-meta { font-weight: 400; }
+	.ability-meta .key { white-space: nowrap; }
+	.values { display: flex; flex-wrap: wrap; column-gap: var(--space-3); margin-top: var(--space-1); }
 	.effect p { margin: 0; }
 	.effect p + p { margin-top: var(--space-1); }
 	tr[id] { scroll-margin-block-start: calc(var(--reference-filter-height, 0px) + var(--space-1)); }
@@ -120,21 +131,15 @@ const { label, sections, details = false } = Astro.props;
 		thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 		tbody tr {
 			display: grid;
-			grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, max-content);
+			grid-template-columns: 46px minmax(0, 1fr);
 			border-bottom: 1px solid var(--color-row-line);
 		}
 		th, td { border: 0; }
 		tbody tr.group, .group th { display: block; }
 		.entry-icon { grid-area: 1 / 1 / span 3; }
 		.name { grid-column: 2; }
-		.key, .type { grid-row: 1; }
-		.key { grid-column: 3; }
-		.type { grid-column: 4; max-width: 15ch; }
 		td:empty { display: none; }
-		.effect, .values { grid-column: 2 / -1; }
-		.label .name, .label .effect { grid-column: 1 / -1; }
-	}
-	@media (max-width: 340px) {
-		.type { max-width: 12ch; }
+		td:not(.entry-icon) { grid-column: 2; }
+		.label .name, .label td:not(.entry-icon) { grid-column: 1 / -1; }
 	}
 </style>

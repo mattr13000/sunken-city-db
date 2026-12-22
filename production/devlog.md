@@ -2,6 +2,18 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-28 (Corrections after the review)
+
+- What: Set the values apart from the effect text, name the key for screen readers, and check that entries without details have no empty line.
+- Why: Values touched the effect on phones, and the key lost its label with its column.
+- Next: None.
+
+## SCDB-28 (Merge talent pages and move key and type under ability names)
+
+- What: Show one Talents section per hero, with key and type below ability names and values below effects.
+- Why: Players can scan talents in one list and read effects in a wider column.
+- Next: None.
+
 ## SCDB-30 (Site favicon)
 
 - What: Show a gold temple sinking into the water as the icon of every page.

@@ -71,16 +71,15 @@ const sections = [
 			...abilities.map(entry => abilityRow(entry)),
 		],
 	})),
-	...[1, 2].map(page => ({
+	{
 		section: 'talents',
 		title: 'Talents',
-		description: 'Page ' + page,
-		rows: talents.filter(({ talent }) => talent.page === page).map(({ talent, needsAny, unusableIn }) => ({
+		rows: talents.map(({ talent, needsAny, unusableIn }) => ({
 			...entryRow(talent, 'talent'),
 			unusableIn,
 			needs: unusableIn.length ? 'Needs ' + needsAny.join(' or ') : undefined,
 		})),
-	})),
+	},
 ];
 
 const statLine = [
@@ -124,7 +123,7 @@ const statLine = [
 			</div>
 		</header>
 		<FilteredReference groups={filterGroups}>
-			<ReferenceTable label={heroClass.name + ' abilities, specializations and talents'} sections={sections} details />
+			<ReferenceTable label={heroClass.name + ' abilities, specializations and talents'} sections={sections} />
 		</FilteredReference>
 	</div>
 </BaseLayout>
