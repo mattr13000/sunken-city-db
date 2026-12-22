@@ -1,19 +1,27 @@
 ---
 // One page per class: stats, talents (two shop pages) and abilities on icon boards, then every specialization
 // with its Mastery effect, always visible.
+import { existsSync, readdirSync } from 'node:fs';
+import { hasPortrait } from '../../lib/portraits.js';
 import Board from '../../components/Board.astro';
+import HeroPortrait from '../../components/HeroPortrait.astro';
 import Icon from '../../components/Icon.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listClasses, talentsOnPage } from '../../lib/classes.js';
 
 export function getStaticPaths() {
-	return listClasses().map(heroClass => ({ params: { id: heroClass.id }, props: { heroClass } }));
+	const directory = 'public/portraits';
+	const portraits = new Set(existsSync(directory) ? readdirSync(directory) : []);
+	return listClasses().map(heroClass => ({
+		params: { id: heroClass.id },
+		props: { heroClass, showPortrait: hasPortrait(heroClass.id, portraits) },
+	}));
 }
 
 const HEADER_ICON = 48;
 const ABILITY_COLUMNS = 4;
-const { heroClass } = Astro.props;
+const { heroClass, showPortrait } = Astro.props;
 const { stats } = heroClass;
 const talentPages = [1, 2].map(pageNumber => ({
 	pageNumber,
@@ -48,6 +56,7 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 
 <BaseLayout title={heroClass.name} description={description}>
 	<div style={`--accent:${heroClass.color}`}>
+		{showPortrait && <HeroPortrait id={heroClass.id} hero={heroClass.hero} />}
 		<div class="page-head">
 			<Icon name={heroClass.icon} size={HEADER_ICON} label={heroClass.name} />
 			<div>
@@ -137,6 +146,16 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 </BaseLayout>
 
 <style>
+	h2, .tablist {
+		clear: right;
+	}
+
+	@media (min-width: 1200px) {
+		.tablist, .tab-heading {
+			clear: none;
+		}
+	}
+
 	.stats {
 		display: flex;
 		flex-wrap: wrap;

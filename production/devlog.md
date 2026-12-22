@@ -2,6 +2,18 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-9 (Batch render approved hero previews)
+
+- What: Render embedded heroes offline and show a loop only when the matching still exists. Label the Exosuit and Ice Shaman variants.
+- Why: Let visitors see heroes move without downloading a 3D engine.
+- Next: Review all 20 previews and obtain the missing Siren model.
+
+## SCDB-8 (Preview the Druid idle loop on the class page)
+
+- What: Add a transparent Druid loop, pause control and reduced-motion still.
+- Why: Check the framing and file size before batch rendering.
+- Next: Apply the approved framing to the remaining embedded heroes.
+
 ## SCDB-7 (Base-game icons from the local Warcraft III install)
 
 - What: the extractor reads the icons the map does not embed from the local Warcraft III installation (minimal CASC reader, classic look), including objects that keep their base icon; 60 icons added, 8 Tidewarrior icons stay missing because the game lacks them too.

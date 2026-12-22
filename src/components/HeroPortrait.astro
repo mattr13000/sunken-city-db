@@ -1,0 +1,130 @@
+---
+// Offline-rendered idle loop. The still remains usable without scripts or video support.
+const { id, hero } = Astro.props;
+const forms: Record<string, string> = { tinker: 'Exosuit', shaman: 'Ice Shaman' };
+const path = import.meta.env.BASE_URL + 'portraits/' + id;
+---
+
+<div class="portrait" data-portrait>
+	<img width="512" height="512" src={path + '.webp'} alt={hero} />
+	<video hidden muted loop playsinline preload="none" data-src={path + '.webm'} aria-hidden="true"></video>
+	{forms[id] && <span class="form">{forms[id]}</span>}
+	<button type="button" hidden aria-label="Pause animation">
+		<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+			<path d="M3 2h4v12H3zm6 0h4v12H9z" />
+			<path d="M4 2l10 6-10 6z" />
+		</svg>
+	</button>
+</div>
+
+<script>
+	const portrait = document.querySelector<HTMLElement>('[data-portrait]');
+	const video = portrait?.querySelector('video');
+	const button = portrait?.querySelector('button');
+	const still = portrait?.querySelector('img');
+	if (video && button && still && video.canPlayType('video/webm; codecs="vp9"')) {
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+		const showStill = () => {
+			video.hidden = true;
+			button.hidden = true;
+			still.hidden = false;
+		};
+		const updateMotion = () => {
+			if (reduced.matches) {
+				video.pause();
+				showStill();
+			} else {
+				video.src = video.dataset.src ?? '';
+				video.play().catch(showStill);
+			}
+		};
+		video.addEventListener('playing', () => {
+			still.hidden = true;
+			video.hidden = false;
+			button.hidden = false;
+			button.setAttribute('aria-label', 'Pause animation');
+			button.classList.remove('paused');
+		});
+		video.addEventListener('error', showStill);
+		video.addEventListener('pause', () => {
+			button.setAttribute('aria-label', 'Play animation');
+			button.classList.add('paused');
+		});
+		button.addEventListener('click', () => {
+			if (video.paused) video.play().catch(showStill);
+			else video.pause();
+		});
+		reduced.addEventListener('change', updateMotion);
+		updateMotion();
+	}
+</script>
+
+<style>
+	.portrait {
+		position: relative;
+		float: right;
+		width: clamp(6rem, 19vw, 8rem);
+		margin-left: var(--space-3);
+		margin-bottom: var(--space-8);
+		background: radial-gradient(ellipse at 50% 91%, var(--color-surface-deep), transparent 35%);
+	}
+
+	img, video {
+		width: 100%;
+		height: auto;
+		vertical-align: middle;
+	}
+
+	.form {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: calc(100% - var(--space-8));
+		font-size: var(--font-size-tiny);
+		line-height: 1.25;
+		color: var(--color-text-muted);
+		text-align: center;
+	}
+
+	button {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-text-muted);
+		cursor: pointer;
+	}
+
+	button:hover, button:focus-visible {
+		color: var(--color-accent);
+	}
+
+	svg {
+		vertical-align: middle;
+	}
+
+	.paused path:first-child, button:not(.paused) path:last-child {
+		display: none;
+	}
+
+	@media (min-width: 1200px) {
+		.portrait {
+			width: min(22vw, 18rem);
+			margin-top: var(--space-6);
+			margin-bottom: 0;
+			margin-left: var(--space-6);
+		}
+		.form {
+			width: 100%;
+		}
+
+		button {
+			top: auto;
+			bottom: 0;
+		}
+	}
+</style>
