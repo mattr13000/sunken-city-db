@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-6 (Items page with combinable filters)
+
+- What: /items/ lists the 169 shop items; 28 category chips combine as "All selected" (game default) or "Any selected", with text search, sort and the filter kept in the URL; each item opens its tooltip, "Built from" and "Used in".
+- Why: the user asked for the in-game combinable item filters on the site.
+- Next: user review of the page; SCDB-2 search.
+
 ## SCDB-5 (Glyph pages)
 
 - What: /glyphs/ shows the 32 glyphs on one board per type with the detail panel; sidebar glyphs link to their detail.

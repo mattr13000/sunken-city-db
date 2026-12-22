@@ -1,0 +1,311 @@
+---
+// Shop items with the in-game combinable filters: pick categories, then keep items holding all of them or any.
+// The filter lives in the URL (?categories=armor,health&match=any&q=ring) so the sidebar can link to a category.
+// Without scripts the whole list shows and each item still opens on click.
+import Icon from '../../components/Icon.astro';
+import Tooltip from '../../components/Tooltip.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { tooltipToPlainText } from '../../lib/tooltip.js';
+import { countComponents, groupCategories, listCategories, listRecipesUsing, listShopItems } from '../../lib/shop.js';
+
+const CHIP_ICON = 20;
+const ROW_ICON = 32;
+const categoryNames = new Map(listCategories().map(category => [category.id, category.name]));
+const items = listShopItems().map((shopItem, position) => ({
+	...shopItem,
+	position,
+	categoryNames: shopItem.categories.map(categoryId => categoryNames.get(categoryId)),
+	searchText: `${shopItem.name} ${tooltipToPlainText(shopItem.tooltip)}`.toLowerCase(),
+	builtFrom: countComponents(shopItem),
+	usedIn: listRecipesUsing(shopItem.id),
+}));
+---
+
+<BaseLayout title="Shop items" description={`The ${items.length} Sunken City shop items with combinable category filters.`}>
+	<h1>Shop items</h1>
+	<p class="muted">
+		{items.length} items sold in the shop. Pick categories to filter them like in game: items holding all the selected
+		categories, or any of them.
+	</p>
+
+	<form class="filters" data-item-filter>
+		<div class="filter-bar">
+			<label class="search">
+				<span class="visually-hidden">Search items</span>
+				<input type="search" name="q" placeholder="Search name or effect" autocomplete="off" />
+			</label>
+			<fieldset class="match">
+				<legend class="visually-hidden">Match</legend>
+				<label><input type="radio" name="match" value="all" checked /> All selected</label>
+				<label><input type="radio" name="match" value="any" /> Any selected</label>
+			</fieldset>
+			<label class="sort">
+				Sort
+				<select name="sort">
+					<option value="shop">Shop order</option>
+					<option value="cost-up">Cost, low first</option>
+					<option value="cost-down">Cost, high first</option>
+					<option value="name">Name</option>
+				</select>
+			</label>
+			<button type="reset" class="clear">Clear</button>
+		</div>
+		{
+			groupCategories().map(group => (
+				<fieldset class="chips">
+					<legend>{group.name}</legend>
+					{group.categories.map(category => (
+						<label class="chip">
+							<input type="checkbox" name="categories" value={category.id} />
+							<Icon name={category.icon} size={CHIP_ICON} label={category.name} />
+							{category.name}
+							<span class="chip-count">{category.itemCount}</span>
+						</label>
+					))}
+				</fieldset>
+			))
+		}
+	</form>
+
+	<p class="result-count muted" aria-live="polite" data-result-count>{items.length} items</p>
+
+	<ul class="item-list" data-item-list>
+		{
+			items.map(shopItem => (
+				<li
+					data-categories={shopItem.categories.join(' ')}
+					data-search={shopItem.searchText}
+					data-cost={shopItem.cost}
+					data-name={shopItem.name}
+					data-position={shopItem.position}
+				>
+					<details id={`item-${shopItem.id}`} style={shopItem.color ? `--rarity:${shopItem.color}` : undefined}>
+						<summary>
+							<Icon name={shopItem.icon} size={ROW_ICON} label={shopItem.name} />
+							<span class="item-name">
+								{shopItem.name}
+								{shopItem.kind !== 'Shop Item' && <span class="kind">{shopItem.kind}</span>}
+							</span>
+							<span class="item-tags">{shopItem.categoryNames.join(' · ')}</span>
+							<span class="cost">{shopItem.cost} g</span>
+						</summary>
+						<div class="item-body">
+							<Tooltip text={shopItem.tooltip} />
+							{shopItem.builtFrom.length > 0 && (
+								<p>
+									Built from{' '}
+									{shopItem.builtFrom.map(({ shopItem: component, count }, index) => (
+										<>
+											{index > 0 && ' + '}
+											{count > 1 && `${count} × `}
+											<a href={`#item-${component.id}`}>{component.name}</a>
+										</>
+									))}
+								</p>
+							)}
+							{shopItem.usedIn.length > 0 && (
+								<p>
+									Used in{' '}
+									{shopItem.usedIn.map((recipe, index) => (
+										<>
+											{index > 0 && ', '}
+											<a href={`#item-${recipe.id}`}>{recipe.name}</a>
+										</>
+									))}
+								</p>
+							)}
+						</div>
+					</details>
+				</li>
+			))
+		}
+	</ul>
+	<p class="muted" data-no-result hidden>No item holds this combination. Try "Any selected" or fewer categories.</p>
+
+	<script>
+		import { enhanceItemFilter } from '../../scripts/item-list.js';
+
+		enhanceItemFilter(document);
+	</script>
+</BaseLayout>
+
+<style>
+	.filters {
+		display: none;
+		gap: var(--space-2);
+		margin: var(--space-4) 0 var(--space-2);
+	}
+
+	:global(.js) .filters {
+		display: grid;
+	}
+
+	.filter-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+		align-items: center;
+	}
+
+	input[type='search'],
+	select,
+	.clear {
+		background: var(--color-surface);
+		color: var(--color-text);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		padding: var(--space-1) var(--space-2);
+		font: inherit;
+	}
+
+	input[type='search'] {
+		width: min(100%, 260px);
+	}
+
+	.clear {
+		cursor: pointer;
+	}
+
+	fieldset {
+		border: 0;
+		margin: 0;
+		padding: 0;
+	}
+
+	.match {
+		display: flex;
+		gap: var(--space-3);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1);
+	}
+
+	.chips legend {
+		float: left;
+		width: 4rem;
+		padding-top: var(--space-1);
+		color: var(--color-text-muted);
+		font-size: var(--font-size-small);
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		padding: 2px var(--space-2) 2px 2px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		font-size: var(--font-size-small);
+		cursor: pointer;
+	}
+
+	.chip input {
+		position: absolute;
+		opacity: 0;
+	}
+
+	.chip:has(input:checked) {
+		border-color: var(--color-accent);
+		background: var(--color-hover);
+		color: var(--color-accent);
+	}
+
+	.chip:has(input:focus-visible) {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	.chip-count {
+		color: var(--color-text-muted);
+		font-size: var(--font-size-tiny);
+	}
+
+	.item-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.item-list li {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	summary {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas: 'icon name cost' 'icon tags cost';
+		column-gap: var(--space-3);
+		align-items: center;
+		padding: var(--space-2);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover,
+	[open] > summary {
+		background: var(--color-hover);
+	}
+
+	summary > :global(.icon) {
+		grid-area: icon;
+	}
+
+	.item-name {
+		grid-area: name;
+		font-weight: 600;
+		color: color-mix(in srgb, var(--rarity, var(--color-text)) 65%, var(--color-text));
+	}
+
+	.kind {
+		margin-left: var(--space-2);
+		font-size: var(--font-size-tiny);
+		font-weight: 400;
+		color: var(--color-text-muted);
+	}
+
+	.item-tags {
+		grid-area: tags;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-tiny);
+	}
+
+	.cost {
+		grid-area: cost;
+		color: var(--color-gold);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.item-body {
+		padding: 0 var(--space-2) var(--space-3) calc(32px + var(--space-3) + var(--space-2));
+	}
+
+	.item-body p {
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-small);
+	}
+
+	.result-count {
+		font-size: var(--font-size-small);
+		margin: var(--space-2) 0;
+	}
+
+	@media (max-width: 720px) {
+		.item-body {
+			padding-left: var(--space-2);
+		}
+
+		.chips legend {
+			float: none;
+			width: auto;
+		}
+	}
+</style>
