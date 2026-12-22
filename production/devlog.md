@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-1 (Art direction for the site)
+
+- What: the validated mockup is in the site: dark game-UI tokens, foldable sidebar (Classes, Glyphs, Items), talent and ability boards with a detail panel, Page 1/2 and Talents/Abilities tabs, specializations with Mastery always visible, "Browse" menu on phones.
+- Why: the user chose variant 4's look with variant 9's side navigation and validated the mockup.
+- Next: adjust details with the user as pages get used.
+
 ## SCDB-4 (Extract glyphs and shop items)
 
 - What: the extractor writes glyphs.json (32), items.json (28 categories, 169 items, 103 recipes) and one WebP per icon in public/icons/ instead of an atlas; ability tooltips lose the empty runtime "Cooldown:" line.

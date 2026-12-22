@@ -1,5 +1,7 @@
 ---
-// One page per class: base stats, specializations with their Mastery effect, talents by shop page, abilities.
+// One page per class: stats, talents (two shop pages) and abilities on icon boards, then every specialization
+// with its Mastery effect, always visible.
+import Board from '../../components/Board.astro';
 import Icon from '../../components/Icon.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -9,176 +11,153 @@ export function getStaticPaths() {
 	return listClasses().map(heroClass => ({ params: { id: heroClass.id }, props: { heroClass } }));
 }
 
+const HEADER_ICON = 48;
+const ABILITY_COLUMNS = 4;
 const { heroClass } = Astro.props;
 const { stats } = heroClass;
-const talentPages = [1, 2].map(pageNumber => ({ pageNumber, talents: talentsOnPage(heroClass, pageNumber) }));
-const statRows = [
-	['Strength', `${stats.strength} (+${stats.strengthPerLevel}/level)`],
-	['Agility', `${stats.agility} (+${stats.agilityPerLevel}/level)`],
-	['Intelligence', `${stats.intelligence} (+${stats.intelligencePerLevel}/level)`],
-	['Health', stats.health],
+const talentPages = [1, 2].map(pageNumber => ({
+	pageNumber,
+	entries: talentsOnPage(heroClass, pageNumber).map(talent => ({
+		key: `talent-${talent.id}`,
+		name: talent.name,
+		icon: talent.icon,
+		tooltip: talent.tooltip,
+		note: `Talent · page ${pageNumber}`,
+	})),
+}));
+const abilities = heroClass.abilities.map(ability => ({
+	key: `ability-${ability.id}`,
+	name: ability.name,
+	icon: ability.icon,
+	hotkey: ability.hotkey,
+	tooltip: ability.tooltip,
+}));
+const statLine = [
+	['Str', stats.strength, stats.strengthPerLevel],
+	['Agi', stats.agility, stats.agilityPerLevel],
+	['Int', stats.intelligence, stats.intelligencePerLevel],
+	['HP', stats.health],
 	['Mana', stats.mana],
 	['Armor', stats.armor],
-	['Attack range', stats.range],
-	['Attack cooldown', `${stats.attackCooldown} s`],
+	['Range', stats.range],
+	['Attack', stats.attackCooldown && `${stats.attackCooldown}s`],
 ];
 const specNames = heroClass.specializations.map(spec => spec.name).join(', ');
 const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: ${specNames} specializations, Mastery effects, talents and abilities.`;
 ---
 
 <BaseLayout title={heroClass.name} description={description}>
-	<div class="class-header" style={`--class-color:${heroClass.color}`}>
-		<Icon name={heroClass.icon} size={72} label={heroClass.name} />
-		<div>
-			<h1><span class="class-dot" />{heroClass.name}</h1>
-			<p class="muted">{heroClass.hero} · {heroClass.attribute} hero</p>
+	<div style={`--accent:${heroClass.color}`}>
+		<div class="page-head">
+			<Icon name={heroClass.icon} size={HEADER_ICON} label={heroClass.name} />
+			<div>
+				<h1>{heroClass.name}</h1>
+				<div class="muted">{heroClass.hero} · {heroClass.attribute}</div>
+			</div>
 		</div>
-	</div>
+		<p class="stats">
+			{
+				statLine.map(([label, value, perLevel]) => (
+					<span>
+						{label} <b>{value ?? '–'}</b>
+						{perLevel !== undefined && ` +${perLevel}`}
+					</span>
+				))
+			}
+		</p>
 
-	<dl class="stats">
-		{
-			statRows.map(([label, value]) => (
-				<div>
-					<dt class="muted">{label}</dt>
-					<dd>{value ?? '–'}</dd>
-				</div>
-			))
-		}
-	</dl>
-	{heroClass.description && <Tooltip text={heroClass.description} />}
+		<div class="tablist" role="tablist" aria-label="Talents and abilities">
+			<button type="button" class="tab" role="tab" aria-controls="talents" aria-selected="true">Talents</button>
+			<button type="button" class="tab" role="tab" aria-controls="abilities" aria-selected="false">Abilities</button>
+		</div>
 
-	<h2>Specializations and Mastery</h2>
-	<ul class="card-grid">
-		{
-			heroClass.specializations.map(spec => (
-				<li class="card spec">
-					<h3>{spec.name}</h3>
-					{spec.mastery.map(line => (
-						<div>
-							<p class="mastery-label">Mastery</p>
-							<Tooltip text={line} />
-						</div>
-					))}
-					{spec.effects.length > 0 && <Tooltip text={spec.effects.join('\n')} />}
-				</li>
-			))
-		}
-	</ul>
-
-	<h2>Talents</h2>
-	<div class="talent-pages">
-		{
-			talentPages.map(({ pageNumber, talents }) => (
-				<section>
-					<h3 class="muted">Page {pageNumber}</h3>
-					<ul class="plain-list">
-						{talents.map(talent => (
-							<li class="entry">
-								<Icon name={talent.icon} label={talent.name} />
-								<div>
-									<strong>{talent.name}</strong>
-									<Tooltip text={talent.tooltip} />
-								</div>
-							</li>
-						))}
-					</ul>
-				</section>
-			))
-		}
-	</div>
-
-	<h2>Abilities</h2>
-	<ul class="plain-list">
-		{
-			heroClass.abilities.map(ability => (
-				<li class="entry">
-					<Icon name={ability.icon} label={ability.name} />
-					<div>
-						<strong>{ability.name}</strong>
-						{ability.hotkey && <kbd>{ability.hotkey}</kbd>}
-						{ability.tooltip ? (
-							<Tooltip text={ability.tooltip} />
-						) : (
-							<p class="muted">No tooltip in the map.</p>
-						)}
+		<section id="talents" class="is-active" data-tab-panel>
+			<h2 class="tab-heading">Talents</h2>
+			<div class="tablist small" role="tablist" aria-label="Talent shop page">
+				{
+					talentPages.map(({ pageNumber }) => (
+						<button
+							type="button"
+							class="tab"
+							role="tab"
+							aria-controls={`talent-page-${pageNumber}`}
+							aria-selected={String(pageNumber === 1)}
+						>
+							Page {pageNumber}
+						</button>
+					))
+				}
+			</div>
+			{
+				talentPages.map(({ pageNumber, entries }) => (
+					<div id={`talent-page-${pageNumber}`} class:list={{ 'is-active': pageNumber === 1 }} data-tab-panel>
+						<h3 class="tab-heading muted">Page {pageNumber}</h3>
+						<Board entries={entries} />
 					</div>
-				</li>
-			))
+				))
+			}
+		</section>
+
+		<section id="abilities" data-tab-panel>
+			<h2 class="tab-heading">Abilities</h2>
+			<Board entries={abilities} columns={ABILITY_COLUMNS} />
+		</section>
+
+		<h2>Specializations &amp; Mastery</h2>
+		<ul class="cards">
+			{
+				heroClass.specializations.map(spec => (
+					<li class="card">
+						<h3>{spec.name}</h3>
+						{spec.mastery.map(line => (
+							<div class="mastery">
+								<span class="mastery-label">Mastery</span>
+								<Tooltip text={line} bare />
+							</div>
+						))}
+						{spec.effects.length > 0 && (
+							<div class="effects">
+								<Tooltip text={spec.effects.join('\n')} bare />
+							</div>
+						)}
+					</li>
+				))
+			}
+		</ul>
+
+		{
+			heroClass.description && (
+				<>
+					<h2>About the hero</h2>
+					<Tooltip text={heroClass.description} />
+				</>
+			)
 		}
-	</ul>
+	</div>
 </BaseLayout>
 
 <style>
-	.class-header {
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
-		margin-bottom: var(--space-4);
-	}
-
-	.class-header h1,
-	.class-header p {
-		margin: 0;
-	}
-
 	.stats {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-		gap: var(--space-2) var(--space-4);
-		margin: 0 0 var(--space-4);
-	}
-
-	.stats dt {
-		font-size: var(--font-size-small);
-	}
-
-	.stats dd {
-		margin: 0;
-	}
-
-	.spec {
-		flex-direction: column;
-	}
-
-	.spec h3 {
-		margin: 0;
-	}
-
-	.mastery-label {
-		margin: 0 0 var(--space-1);
-		font-size: var(--font-size-small);
-		font-weight: 700;
-	}
-
-	.talent-pages {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-		gap: var(--space-6);
-	}
-
-	.plain-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	.entry {
 		display: flex;
-		gap: var(--space-3);
-		padding-block: var(--space-3);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.entry strong {
-		display: inline-block;
-		margin-bottom: var(--space-1);
-	}
-
-	kbd {
-		margin-inline-start: var(--space-2);
-		padding: 0 var(--space-1);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-4);
+		color: var(--color-text-muted);
 		font-size: var(--font-size-small);
+		margin: var(--space-2) 0 var(--space-1);
+	}
+
+	.stats b {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
+	.mastery,
+	.effects {
+		font-size: var(--font-size-small);
+		margin-top: var(--space-1);
+	}
+
+	.effects {
+		color: var(--color-text-soft);
 	}
 </style>

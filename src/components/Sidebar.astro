@@ -1,0 +1,187 @@
+---
+// Site browser: foldable Classes, Glyphs and Items sections. The section holding the current page starts open.
+import Icon from './Icon.astro';
+import { groupClassesByAttribute, listClasses } from '../lib/classes.js';
+import { groupCategories, groupGlyphsByType, listGlyphs, listShopItems } from '../lib/shop.js';
+
+const SIDEBAR_ICON = 22;
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+const section = ['classes', 'glyphs', 'items'].find(name => path.startsWith(`${base}${name}/`)) ?? 'classes';
+const isCurrent = href => path === href;
+---
+
+<nav class="sidebar" id="sidebar" aria-label="Browse">
+	<a class="brand" href={base}>Sunken City DB</a>
+
+	<details class="section" open={section === 'classes'}>
+		<summary>Classes<span class="count">{listClasses().length}</span></summary>
+		{
+			groupClassesByAttribute().map(group => (
+				<>
+					<p class="group">{group.attribute}</p>
+					{group.classes.map(heroClass => {
+						const href = `${base}classes/${heroClass.id}/`;
+						return (
+							<a class="row" href={href} style={`--accent:${heroClass.color}`} aria-current={isCurrent(href) ? 'page' : undefined}>
+								<Icon name={heroClass.icon} size={SIDEBAR_ICON} label={heroClass.name} />
+								{heroClass.name}
+							</a>
+						);
+					})}
+				</>
+			))
+		}
+		<a class="row extra" href={`${base}mastery/`} aria-current={isCurrent(`${base}mastery/`) ? 'page' : undefined}>Mastery by specialization</a>
+	</details>
+
+	<details class="section" open={section === 'glyphs'}>
+		<summary>Glyphs<span class="count">{listGlyphs().length}</span></summary>
+		{
+			groupGlyphsByType().map(group => (
+				<>
+					<p class="group">{group.type}</p>
+					{group.glyphs.map(glyph => (
+						<a class="row" href={`${base}glyphs/#${glyph.id}`}>
+							<Icon name={glyph.icon} size={SIDEBAR_ICON} label={glyph.name} />
+							{glyph.name}
+						</a>
+					))}
+				</>
+			))
+		}
+	</details>
+
+	<details class="section" open={section === 'items'}>
+		<summary>Items<span class="count">{listShopItems().length}</span></summary>
+		<a class="row extra" href={`${base}items/`}>All shop items</a>
+		{
+			groupCategories().map(group => (
+				<>
+					<p class="group">{group.name}</p>
+					{group.categories.map(category => (
+						<a class="row" href={`${base}items/?categories=${category.id}`}>
+							<Icon name={category.icon} size={SIDEBAR_ICON} label={category.name} />
+							{category.name}
+							<span class="count">{category.itemCount}</span>
+						</a>
+					))}
+				</>
+			))
+		}
+	</details>
+</nav>
+
+<style>
+	.sidebar {
+		background: var(--color-sidebar);
+		border-right: 1px solid var(--color-border);
+		padding: var(--space-3) var(--space-2);
+		overflow-y: auto;
+		max-height: 100vh;
+		position: sticky;
+		top: 0;
+	}
+
+	.brand {
+		display: block;
+		font-weight: 700;
+		font-size: 1rem;
+		padding: var(--space-1) var(--space-2) var(--space-3);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.section {
+		margin-bottom: var(--space-1);
+	}
+
+	summary {
+		list-style: none;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2);
+		border-radius: var(--radius);
+		font-weight: 600;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::before {
+		content: '▸';
+		color: var(--color-text-muted);
+		transition: transform 0.15s;
+	}
+
+	[open] > summary::before {
+		transform: rotate(90deg);
+	}
+
+	summary:hover,
+	.row:hover {
+		background: var(--color-hover);
+	}
+
+	.count {
+		margin-left: auto;
+		color: var(--color-text-muted);
+		font-weight: 400;
+		font-size: var(--font-size-tiny);
+	}
+
+	.group {
+		color: var(--color-text-muted);
+		font-size: var(--font-size-tiny);
+		margin: 0;
+		padding: var(--space-2) var(--space-2) 2px 30px;
+	}
+
+	.row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: 3px var(--space-2) 3px 26px;
+		border-radius: var(--radius);
+		color: var(--color-text-muted);
+		text-decoration: none;
+	}
+
+	.row:hover {
+		color: var(--color-text);
+	}
+
+	.row[aria-current='page'] {
+		background: var(--color-hover);
+		color: var(--accent, var(--color-accent));
+		font-weight: 600;
+	}
+
+	.row.extra {
+		padding-left: 30px;
+		margin-block: var(--space-1);
+		color: var(--color-link);
+	}
+
+	@media (max-width: 720px) {
+		.sidebar {
+			position: static;
+			max-height: none;
+			border-right: 0;
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		:global(.js) .sidebar:not(.is-open) {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		summary::before {
+			transition: none;
+		}
+	}
+</style>

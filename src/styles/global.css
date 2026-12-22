@@ -1,4 +1,5 @@
 /* Base layout and shared element styles. Values come from tokens.css. */
+/* html.js is set before first paint when scripts run: tabs and boards then show one panel at a time. */
 
 *,
 *::before,
@@ -14,6 +15,11 @@ body {
 	font: var(--font-size-body) / 1.5 var(--font-body);
 }
 
+button {
+	font: inherit;
+	color: inherit;
+}
+
 a {
 	color: var(--color-link);
 }
@@ -25,54 +31,210 @@ a {
 
 h1,
 h2,
-h3 {
-	line-height: 1.15;
-	margin: 0 0 var(--space-3);
+h3,
+h4 {
+	line-height: 1.2;
+	margin: 0 0 var(--space-2);
 }
 
 h1 {
 	font-size: var(--font-size-title);
+	font-weight: 600;
 }
 
 h2 {
 	font-size: var(--font-size-section);
-	margin-top: var(--space-8);
-}
-
-h3 {
-	font-size: var(--font-size-body);
-}
-
-.page {
-	max-width: var(--content-width);
-	margin: 0 auto;
-	padding: var(--space-6) max(var(--space-4), 4vw);
+	margin-top: var(--space-6);
 }
 
 .muted {
 	color: var(--color-text-muted);
 }
 
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 .scroll {
 	overflow-x: auto;
 }
 
-.card-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+/* Page header: icon, name and subtitle. */
+.page-head {
+	display: flex;
 	gap: var(--space-3);
+	align-items: center;
+	margin-bottom: var(--space-2);
+}
+
+.page-head h1 {
+	margin: 0;
+	color: var(--accent, var(--color-text));
+}
+
+/* Tabs, also used as the talent page switcher. */
+.tablist {
+	display: none;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: var(--space-4) 0 var(--space-3);
+}
+
+.js .tablist {
+	display: flex;
+}
+
+.tab {
+	padding: var(--space-1) var(--space-4);
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--color-hover);
+	cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+	background: var(--accent, var(--color-accent));
+	color: var(--color-text-on-accent);
+	font-weight: 700;
+}
+
+.tablist.small .tab {
+	padding: 0 var(--space-3);
+	border: 1px solid var(--color-border);
+	background: none;
+	color: var(--color-text-muted);
+	border-radius: var(--radius-small);
+}
+
+.tablist.small .tab[aria-selected='true'] {
+	color: var(--color-text);
+	border-color: var(--color-text-muted);
+	font-weight: 400;
+}
+
+.js .tab-heading {
+	display: none;
+}
+
+.js [data-tab-panel]:not(.is-active) {
+	display: none;
+}
+
+/* Icon board with its detail panel. */
+.board-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	align-items: flex-start;
+}
+
+.board {
+	display: none;
+	grid-template-columns: repeat(var(--board-columns, 3), var(--board-icon));
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background: var(--color-surface-deep);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-large);
+}
+
+.js .board {
+	display: grid;
+}
+
+.board button {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	border-radius: var(--radius-large);
+}
+
+.board .icon {
+	border-radius: var(--radius-large);
+	outline: 2px solid var(--color-border);
+}
+
+.board button[aria-pressed='true'] .icon {
+	outline: 3px solid var(--color-accent);
+	box-shadow: 0 0 16px var(--color-accent-glow);
+}
+
+.details {
+	flex: 1 1 280px;
+	display: grid;
+	gap: var(--space-2);
+}
+
+.js .details > :not(.is-active) {
+	display: none;
+}
+
+.detail {
+	display: flex;
+	gap: var(--space-3);
+	background: var(--color-tooltip-background);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-large);
+	padding: var(--space-3) var(--space-4);
+}
+
+.js .detail > .icon {
+	display: none;
+}
+
+.detail h3 {
+	color: var(--color-tooltip-title);
+	font-size: 1rem;
+	margin: 0 0 var(--space-1);
+}
+
+.detail small {
+	display: block;
+	margin-top: var(--space-2);
+	color: var(--color-text-muted);
+}
+
+kbd {
+	font: var(--font-size-tiny) var(--font-body);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-small);
+	padding: 0 var(--space-1);
+	margin-left: var(--space-2);
+	color: var(--color-text-muted);
+}
+
+/* Cards and tables. */
+.cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
 	padding: 0;
 	margin: 0;
 	list-style: none;
 }
 
 .card {
-	display: flex;
-	gap: var(--space-3);
-	padding: var(--space-3);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius);
+	flex: 1 1 220px;
 	background: var(--color-surface);
+	border-radius: var(--radius-large);
+	padding: var(--space-3);
+}
+
+.card h3 {
+	margin: 0 0 var(--space-1);
+}
+
+.mastery-label {
+	display: block;
+	color: var(--color-mastery-label);
+	font-size: var(--font-size-small);
+	font-weight: 700;
 }
 
 .class-dot {
@@ -80,8 +242,7 @@ h3 {
 	width: 0.7em;
 	height: 0.7em;
 	border-radius: 50%;
-	background: var(--class-color);
-	border: 1px solid var(--color-border);
+	background: var(--accent);
 	margin-inline-end: var(--space-2);
 }
 
@@ -98,7 +259,11 @@ td {
 	border-bottom: 1px solid var(--color-border);
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 720px) {
+	.board {
+		--board-columns: 3;
+	}
+
 	.stack thead {
 		display: none;
 	}

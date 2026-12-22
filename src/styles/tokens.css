@@ -1,26 +1,38 @@
-/* Design tokens: the only file allowed to hold colour literals. Minimal neutral theme, light and dark. */
-/* Tooltips stay on a dark surface in both themes: the map's colour codes are made for the game's black tooltips. */
+/* Design tokens: the only file allowed to hold colour literals. */
+/* Dark "game UI" direction: sidebar browser, talent boards and black tooltips like in game. */
+/* Tooltips keep a black surface: the map's colour codes are made for the game's black tooltips. */
 
 :root {
-	color-scheme: light dark;
-	--color-background: light-dark(#ffffff, #111315);
-	--color-surface: light-dark(#f4f5f6, #1a1d20);
-	--color-border: light-dark(#dfe2e5, #2c3035);
-	--color-text: light-dark(#16181a, #e9ecef);
-	--color-text-muted: light-dark(#5c6670, #9aa4ad);
-	--color-link: light-dark(#0b57d0, #8ab4f8);
-	--color-focus: light-dark(#0b57d0, #8ab4f8);
-	--color-tooltip-background: #15171a;
+	color-scheme: dark;
+	--color-background: #121417;
+	--color-sidebar: #0d0f12;
+	--color-surface: #1a1d21;
+	--color-surface-deep: #0b0d0f;
+	--color-hover: #1e2227;
+	--color-border: #2a2f35;
+	--color-border-strong: #3b4148;
+	--color-text: #dfe3e8;
+	--color-text-muted: #8a939d;
+	--color-text-soft: #c3c9cf;
+	--color-text-on-accent: #111111;
+	--color-accent: #ffcc00;
+	--color-accent-glow: #ffcc0066;
+	--color-link: #8ab4f8;
+	--color-focus: #ffcc00;
+	--color-tooltip-background: #000000;
 	--color-tooltip-text: #e6e6e6;
 	--color-tooltip-title: #ffcc00;
 	--color-mastery-label: #ff9f43;
-	--color-icon-fallback: #2c3035;
+	--color-icon-fallback: #000000;
+	--color-icon-fallback-text: #99aaaa;
+	--color-gold: #ffd75e;
 
-	--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-size-small: 0.875rem;
-	--font-size-body: 1rem;
-	--font-size-title: clamp(1.75rem, 4vw, 2.5rem);
-	--font-size-section: 1.25rem;
+	--font-body: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+	--font-size-tiny: 0.75rem;
+	--font-size-small: 0.8125rem;
+	--font-size-body: 0.875rem;
+	--font-size-title: 1.625rem;
+	--font-size-section: 0.9375rem;
 
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
@@ -29,6 +41,10 @@
 	--space-6: 1.5rem;
 	--space-8: 2rem;
 
+	--radius-small: 4px;
 	--radius: 6px;
-	--content-width: 72rem;
+	--radius-large: 10px;
+	--sidebar-width: 240px;
+	--content-width: 1100px;
+	--board-icon: 64px;
 }

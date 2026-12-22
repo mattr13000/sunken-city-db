@@ -1,36 +1,32 @@
 ---
-// Home: every playable class, grouped by primary attribute, each linking to its class page.
+// Home: every playable class grouped by primary attribute, then shortcuts to the glyphs and the item shop.
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { groupClassesByAttribute, listClasses, mapName } from '../lib/classes.js';
+import { listGlyphs, listShopItems } from '../lib/shop.js';
 
-const groups = groupClassesByAttribute();
+const CARD_ICON = 40;
 const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout>
-	<h1>Sunken City classes</h1>
+	<h1>Sunken City DB</h1>
 	<p class="muted">
-		The {listClasses().length} playable classes of {mapName}: specializations, what Mastery does in each one, talents
-		and abilities.
+		{listClasses().length} classes with their talents, specializations and Mastery effects, {listGlyphs().length} glyphs
+		and {listShopItems().length} shop items, read from the map file of {mapName}.
 	</p>
 	{
-		groups.map(group => (
+		groupClassesByAttribute().map(group => (
 			<section>
 				<h2>{group.attribute}</h2>
-				<ul class="card-grid">
+				<ul class="cards">
 					{group.classes.map(heroClass => (
-						<li>
-							<a class="card class-card" href={`${base}classes/${heroClass.id}/`}>
-								<Icon name={heroClass.icon} size={48} label={heroClass.name} />
+						<li class="card-link" style={`--accent:${heroClass.color}`}>
+							<a class="card" href={`${base}classes/${heroClass.id}/`}>
+								<Icon name={heroClass.icon} size={CARD_ICON} label={heroClass.name} />
 								<span>
-									<strong style={`--class-color:${heroClass.color}`}>
-										<span class="class-dot" />
-										{heroClass.name}
-									</strong>
-									<span class="muted class-specs">
-										{heroClass.specializations.map(spec => spec.name).join(' · ')}
-									</span>
+									<strong>{heroClass.name}</strong>
+									<span class="muted specs">{heroClass.specializations.map(spec => spec.name).join(' · ')}</span>
 								</span>
 							</a>
 						</li>
@@ -39,20 +35,39 @@ const base = import.meta.env.BASE_URL;
 			</section>
 		))
 	}
+	<h2>Also in the database</h2>
+	<ul class="cards">
+		<li class="card-link"><a class="card" href={`${base}mastery/`}><strong>Mastery by specialization</strong></a></li>
+		<li class="card-link"><a class="card" href={`${base}glyphs/`}><strong>Glyphs</strong></a></li>
+		<li class="card-link"><a class="card" href={`${base}items/`}><strong>Shop items and filters</strong></a></li>
+	</ul>
 </BaseLayout>
 
 <style>
-	.class-card {
+	.card-link {
+		display: flex;
+		flex: 1 1 220px;
+	}
+
+	.card {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
 		color: inherit;
 		text-decoration: none;
-		align-items: center;
+		border: 1px solid transparent;
 	}
 
-	.class-card:hover {
-		border-color: var(--color-text-muted);
+	.card:hover {
+		border-color: var(--color-border-strong);
+		background: var(--color-hover);
 	}
 
-	.class-specs {
+	strong {
+		color: var(--accent, var(--color-text));
+	}
+
+	.specs {
 		display: block;
 		font-size: var(--font-size-small);
 	}

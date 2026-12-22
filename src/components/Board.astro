@@ -1,0 +1,39 @@
+---
+// Icon board with a detail panel, like the in-game talent shop: click an icon to read it.
+// Without scripts the board is hidden and every detail is listed with its icon.
+import Icon from './Icon.astro';
+import Tooltip from './Tooltip.astro';
+
+const BOARD_ICON = 64;
+const DETAIL_ICON = 40;
+const { entries, columns = 3 } = Astro.props;
+---
+
+<div class="board-wrap" data-board>
+	<div class="board" style={`--board-columns:${columns}`}>
+		{
+			entries.map((entry, position) => (
+				<button type="button" aria-controls={entry.key} aria-pressed={String(position === 0)} aria-label={entry.name}>
+					<Icon name={entry.icon} size={BOARD_ICON} label={entry.name} />
+				</button>
+			))
+		}
+	</div>
+	<div class="details">
+		{
+			entries.map((entry, position) => (
+				<article id={entry.key} class:list={['detail', { 'is-active': position === 0 }]}>
+					<Icon name={entry.icon} size={DETAIL_ICON} label={entry.name} />
+					<div>
+						<h3>
+							{entry.name}
+							{entry.hotkey && <kbd>{entry.hotkey}</kbd>}
+						</h3>
+						{entry.tooltip ? <Tooltip text={entry.tooltip} bare /> : <p class="muted">No tooltip in the map.</p>}
+						{entry.note && <small>{entry.note}</small>}
+					</div>
+				</article>
+			))
+		}
+	</div>
+</div>
