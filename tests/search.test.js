@@ -1,5 +1,6 @@
 // Covers name normalization and search ranking.
 import { expect, test } from 'vitest';
+import { listClasses } from '../src/lib/classes.js';
 import { buildSearchIndex, matchSearch } from '../src/lib/search.js';
 
 test('ranks exact, prefix, word prefix and substring matches', () => {
@@ -49,4 +50,22 @@ test('builds one record per entry, classes first, with its kind and exact addres
 		['Shift', 'Glyph', 'glyphs/#G1'],
 	]);
 	expect(matchSearch(index, 'sha')[0].name).toBe('Shaman');
+});
+
+test.each([
+	['death-knight', 'A038', 'Plaguebearer'],
+	['tinker', 'A0C2', 'Napalm'],
+	['tinker', 'A0A5', 'Exosuit'],
+	['tinker', 'A0C1', 'Master Engineer'],
+	['feral-druid', 'A0MQ', 'Bear Form'],
+	['feral-druid', 'A0MS', 'Cat Form'],
+	['feral-druid', 'A0E8', 'Ferocity'],
+	['druid', 'A095', 'Tree of Life Form'],
+	['necromancer', 'A0FR', 'Raise Dead'],
+	['warlock', 'A0LI', 'Agony'],
+])('indexes %s ability %s by name', (classId, abilityId, name) => {
+	const index = buildSearchIndex(listClasses(), [], [], icon => icon);
+	expect(matchSearch(index, name)).toContainEqual(
+		expect.objectContaining({ name, href: `classes/${classId}/#ability-${abilityId}` }),
+	);
 });

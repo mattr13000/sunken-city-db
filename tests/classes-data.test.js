@@ -10,6 +10,7 @@ const PLAYABLE_CLASS_COUNT = 21;
 const CLASSES_PER_ATTRIBUTE = 7;
 const MINIMUM_TALENTS = 15;
 const MAXIMUM_TALENTS = 18;
+const SPECIALIZATION_REPLACEMENT_COUNT = 21;
 
 describe('class database', () => {
 	it('lists the 21 playable classes, 7 per attribute', () => {
@@ -33,6 +34,32 @@ describe('class database', () => {
 			expect(heroClass.specializations.length).toBeGreaterThanOrEqual(2);
 			for (const spec of heroClass.specializations) {
 				expect(spec.mastery.length, `${heroClass.name} ${spec.name}`).toBeGreaterThan(0);
+			}
+		}
+	});
+
+	it('lists both abilities named by each specialization replacement', () => {
+		const aliases = { Backdraft: 'Backdraft (Fire)', 'Tree of Life': 'Tree of Life Form' };
+		let replacements = 0;
+		for (const heroClass of listClasses()) {
+			const names = heroClass.abilities.map(ability => ability.name);
+			for (const effect of heroClass.specializations.flatMap(spec => spec.effects)) {
+				const match = effect.match(/Replaces \|c[\da-f]{8}(.+?)\|r with \|c[\da-f]{8}(.+?)\|r/i);
+				if (!match) continue;
+				replacements++;
+				for (const name of match.slice(1)) {
+					expect(names, heroClass.name).toContain(aliases[name] ?? name);
+				}
+			}
+		}
+		expect(replacements).toBe(SPECIALIZATION_REPLACEMENT_COUNT);
+	});
+
+	it('gives every ability a name and a tooltip', () => {
+		for (const heroClass of listClasses()) {
+			for (const ability of heroClass.abilities) {
+				expect(ability.name.trim(), ability.id).toBeTruthy();
+				expect(ability.tooltip.trim(), ability.id).toBeTruthy();
 			}
 		}
 	});

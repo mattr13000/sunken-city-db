@@ -34,7 +34,7 @@ How the extractor reads the map (`tools/extract/`):
 
 - `mpq.py` opens the MPQ archive, including protected maps with encrypted files.
 - `objects.py` parses units, items and abilities, merging the Reforged `war3mapSkin.*` text files and resolving the string table.
-- `classes.py` reads the hero selection triggers of the JASS script (`Trig_Select_<Str|Agi|Int>_Hero_Actions`), which name each hero, its talent shop items, abilities and specialization ability.
+- `classes.py` reads the hero selection triggers of the JASS script (`Trig_Select_<Str|Agi|Int>_Hero_Actions`), which name each hero, its talent shop items, abilities and specialization ability. It also reads the ability swaps in `Trig_Specialization_Change_*` and includes abilities named by that hero's replacement effects.
 - `casc.py` reads files from the local game's CASC storage (classic textures, which Reforged keeps as `.dds`, and the `Units\*` profile files).
 - `shop.py` reads the item shop triggers (`Trig_ItemshopGUI_Init_Categories/Items_1/Items_2/Recipes_Actions`) and finds the glyphs.
 
