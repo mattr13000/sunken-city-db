@@ -1,6 +1,6 @@
 """Extract the Sunken City database (classes, glyphs, shop items) from a .w3x map file.
 
-    python -I tools/extract/extract.py MAP.w3x [--data-dir src/data] [--icons-dir public/icons] [--csv-dir exports/]
+    python -I -B tools/extract/extract.py MAP.w3x [--data-dir src/data] [--icons-dir public/icons] [--csv-dir exports/]
 
 Writes the site data (tooltips keep their WC3 colour codes), one WebP file per icon,
 and optionally CSV exports with plain text. Needs Pillow for the icons.

@@ -12,7 +12,7 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"test": "vitest run",
-		"extract": "python -I tools/extract/extract.py"
+		"extract": "python -I -B tools/extract/extract.py"
 	},
 	"dependencies": {
 		"astro": "7.5.1"
