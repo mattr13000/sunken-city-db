@@ -20,7 +20,8 @@ LEADING_BULLET = re.compile(r'^\s*(\|c[0-9a-fA-F]{8})?[\u2022\ufffd](\|r)?\s*')
 EMPTY_COOLDOWN = re.compile(r'\n*\|c[0-9a-fA-F]{8}Cooldown: ?(\|r)?\s*$')
 SPEC_INTRO = re.compile(r'^.*?switches between the different [^\n]*?Specializations(\|r)?\.\s*', re.S)
 REPLACEMENT = re.compile(r'Replaces (.+?) with (.+?)\.$')
-ABILITY_ALIASES = {'Backdraft': 'Backdraft (Fire)', 'Tree of Life': 'Tree of Life Form'}
+# Effects use a shorter name than the ability itself.
+ABILITY_ALIASES = {'Tree of Life': 'Tree of Life Form'}
 
 
 def plain(text):
@@ -116,12 +117,11 @@ def append_specialization_abilities(branches, script, abilities):
             ability = abilities.get(ability_id)
             if not ability or ability_id in added:
                 continue
-            record = _ability(ability_id, ability, {}, strip_passive=True)
+            record = _ability(ability_id, ability, {})
             name = record['name']
             if name in names and name not in known_names and plain(record['tooltip']).strip():
                 added.append(ability_id)
                 known_names.add(name)
-                branch.setdefault('replacement_ids', set()).add(ability_id)
 
 
 def build_class(branch, objects, icon_names):
@@ -143,10 +143,7 @@ def build_class(branch, objects, icon_names):
         'specIcon': icon_names.get(field(abilities[spec_ability_id], 'aart')),
         'specializations': build_specializations(abilities[spec_ability_id]),
         'talents': _talents(branch['talents'], items, icon_names),
-        'abilities': [
-            _ability(ability_id, abilities.get(ability_id), icon_names, ability_id in branch.get('replacement_ids', ()))
-            for ability_id in branch['abilities']
-        ],
+        'abilities': [_ability(ability_id, abilities.get(ability_id), icon_names) for ability_id in branch['abilities']],
     }
 
 
@@ -176,12 +173,12 @@ def _talents(talent_ids, items, icon_names):
     return talents
 
 
-def _ability(ability_id, ability, icon_names, strip_passive=False):
+def _ability(ability_id, ability, icon_names):
     title = (ability or {}).get('fields', {}).get('atp1', {}).get(1)
     name = plain(title or field(ability, 'anam') or ability_id).split(' [')[0].strip()
     return {
         'id': ability_id,
-        'name': name.removesuffix(' (Passive)') if strip_passive else name,
+        'name': name.removesuffix(' (Passive)'),
         'hotkey': field(ability, 'ahky') or None,
         'tooltip': EMPTY_COOLDOWN.sub('', clean((ability or {}).get('fields', {}).get('aub1', {}).get(1))),
         'icon': icon_names.get(field(ability, 'aart')),
