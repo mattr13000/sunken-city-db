@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-25 (Fix hero table filter review findings)
+
+- What: Keep filtered results below the sticky bar, restore filters on browser navigation, fit whole labels on phones, and improve unavailable talent contrast, result announcements and Reset focus.
+- Why: Players can keep filtering while scrolled, share a working address, and use the bar on narrow screens or with a keyboard.
+- Next: Reuse the reviewed controls on the glyph page in SCDB-27.
+
 ## SCDB-25 (Spec, section and text filters on the hero table)
 
 - What: Add shareable specialization, section and text filters to each hero table. Show talent requirements and reveal rows linked from search.

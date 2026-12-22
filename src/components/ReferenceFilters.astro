@@ -20,7 +20,7 @@ const { groups } = Astro.props;
 			{group.options.map(option => (
 				<label>
 					<input type="radio" name={group.name} value={option.value} checked={!option.value} data-position={option.position} />
-					<span>{option.label}{option.roles && <small><Fragment set:html={tooltipToHtml(option.roles)} /></small>}</span>
+					<span>{option.label}{option.roles && <small>{' '}<Fragment set:html={tooltipToHtml(option.roles)} /></small>}</span>
 				</label>
 			))}
 		</fieldset>
@@ -28,6 +28,7 @@ const { groups } = Astro.props;
 	<label class="text">Text <input type="search" name="q" placeholder="Search name or effect" /></label>
 	<button type="reset" disabled>Reset</button>
 </form>
+<span class="visually-hidden" data-reference-announcement role="status"></span>
 
 <script>
 	import { enhanceReferenceFilters } from '../scripts/reference-filters.js';
@@ -82,12 +83,12 @@ const { groups } = Astro.props;
 	button:disabled { opacity: .5; cursor: default; }
 	@media (min-width: 721px) {
 		/* Keep the sticky bar in place when filtering from deep in a long table. */
-		:global(.js [data-filtered-reference]) { min-block-size: 100vh; }
+		:global(.js [data-filtered-reference]) { min-block-size: 100vh; overflow-anchor: none; }
 	}
 	@media (max-width: 1000px) {
-		fieldset { width: 100%; }
-		fieldset label { flex: 1; }
-		fieldset label > span { padding: 7px var(--space-1); text-align: center; }
+		fieldset { width: 100%; row-gap: var(--space-1); }
+		fieldset label { flex: 1 0 max-content; }
+		fieldset label > span { padding: 7px var(--space-1); text-align: center; white-space: nowrap; }
 		fieldset small, legend {
 			position: absolute;
 			width: 1px;

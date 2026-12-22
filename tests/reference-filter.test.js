@@ -27,3 +27,7 @@ test('omits defaults and preserves the fragment when writing an address', () => 
 	);
 	expect(writeReferenceQuery({ type: '', q: ' ' }, '#glyph')).toBe('#glyph');
 });
+
+test('drops a fragment when a filter change hides its row', () => {
+	expect(writeReferenceQuery({ show: 'abilities', q: '' }, '#talent-1', true)).toBe('?show=abilities');
+});

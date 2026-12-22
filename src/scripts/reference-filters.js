@@ -4,23 +4,36 @@ import { matchesRow, readReferenceQuery, writeReferenceQuery } from '../lib/refe
 export function enhanceReferenceFilters(form) {
 	const root = form.closest('[data-filtered-reference]');
 	const table = root.querySelector('.reference-table');
-	const status = root.querySelector('[data-reference-status]');
 	const radios = [...form.querySelectorAll('input[type="radio"]')];
+	const groups = radioOptions(radios);
 	const sections = readSections(table);
+	const reset = form.querySelector('button[type="reset"]');
 
 	function apply() {
 		const filters = Object.fromEntries(new FormData(form));
 		const position = radios.find(radio => radio.checked && radio.name === 'spec')?.dataset.position;
-		filterSections(sections, filters, position);
-		table.hidden = sections.every(({ body }) => body.hidden);
-		status.textContent = table.hidden ? 'Nothing matches these filters.' : '';
-		form.querySelector('button[type="reset"]').disabled = !Object.values(filters).some(Boolean);
-		updateAddress(filters);
+		const count = filterSections(sections, filters, position);
+		table.hidden = count === 0;
+		root.querySelector('[data-reference-status]').textContent = count ? '' : 'Nothing matches these filters.';
+		reset.disabled = !Object.values(filters).some(Boolean);
+		return { filters, count };
 	}
 
-	function updateScrollMargin() {
-		const height = getComputedStyle(form).position === 'sticky' ? form.offsetHeight : 0;
-		table.style.setProperty('--reference-filter-height', height + 'px');
+	function syncFromAddress() {
+		setControls(form, radios, readReferenceQuery(location.search, groups));
+		updateAddress(apply().filters);
+		revealTarget();
+	}
+
+	function applyUserChange() {
+		const top = stickyScrollTarget(form, root);
+		const { filters, count } = apply();
+		updateAddress(filters, rowHidden(hashRow(table)));
+		root.querySelector('[data-reference-announcement]').textContent =
+			count === 1 ? '1 entry shown.' : count + ' entries shown.';
+		if (top !== null) {
+			window.scrollTo(0, top);
+		}
 	}
 
 	function revealTarget() {
@@ -28,33 +41,43 @@ export function enhanceReferenceFilters(form) {
 		if (!target) {
 			return;
 		}
-		if (target.hidden || target.closest('tbody').hidden) {
-			setControls({});
-			apply();
+		if (rowHidden(target)) {
+			setControls(form, radios, {});
+			updateAddress(apply().filters);
 		}
-		updateScrollMargin();
+		updateScrollMargin(form, table);
 		target.scrollIntoView();
 	}
 
-	function setControls(filters) {
-		for (const radio of radios) {
-			radio.checked = radio.value === (filters[radio.name] ?? '');
-		}
-		form.elements.namedItem('q').value = filters.q ?? '';
-	}
-
-	setControls(readReferenceQuery(location.search, radioOptions(radios)));
-	apply();
-	revealTarget();
-	new ResizeObserver(updateScrollMargin).observe(form);
+	syncFromAddress();
+	new ResizeObserver(() => updateScrollMargin(form, table)).observe(form);
+	window.addEventListener('popstate', syncFromAddress);
 	window.addEventListener('hashchange', revealTarget);
-	form.addEventListener('input', apply);
+	bindFilterControls(form, radios, reset, applyUserChange);
+}
+
+function bindFilterControls(form, radios, reset, applyUserChange) {
+	form.addEventListener('input', applyUserChange);
 	form.addEventListener('submit', event => event.preventDefault());
 	form.addEventListener('reset', event => {
 		event.preventDefault();
-		setControls({});
-		apply();
+		if (document.activeElement === reset) {
+			(radios[0] ?? form.elements.namedItem('q')).focus({ preventScroll: true });
+		}
+		setControls(form, radios, {});
+		applyUserChange();
 	});
+}
+
+function setControls(form, radios, filters) {
+	for (const radio of radios) {
+		radio.checked = radio.value === (filters[radio.name] ?? '');
+	}
+	form.elements.namedItem('q').value = filters.q ?? '';
+}
+
+function rowHidden(row) {
+	return Boolean(row && (row.hidden || row.closest('tbody').hidden));
 }
 
 function hashRow(table) {
@@ -94,6 +117,7 @@ function readSections(table) {
 }
 
 function filterSections(sections, filters, position) {
+	let count = 0;
 	for (const { body, rows } of sections) {
 		for (const { element, match, unusableIn, requirement } of rows) {
 			element.hidden = !matchesRow(match, filters, position);
@@ -103,13 +127,29 @@ function filterSections(sections, filters, position) {
 				requirement.hidden = !unavailable;
 			}
 		}
-		body.hidden = !rows.some(({ element }) => !element.hidden);
+		const visible = rows.filter(({ element }) => !element.hidden).length;
+		body.hidden = visible === 0;
+		count += visible;
 	}
+	return count;
 }
 
-function updateAddress(filters) {
-	const address = location.pathname + writeReferenceQuery(filters, location.hash);
+function updateAddress(filters, targetHidden) {
+	const address = location.pathname + writeReferenceQuery(filters, location.hash, targetHidden);
 	if (address !== location.pathname + location.search + location.hash) {
 		history.replaceState(history.state, '', address);
 	}
+}
+
+function stickyScrollTarget(form, root) {
+	const top = root.getBoundingClientRect().top;
+	if (getComputedStyle(form).position === 'sticky' && top < 0) {
+		return Math.ceil(window.scrollY + top);
+	}
+	return null;
+}
+
+function updateScrollMargin(form, table) {
+	const height = getComputedStyle(form).position === 'sticky' ? form.offsetHeight : 0;
+	table.style.setProperty('--reference-filter-height', height + 'px');
 }

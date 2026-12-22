@@ -106,6 +106,7 @@ const { label, sections, details = false } = Astro.props;
 	.name small { display: block; font-weight: 400; }
 	.requirement { display: block; font-weight: 400; color: var(--color-mastery-label); }
 	.unavailable .name, .unavailable .effect { color: var(--color-text-muted); }
+	.unavailable .effect :global(span) { color: inherit !important; }
 	.unavailable .entry-icon { opacity: .5; }
 	.key { text-align: center; }
 	.effect p { margin: 0; }

@@ -18,7 +18,7 @@ export function readReferenceQuery(search, groups) {
 	return { ...Object.fromEntries(filters), q: params.get('q') ?? '' };
 }
 
-export function writeReferenceQuery(filters, hash = '') {
+export function writeReferenceQuery(filters, hash = '', targetHidden = false) {
 	const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value.trim()));
-	return (params.size ? '?' + params : '') + hash;
+	return (params.size ? '?' + params : '') + (targetHidden ? '' : hash);
 }
