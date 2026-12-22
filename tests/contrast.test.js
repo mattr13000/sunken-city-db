@@ -1,4 +1,4 @@
-// Contrast checks for class names and selected tabs on the site theme.
+// Contrast checks for class names and section titles on the site theme.
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { listClasses } from '../src/lib/classes.js';
@@ -37,8 +37,7 @@ it('makes all 21 class colours readable on every class-name surface', () => {
 	}
 });
 
-it('keeps both gold selected-tab styles readable across class pages', () => {
-	expect(contrastRatio(token('text-on-accent'), token('accent'))).toBeGreaterThanOrEqual(MINIMUM_CONTRAST);
+it('keeps gold section titles readable', () => {
 	expect(contrastRatio(token('accent'), token('title-bar'))).toBeGreaterThanOrEqual(MINIMUM_CONTRAST);
 });
 

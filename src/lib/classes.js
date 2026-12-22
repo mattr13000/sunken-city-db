@@ -21,7 +21,3 @@ export function groupClassesByAttribute() {
 export function findClass(classId) {
 	return database.classes.find(entry => entry.id === classId) ?? null;
 }
-
-export function talentsOnPage(heroClass, pageNumber) {
-	return heroClass.talents.filter(talent => talent.page === pageNumber);
-}

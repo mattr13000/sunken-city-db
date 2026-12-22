@@ -2,6 +2,9 @@
 // The patterns match the exact markup Astro writes: a change of markup fails here instead of passing unseen.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { descriptionParts } from '../src/lib/hero-text.js';
+import { groupAbilities } from '../src/lib/specializations.js';
+import { tooltipToPlainText } from '../src/lib/tooltip.js';
 
 const root = new URL('https://mattr13000.github.io/sunken-city-db/');
 const files = new Set(readdirSync('dist', { recursive: true }).map(file => file.replaceAll('\\', '/')));
@@ -75,3 +78,82 @@ for (const entry of search) {
 	if (entry.icon) assert(files.has(entry.icon), `Missing search icon: ${entry.icon}`);
 }
 console.log(`Checked all ${search.length} search destinations and icons.`);
+
+const htmlEntities = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
+const visibleText = html =>
+	html
+		.replace(/<br\s*\/?>|<\/(?:p|div|td|th|small|dt|dd)>/g, ' ')
+		.replace(/<[^>]*>/g, '')
+		.replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) => htmlEntities[entity])
+		.replace(/\s+/g, ' ')
+		.trim();
+const mapText = text => tooltipToPlainText(text).replace(/\s+/g, ' ');
+const cell = (row, name) => row.match(new RegExp('<td\\b[^>]*class="' + name + '"[^>]*>([\\s\\S]*?)</td>'))?.[1] ?? '';
+const rowsIn = html => Array.from(html.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g));
+
+function checkEntry(table, entry, kind, note = '') {
+	const id = kind + '-' + entry.id;
+	const row = table.find(([, attributes]) => attributes.includes('id="' + id + '"'))?.[2];
+	assert(row, id);
+	const type = visibleText(cell(row, 'type'));
+	const body = visibleText(cell(row, 'effect'));
+	const values = visibleText(cell(row, 'values'));
+	assert.equal([type, body, values].filter(Boolean).join(' '), mapText(entry.tooltip).replace(/^Type:\s*/, ''), id);
+	assert.equal(visibleText(row.match(/<small\b[^>]*>([\s\S]*?)<\/small>/)?.[1] ?? ''), note, id + ' note');
+	assert.match(cell(row, 'entry-icon'), /<img\b|class="icon fallback"/, id + ' icon');
+}
+
+function checkHeroHeader(html, hero) {
+	const header = html.match(/<header\b[^>]*data-hero-header[^>]*>([\s\S]*?)<\/header>/)?.[1];
+	assert(header, hero.id + ' header');
+	assert.doesNotMatch(visibleText(header), /\b(?:null|undefined)\b/, hero.id + ' header stats');
+	const parts = descriptionParts(
+		hero.description,
+		hero.specializations.map(spec => spec.name),
+	);
+	const offBuilds = visibleText(header.match(/<p class="off-builds"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '');
+	const expected = parts.offBuilds.map(mapText);
+	assert.equal(offBuilds, expected.length ? ['Off-builds', ...expected].join(' ') : '', hero.id + ' off-builds');
+	const armor = hero.stats.armor ?? parts.armor;
+	assert.ok(visibleText(header).includes('Armor ' + armor + ' ' + parts.armorType), hero.id + ' armor');
+}
+
+const { classes } = JSON.parse(readFileSync('src/data/classes.json', 'utf8'));
+for (const hero of classes) {
+	const html = readFileSync('dist/classes/' + hero.id + '/index.html', 'utf8');
+	const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)];
+	assert.equal(tables.length, 1, hero.id + ': expected one table');
+	const table = tables[0][1];
+	const rows = rowsIn(table);
+	const anchors = findAll(table, /<tr\b[^>]*\sid="([^"]+)"/g);
+	const expected = [
+		...hero.abilities.map(ability => 'ability-' + ability.id),
+		...hero.talents.map(talent => 'talent-' + talent.id),
+		...hero.specializations.map((_, position) => 'specialization-' + (position + 1)),
+	];
+	assert.deepEqual(anchors.sort(), expected.sort(), hero.id + ': wrong table anchors');
+	const groups = findAll(table, /<tbody\b[^>]*\sdata-section="([^"]+)"/g);
+	assert.deepEqual(groups, ['abilities', ...hero.specializations.map(() => 'specs'), 'talents', 'talents']);
+	const { common, specializations } = groupAbilities(hero);
+	for (const { ability, missingFrom } of common) {
+		checkEntry(rows, ability, 'ability', missingFrom.length ? 'Not in ' + missingFrom.join(', ') : '');
+	}
+	for (const { abilities } of specializations) {
+		for (const { ability, replaces } of abilities) {
+			checkEntry(rows, ability, 'ability', replaces ? 'Replaces ' + replaces : '');
+		}
+	}
+	for (const talent of hero.talents) checkEntry(rows, talent, 'talent');
+	const mastery = rows.filter(([, , row]) => /<th[^>]*>Mastery<\/th>/.test(row));
+	assert.deepEqual(
+		mastery.map(([, , row]) => visibleText(cell(row, 'effect'))),
+		hero.specializations.map(spec => spec.mastery.map(mapText).join(' ')),
+		hero.id + ' Mastery',
+	);
+	checkHeroHeader(html, hero);
+}
+console.log(
+	'Checked table groups, anchors, tooltip text, notes, Mastery and header stats for all ' +
+		classes.length +
+		' heroes.',
+);
