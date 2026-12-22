@@ -16,6 +16,8 @@ const partialTalents = new Set([
 	'I0PM', // The critical strike damage bonus still applies.
 	'I0PK', // Haunt still ticks faster.
 	'I0LE', // Final Service still grants a Blood Globe.
+	'I0UP', // Any damage can still spawn a Hydra: the map does not check for the ability.
+	'I0TF', // The Attack Speed and Critical Strike bonuses still apply.
 ]);
 
 const requiredAbilities = {

@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-23 (Corrections after the review)
+
+- What: Keep Lava Spawn and Blazing Strikes available to every specialization, and test the owners of every swapped ability.
+- Why: Both talents still work without the ability they name.
+- Next: Render the groups on the hero pages (SCDB-24).
+
 ## SCDB-23 (Group abilities by specialization)
 
 - What: Derive common and specialization abilities, replacement notes, and talent requirements from each hero's records.
