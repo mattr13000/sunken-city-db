@@ -10,6 +10,10 @@ const MAX_TITLE_LENGTH = 60;
 const MAX_DESCRIPTION_LENGTH = 160;
 
 describe('page metadata', () => {
+	it('reads a version number from the map name', () => {
+		expect(mapVersion).toMatch(/^v\d/);
+	});
+
 	it('uses the approved titles and builds the home description from the data', () => {
 		expect(homeSeo).toEqual({
 			title: 'Sunken City Warcraft 3 – Classes, Talents, Items & Glyphs',
@@ -30,7 +34,7 @@ describe('page metadata', () => {
 		}
 	});
 
-	it('gives all 25 pages unique titles and descriptions within the limits', () => {
+	it('gives the 25 known pages unique titles and descriptions within the limits', () => {
 		const pages = [homeSeo, itemsSeo, glyphsSeo, masterySeo, ...listClasses().map(classSeo)];
 		expect(pages).toHaveLength(PAGE_COUNT);
 		expect(new Set(pages.map(page => page.title)).size).toBe(pages.length);

@@ -1,8 +1,8 @@
-// Search titles and descriptions for the public HTML pages.
+// Search titles and descriptions for the public HTML pages. The home also shows its description as the introduction.
 import { listClasses, mapVersion } from './classes.js';
 import { listGlyphs, listShopItems } from './shop.js';
 
-const map = 'Sunken City, the Warcraft III custom map';
+const mapLabel = 'Sunken City, the Warcraft III custom map';
 const glyphCount = listGlyphs().length;
 const itemCount = listShopItems().length;
 
@@ -10,22 +10,22 @@ export const homeSeo = {
 	title: 'Sunken City Warcraft 3 – Classes, Talents, Items & Glyphs',
 	description:
 		`Explore all ${listClasses().length} classes, talents, specializations, ` +
-		`${glyphCount} glyphs and ${itemCount} items from ${map}. Updated for ${mapVersion}.`,
+		`${glyphCount} glyphs and ${itemCount} items from ${mapLabel}. Updated for ${mapVersion}.`,
 };
 
 export const itemsSeo = {
 	title: 'Sunken City Items & Recipes – Warcraft 3',
-	description: `Browse ${itemCount} shop items and their recipes from ${map}, with combinable category filters.`,
+	description: `Browse ${itemCount} shop items and their recipes from ${mapLabel}, with combinable category filters.`,
 };
 
 export const glyphsSeo = {
 	title: 'Sunken City Glyphs & Effects – Warcraft 3',
-	description: `Browse all ${glyphCount} glyphs by type and read their in-game effects in ${map}.`,
+	description: `Browse all ${glyphCount} glyphs by type and read their in-game effects in ${mapLabel}.`,
 };
 
 export const masterySeo = {
 	title: 'Sunken City Mastery by Specialization – Warcraft 3',
-	description: `See what one point of Mastery does for every specialization in ${map}.`,
+	description: `See what one point of Mastery does for every specialization in ${mapLabel}.`,
 };
 
 export function classSeo(heroClass) {
