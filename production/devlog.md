@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-27 (One glyph order across the site)
+
+- What: List Offensive glyphs first on the glyph page, like the sidebar and the home page.
+- Why: The same glyphs were in two different orders side by side.
+- Next: None.
+
 ## SCDB-27 (Closer paragraphs in glyph effects)
 
 - What: Split long glyph effects into paragraphs like the hero pages, and remove the tooltip option only the old board used.

@@ -7,7 +7,7 @@ import { tooltipParts } from '../../lib/hero-text.js';
 import { glyphsSeo } from '../../lib/seo.js';
 import { groupGlyphsByType, listGlyphs } from '../../lib/shop.js';
 
-const groups = groupGlyphsByType().sort((first, second) => first.type.localeCompare(second.type, 'en'));
+const groups = groupGlyphsByType();
 const options = groups.map(({ type }) => ({ value: type.toLowerCase(), label: type }));
 const sections = groups.map(({ type, glyphs }) => ({
 	section: type.toLowerCase(),

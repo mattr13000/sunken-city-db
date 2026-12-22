@@ -176,7 +176,7 @@ assert.deepEqual(findAll(glyphTable, /<tr\b[^>]*\sid="([^"]+)"/g).sort(), glyphs
 const glyphGroups = [...glyphTable.matchAll(/<tbody\b[^>]*data-section="([^"]+)"[^>]*>([\s\S]*?)<\/tbody>/g)];
 assert.deepEqual(
 	glyphGroups.map(([, type]) => type),
-	['defensive', 'offensive', 'support', 'utility'],
+	['offensive', 'defensive', 'support', 'utility'],
 );
 for (const [, type, body] of glyphGroups) {
 	const entries = glyphs.filter(glyph => glyph.type.toLowerCase() === type);
