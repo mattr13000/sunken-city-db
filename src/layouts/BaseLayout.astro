@@ -5,8 +5,15 @@ import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import { mapName } from '../lib/classes.js';
 
+interface Props {
+	title: string;
+	description: string;
+}
+
 const { title, description } = Astro.props;
-const pageTitle = title ? `${title} · Sunken City DB` : 'Sunken City DB';
+if (!title?.trim() || !description?.trim()) {
+	throw new Error('Every page requires a title and description.');
+}
 ---
 
 <!doctype html>
@@ -14,8 +21,8 @@ const pageTitle = title ? `${title} · Sunken City DB` : 'Sunken City DB';
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{pageTitle}</title>
-		<meta name="description" content={description ?? `Classes, Mastery, talents, glyphs and items of ${mapName}.`} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
 		<script is:inline>
 			document.documentElement.classList.add('js');
 		</script>
@@ -32,7 +39,7 @@ const pageTitle = title ? `${title} · Sunken City DB` : 'Sunken City DB';
 					<slot />
 				</main>
 				<footer class="muted site-footer">
-					Data extracted from the map file of {mapName}. Tooltips are the in-game texts.
+					Data extracted from {mapName}, the Warcraft III custom map. Tooltips are the in-game texts.
 				</footer>
 			</div>
 		</div>

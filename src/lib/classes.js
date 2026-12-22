@@ -5,6 +5,7 @@ import database from '../data/classes.json';
 export const ATTRIBUTE_ORDER = ['Strength', 'Agility', 'Intelligence'];
 
 export const mapName = database.map;
+export const mapVersion = mapName.split(' ').at(-1);
 
 export function listClasses() {
 	return database.classes;
