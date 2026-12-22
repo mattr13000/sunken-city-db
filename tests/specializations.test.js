@@ -5,44 +5,103 @@ import { listClasses } from '../src/lib/classes.js';
 import { groupAbilities, talentRequirements } from '../src/lib/specializations.js';
 
 const PLAYABLE_CLASS_COUNT = 21;
-const exceptionIds = ['I0OD', 'I0PB', 'I08D', 'I0JY', 'I0S2', 'I0KJ', 'I0Q0', 'I0KM', 'I0TQ', 'I0PM', 'I0PK', 'I0LE'];
-const markedNames = [
-	'Pestilence',
-	'Worldbreaker',
-	'Heated Shield',
-	'Blazing Strikes',
-	'Lifeblossom',
-	'Oiled Munition',
-	'Unstable Core',
-	'Electric Discharge',
-	'Raging Storm',
-	'Shredding Wind',
-	'Piercing Gust',
-	'Grizzly Bear',
-	'Lunar Inspiration',
-	'Consume',
-	'Storm Infusion',
-	'Molten Blast',
-	'Elemental Fury',
-	'Spirit Call',
-	'Moon and Stars',
-	'Dark Torment',
-	'Psychic Link',
-	'Tears of the Gods',
-	'Holy Waters',
-	'Empyreal Blaze',
-	'Blinding Light',
-	'Cosmic Horrors',
-	'Ice Shards',
-	'Lava Spawn',
-	'Burning Fury',
-	'Chaotic Energies',
-	'Malefic Grasp',
-	'Unstable Affliction',
-	'Tiki Army',
-	'Venom Rush',
+const exceptionIds = [
+	'I0OD',
+	'I0PB',
+	'I08D',
+	'I0JY',
+	'I0S2',
+	'I0KJ',
+	'I0Q0',
+	'I0KM',
+	'I0TQ',
+	'I0PM',
+	'I0PK',
+	'I0LE',
+	'I0UP',
+	'I0TF',
 ];
-
+// Talent name to the positions of the specializations that cannot use it.
+const unusableTalents = {
+	Pestilence: [0, 1],
+	Worldbreaker: [2],
+	'Heated Shield': [2],
+	Lifeblossom: [0, 1],
+	'Oiled Munition': [0, 2],
+	'Unstable Core': [1],
+	'Electric Discharge': [0, 1],
+	'Raging Storm': [2],
+	'Shredding Wind': [2],
+	'Piercing Gust': [2],
+	'Grizzly Bear': [0, 2],
+	'Lunar Inspiration': [0, 1],
+	Consume: [0, 1],
+	'Storm Infusion': [2],
+	'Molten Blast': [0, 1],
+	'Elemental Fury': [0, 1],
+	'Spirit Call': [2],
+	'Moon and Stars': [0],
+	'Dark Torment': [1],
+	'Psychic Link': [1],
+	'Tears of the Gods': [0, 2],
+	'Holy Waters': [0, 2],
+	'Empyreal Blaze': [2],
+	'Blinding Light': [2],
+	'Cosmic Horrors': [0, 1],
+	'Ice Shards': [1, 2],
+	'Burning Fury': [0, 1],
+	'Chaotic Energies': [0, 2],
+	'Malefic Grasp': [0, 1],
+	'Unstable Affliction': [1],
+	'Tiki Army': [0],
+	'Venom Rush': [0],
+};
+// Hero, ability, positions of its owners, replaced ability, specializations without it.
+const swappedAbilities = [
+	['Death Knight', 'Empower Rune Weapon', [0, 1], null, ['Unholy']],
+	['Death Knight', 'Plaguebearer', [2], 'Empower Rune Weapon', ['Frost', 'Blood']],
+	['Monk', 'Celestial Wrath', [0], null, ['Brewmaster', 'Mistweaver']],
+	['Monk', 'Celestial Wrath', [1], null, ['Windwalker', 'Mistweaver']],
+	['Monk', 'Celestial Wrath', [2], null, ['Windwalker', 'Brewmaster']],
+	['Dragon Sentinel', 'Burnout', [0, 1], null, ['Emerald']],
+	['Dragon Sentinel', 'Cleansing Fire', [2], 'Burnout', ['Ruby', 'Obsidian']],
+	['Tinker', 'Ion Grenade', [0, 2], null, ['Demolitions']],
+	['Tinker', 'Master Engineer', [0, 1], null, ['Nanotech']],
+	['Tinker', 'Napalm', [1], 'Ion Grenade', ['Engineering', 'Nanotech']],
+	['Tinker', 'Exosuit', [2], 'Master Engineer', ['Engineering', 'Demolitions']],
+	['Rogue', 'Sinister Strike', [0], null, ['Combat']],
+	['Rogue', 'Dispatch', [1], 'Sinister Strike', ['Subtlety']],
+	['Hunter', 'Call Pet', [0], null, ['Beast Mastery', 'Survival']],
+	['Hunter', 'Call Pet', [1], null, ['Marksmanship', 'Survival']],
+	['Hunter', 'Call Pet', [2], null, ['Marksmanship', 'Beast Mastery']],
+	['Windmaster', 'Windstorm', [0, 1], null, ['Combat']],
+	['Windmaster', 'Wind Walk', [2], 'Windstorm', ['Upheaval', 'Storm']],
+	['Feral Druid', 'Ferocity', [0], null, ['Guardian', 'Savage']],
+	['Feral Druid', 'Bear Form', [1], 'Ferocity', ['Primal', 'Savage']],
+	['Feral Druid', 'Cat Form', [2], 'Ferocity', ['Primal', 'Guardian']],
+	['Demon Hunter', 'Eye Beam', [0], null, ['Vengeance', 'Devourer']],
+	['Demon Hunter', 'Demon Spikes', [1], 'Eye Beam', ['Havoc', 'Devourer']],
+	['Demon Hunter', 'Collapsing Star', [2], 'Eye Beam', ['Havoc', 'Vengeance']],
+	['Shaman', 'Feral Spirit', [0, 1], null, ['Elemental']],
+	['Shaman', 'Lava Burst', [2], 'Feral Spirit', ['Restoration', 'Enhancement']],
+	['Druid', 'Tree of Life Form', [0], null, ['Balance']],
+	['Druid', 'Starfall', [1], 'Tree of Life Form', ['Restoration']],
+	['Priest', 'Radiance', [0, 1], null, ['Shadow']],
+	['Priest', 'Shadow Word: Pain', [0, 2], null, ['Holy']],
+	['Priest', 'Lightwell', [1], 'Shadow Word: Pain', ['Discipline', 'Shadow']],
+	['Priest', 'Void Rift', [2], 'Radiance', ['Discipline', 'Holy']],
+	['Mage', 'Blizzard', [0], null, ['Arcane', 'Fire']],
+	['Mage', 'Evocation', [1], 'Blizzard', ['Frost', 'Fire']],
+	['Mage', 'Hydra', [2], 'Blizzard', ['Frost', 'Arcane']],
+	['Necromancer', 'Raise Dead', [0, 1], null, ['Essence']],
+	['Necromancer', 'Teeth', [2], 'Raise Dead', ['Bone', 'Blood']],
+	['Warlock', 'Backdraft (Fire)', [0, 1], null, ['Affliction']],
+	['Warlock', 'Agony', [0, 2], null, ['Destruction']],
+	['Warlock', 'Chaos Bolt', [1], 'Agony', ['Demonology', 'Affliction']],
+	['Warlock', 'Siphon Life', [2], 'Backdraft (Fire)', ['Demonology', 'Destruction']],
+	['Witch Doctor', 'Voodoo Ward', [0], 'Poison Ward', ['Poison']],
+	['Witch Doctor', 'Poison Ward', [1], 'Voodoo Ward', ['Voodoo']],
+];
 const heroes = listClasses();
 const hero = name => heroes.find(entry => entry.name === name);
 
@@ -56,6 +115,22 @@ describe('groupAbilities', () => {
 				entry.abilities.map(ability => ability.id).sort(),
 			);
 		}
+	});
+
+	it('gives every swapped ability its owners, the ability it replaces and the specializations without it', () => {
+		const swapped = heroes.flatMap(entry => {
+			const { common, specializations } = groupAbilities(entry);
+			return [...common, ...specializations.flatMap(spec => spec.abilities)]
+				.filter(entryAbility => entryAbility.missingFrom.length)
+				.map(({ ability, positions, replaces, missingFrom }) => [
+					entry.name,
+					ability.name,
+					positions,
+					replaces,
+					missingFrom,
+				]);
+		});
+		expect(swapped).toEqual(swappedAbilities);
 	});
 
 	it('moves Cleansing Fire to Emerald and keeps Burnout common with its exclusion', () => {
@@ -101,9 +176,11 @@ describe('groupAbilities', () => {
 describe('talentRequirements', () => {
 	const requirements = heroes.flatMap(talentRequirements);
 
-	it('marks the complete expected list of talents', () => {
+	it('marks the complete expected list of talents, with the specializations that cannot use them', () => {
 		const marked = requirements.filter(entryAbility => entryAbility.unusableIn.length);
-		expect(marked.map(entryAbility => entryAbility.talent.name).sort()).toEqual([...markedNames].sort());
+		expect(Object.fromEntries(marked.map(({ talent, unusableIn }) => [talent.name, unusableIn]))).toEqual(
+			unusableTalents,
+		);
 	});
 
 	it('keeps all partially functional talents available', () => {
