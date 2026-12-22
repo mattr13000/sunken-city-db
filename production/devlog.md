@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-20 (Keep lightened class colours saturated)
+
+- What: Lighten the eight dark class colours by HSL lightness instead of mixing them with white, and pin them in the tests.
+- Why: Mixing with white turned Berserker grey and almost equal to Tinker.
+- Next: Review the class colours in the browser with the user.
+
 ## SCDB-20 (Readable class colours on dark surfaces)
 
 - What: Adjust class name colours for 4.5 to 1 contrast on cards, sidebar rows, class headings and the Mastery table.
