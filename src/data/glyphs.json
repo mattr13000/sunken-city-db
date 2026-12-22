@@ -1,0 +1,261 @@
+{
+	"map": "Sunken City v2.5.2e",
+	"glyphs": [
+		{
+			"id": "astral-shift",
+			"itemId": "I0HA",
+			"name": "Astral Shift",
+			"type": "Defensive",
+			"tooltip": "Reduces any damage taken by |cffffcc001%|r for every |cffffcc004%|r of missing health.",
+			"icon": "btnastralshift"
+		},
+		{
+			"id": "bloodthirst",
+			"itemId": "I0H1",
+			"name": "Bloodthirst",
+			"type": "Defensive",
+			"tooltip": "Causes your hero to restore health equal to |cffffcc0010%|r of any damage dealt.",
+			"icon": null
+		},
+		{
+			"id": "dampening",
+			"itemId": "I0EI",
+			"name": "Dampening",
+			"type": "Defensive",
+			"tooltip": "Grants you |cffffcc0020%|r Spell Damage Reduction.",
+			"icon": "btndampening"
+		},
+		{
+			"id": "diamond-skin",
+			"itemId": "I0HD",
+			"name": "Diamond Skin",
+			"type": "Defensive",
+			"tooltip": "Reduces damage taken from attacks by |cffffcc0010%|r.",
+			"icon": "btndiamondskin"
+		},
+		{
+			"id": "lightforce",
+			"itemId": "I0CB",
+			"name": "Lightforce",
+			"type": "Defensive",
+			"tooltip": "Taking damage while below |cffffcc0070%|r of maximum health shields the hero with holy energy, making him invulnerable for |cffffcc004|r seconds. This effect cannot occur more than once every |cffffcc0035|r seconds. Invulnerable heroes will be ignored by enemy units.",
+			"icon": "btnlightforce"
+		},
+		{
+			"id": "mana-shield",
+			"itemId": "I0GY",
+			"name": "Mana Shield",
+			"type": "Defensive",
+			"tooltip": "Reduces any damage taken by amount equal to |cffffcc002%|r of your maximum mana.",
+			"icon": "btnmanashield2"
+		},
+		{
+			"id": "recovery",
+			"itemId": "I0EL",
+			"name": "Recovery",
+			"type": "Defensive",
+			"tooltip": "Grants you |cffffcc002|r Health per second |c00cd7004(+0,75% of maximum Health)|r. Also causes Health Regeneration to become a |cff00cc33Healing|r Type effect.",
+			"icon": null
+		},
+		{
+			"id": "siphoning",
+			"itemId": "I0OG",
+			"name": "Siphoning",
+			"type": "Defensive",
+			"tooltip": "Whenever another hero gets healed by a |cff00cc33Healing|r Type effect, you restore health equal to |cffffcc0025%|r of the healed amount. Overhealing amount is not applied to this effect.",
+			"icon": "btnglyphsiphoning"
+		},
+		{
+			"id": "animosity",
+			"itemId": "I0HC",
+			"name": "Animosity",
+			"type": "Offensive",
+			"tooltip": "Grants you |cffffcc0012%|r Critical Strike chance and increases the damage dealt by Critical Strikes by |cffffcc0015%|r.",
+			"icon": "btnanimosity"
+		},
+		{
+			"id": "battle-frenzy",
+			"itemId": "I0GZ",
+			"name": "Battle Frenzy",
+			"type": "Offensive",
+			"tooltip": "Gives your attacks |cff33937f18%|r chance to grant you |cffffcc0032%|r Attack Speed for |cffffcc005|r seconds. |cff9482c9Battle Frenzy|r must wear off before occuring again.",
+			"icon": "btnglyphbattlefrenzy"
+		},
+		{
+			"id": "beastfury",
+			"itemId": "I0OH",
+			"name": "Beastfury",
+			"type": "Offensive",
+			"tooltip": "Your summons spawn with |cffffcc0025%|r Critical Strike chance.",
+			"icon": "btnglyphbeastfury"
+		},
+		{
+			"id": "blood-violence",
+			"itemId": "I0H6",
+			"name": "Blood Violence",
+			"type": "Offensive",
+			"tooltip": "Dealing damage from any source has |cff33937f3%|r chance to cause the enemy flesh to explode, dealing |cffffcc0020|r |cffc9368aAttrition|r damage |c00cd7004(+160% of Primary Attribute)|r.",
+			"icon": "btnbloodviolence"
+		},
+		{
+			"id": "glass-cannon",
+			"itemId": "I0JA",
+			"name": "Glass Cannon",
+			"type": "Offensive",
+			"tooltip": "Multiplicatively increases damage dealt from all sources by |cffffcc0015%|r, but all of your units take |cffffcc0010%|r more damage.",
+			"icon": "btnglasscannon"
+		},
+		{
+			"id": "hellfire",
+			"itemId": "I0H3",
+			"name": "Hellfire",
+			"type": "Offensive",
+			"tooltip": "Deals |cffffcc003|r damage |c00cd7004(+3 per Hero Level)|r to all enemy units within |cffffcc00400|r range every |cffffcc001,25|r seconds. Damage dealt is modified based on the amount of targets hit:\n\n• |cffffcc001|r enemy: |cffffcc00200%|r damage\n• |cffffcc002-3|r enemies: |cffffcc00100%|r damage\n• |cffffcc004+|r enemies: |cffffcc0050%|r damage",
+			"icon": null
+		},
+		{
+			"id": "thunder",
+			"itemId": "I0H5",
+			"name": "Thunder",
+			"type": "Offensive",
+			"tooltip": "Your spellcasts have |cff33937f18%|r chance to call down lightnings that deal |cffffcc0035|r |c00cd7004(+200% of Primary Attribute)|r to enemy units within |cffffcc00600|r range.",
+			"icon": "btnthunderglyph"
+		},
+		{
+			"id": "unsealed-power",
+			"itemId": "I0AV",
+			"name": "Unsealed Power",
+			"type": "Offensive",
+			"tooltip": "Increases the damage dealt by |cff0099ffMagical|r and |cffff8000Physical|r Type effects by |cffffcc0018%|r.",
+			"icon": "btnglyphunsealedpower"
+		},
+		{
+			"id": "crippling",
+			"itemId": "I0E8",
+			"name": "Crippling",
+			"type": "Support",
+			"tooltip": "Your attacks apply |cff9482c9Cripple|r on the target for |cffffcc004|r seconds, which reduces the damage dealt by attacks by |cffffcc0020%|r and Movement Speed by |cffffcc0025%|r.",
+			"icon": null
+		},
+		{
+			"id": "deep-healing",
+			"itemId": "I0EM",
+			"name": "Deep Healing",
+			"type": "Support",
+			"tooltip": "Increases your Healing Power by additional |cffffcc0020%|r.",
+			"icon": "btndeephealing"
+		},
+		{
+			"id": "devotion",
+			"itemId": "I0NA",
+			"name": "Devotion",
+			"type": "Support",
+			"tooltip": "Your |cff00cc33Healing|r Type spellcasts cause all nearby allies to regenerate |cffffcc000,75|r mana per second, increased by amount equal to |cffffcc000,4%|r of their maximum mana for |cffffcc004|r seconds.",
+			"icon": "btnglyphdevotion"
+		},
+		{
+			"id": "magic-find",
+			"itemId": "I0H2",
+			"name": "Magic Find",
+			"type": "Support",
+			"tooltip": "Increases item drop chances from all enemy units by |cffffcc0020%|r for the party and increases the odds of enemies dropping higher quality items. This Glyph stacks with other player's Magic Find Glyphs.",
+			"icon": "btnmagicfind"
+		},
+		{
+			"id": "protecting",
+			"itemId": "I0EH",
+			"name": "Protecting",
+			"type": "Support",
+			"tooltip": "Reduces the damage taken by allied heroes by |cffffcc0012%|r, but increases the damage your hero takes by |cffffcc0010%|r. Damage reduction does not stack across multiple Glyphs of Protecting.",
+			"icon": null
+		},
+		{
+			"id": "provoking",
+			"itemId": "I01H",
+			"name": "Provoking",
+			"type": "Support",
+			"tooltip": "Increases the duration of your |cfff6a002Taunting|r effects by |cffffcc0025%|r and reduces the damage taunted enemies deal by |cffffcc007%|r.",
+			"icon": "btnglyphprovoking"
+		},
+		{
+			"id": "renewal",
+			"itemId": "I0H4",
+			"name": "Renewal",
+			"type": "Support",
+			"tooltip": "Your spellcasts have |cff33937f40%|r chance to restore |cffffcc0040|r health |c00cd7004(+130% of Primary Attribute)|r to all friendly units within |cffffcc00700|r range. This is a |cff00cc33Healing|r Type effect.",
+			"icon": null
+		},
+		{
+			"id": "trepidation",
+			"itemId": "I0OI",
+			"name": "Trepidation",
+			"type": "Support",
+			"tooltip": "Affects enemies in |cffffcc00600|r range with |cff9482c9Trepidation Aura|r, which causes them to take |cffffcc008%|r more damage from allied units, not including your own units. This effect does not stack.",
+			"icon": "btnglyphtrepidation"
+		},
+		{
+			"id": "arc-striking",
+			"itemId": "I0EN",
+			"name": "Arc Striking",
+			"type": "Utility",
+			"tooltip": "Each of your attacks reduces the remaining cooldown of your |cffffcc00Q|r ability by |cffffcc008%|r plus additional |cffffcc000,25|r seconds. Your |cffffcc00Q|r spellcasts refund |cffffcc0040%|r of their mana cost.",
+			"icon": "btnarcstrike"
+		},
+		{
+			"id": "class-mastery",
+			"itemId": "I0HB",
+			"name": "Class Mastery",
+			"type": "Utility",
+			"tooltip": "After casting your |cffffcc00Q|r hotkey ability, your hero will gain |cff9482c9Class Mastery|r for |cffffcc004|r seconds, which provides one of the following effects depending on his primary attribute:\n\n• |cffffcc00Strength|r: increases Armor by |cffffcc004|r and upon taking damage your hero restores |cffffcc003|r health plus |cffffcc0012%|r of all mitigated damage to the lowest health hero. This is a |cff00cc33Healing|r Type effect.\n• |cffffcc00Agility|r: increases damage dealt from all sources by |cffffcc0020%|r.\n• |cffffcc00Intelligence|r: instantly restores |cffffcc008%|r of maximum mana and then regenerates |cffffcc000,5%|r of maximum mana each second.\n\n|cff9482c9Class Mastery|r must wear off before occuring again.",
+			"icon": "btnclassmastery"
+		},
+		{
+			"id": "commandership",
+			"itemId": "I0NB",
+			"name": "Commandership",
+			"type": "Utility",
+			"tooltip": "Grants you |cffffcc0020%|r Pet Damage and reduces the damage taken by your summons by |cffffcc0012%|r.",
+			"icon": "btncommandership"
+		},
+		{
+			"id": "fortitude",
+			"itemId": "I07B",
+			"name": "Fortitude",
+			"type": "Utility",
+			"tooltip": "Boosts your Primary Attribute by |cffffcc004|r |c00cd7004(+2 per Hero Level)|r.",
+			"icon": "btnglyphfortitude"
+		},
+		{
+			"id": "fortune",
+			"itemId": "I0EJ",
+			"name": "Fortune",
+			"type": "Utility",
+			"tooltip": "Increases your Luck by additional |cffffcc0015%|r.",
+			"icon": "btnglyphfortune"
+		},
+		{
+			"id": "mindhaste",
+			"itemId": "I0OF",
+			"name": "Mindhaste",
+			"type": "Utility",
+			"tooltip": "Increases your Haste by |cffffcc007%|r and reduces the cooldown of all abilities by |cffffcc000,2|r seconds.",
+			"icon": "btnglyphmindhaste"
+		},
+		{
+			"id": "replenishment",
+			"itemId": "I0H0",
+			"name": "Replenishment",
+			"type": "Utility",
+			"tooltip": "Causes you to regenerate |cffffcc001,5|r mana |c00cd7004(+0,75% of maximum Mana)|r each second.",
+			"icon": "btnglyphreplenishment"
+		},
+		{
+			"id": "supremacy",
+			"itemId": "I0EK",
+			"name": "Supremacy",
+			"type": "Utility",
+			"tooltip": "Increases your Mastery by |cffffcc0020|r.",
+			"icon": "btnsupremacy"
+		}
+	]
+}

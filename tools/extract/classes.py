@@ -15,6 +15,8 @@ TALENTS_PER_PAGE_SLOTS = 10
 MAXIMUM_SPECIALIZATIONS = 3
 COLOR_CODE = re.compile(r'\|c[0-9a-fA-F]{8}|\|r')
 LEADING_BULLET = re.compile(r'^\s*(\|c[0-9a-fA-F]{8})?[\u2022\ufffd](\|r)?\s*')
+# Ability tooltips end with "Cooldown: " and the game appends the value at runtime.
+EMPTY_COOLDOWN = re.compile(r'\n*\|c[0-9a-fA-F]{8}Cooldown: ?(\|r)?\s*$')
 SPEC_INTRO = re.compile(r'^.*?switches between the different [^\n]*?Specializations(\|r)?\.\s*', re.S)
 
 
@@ -30,7 +32,7 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
 
 
-def _function_body(script, name):
+def function_body(script, name):
     match = re.search(r'function ' + re.escape(name) + r' takes.*?endfunction', script, re.S)
     return match.group(0) if match else ''
 
@@ -38,13 +40,13 @@ def _function_body(script, name):
 def find_hero_branches(script):
     """Yield one dict per playable hero found in the three hero selection triggers."""
     for short_attribute in ATTRIBUTES:
-        actions = _function_body(script, 'Trig_Select_%s_Hero_Actions' % short_attribute)
+        actions = function_body(script, 'Trig_Select_%s_Hero_Actions' % short_attribute)
         parts = re.split(r'if\((Trig_Select_%s_Hero_Func\w+C)\(\)\)then' % short_attribute, actions)
         for condition, branch in zip(parts[1::2], parts[2::2]):
             branch = branch.split('if(Trig_Select')[0]
             if 'set udg_Talents_%s[1]' % short_attribute not in branch:
                 continue
-            unit_ids = re.findall(r"'(\w{4})'", _function_body(script, condition))
+            unit_ids = re.findall(r"'(\w{4})'", function_body(script, condition))
             yield {
                 'attribute': ATTRIBUTES[short_attribute],
                 'unit_id': unit_ids[0],
@@ -84,7 +86,7 @@ def _pick_spec_ability(candidates, abilities):
     return named[0] if named else candidates[-1]
 
 
-def build_class(branch, objects, icon_index):
+def build_class(branch, objects, icon_names):
     units, items, abilities = objects['units'], objects['items'], objects['abilities']
     unit = units[branch['unit_id']]
     spec_ability_id = _pick_spec_ability(branch['spec_candidates'], abilities)
@@ -99,11 +101,11 @@ def build_class(branch, objects, icon_index):
         'unitId': branch['unit_id'],
         'stats': _base_stats(unit),
         'description': clean(field(unit, 'utub')),
-        'icon': icon_index.get(field(unit, 'uico'), -1),
-        'specIcon': icon_index.get(field(abilities[spec_ability_id], 'aart'), -1),
+        'icon': icon_names.get(field(unit, 'uico')),
+        'specIcon': icon_names.get(field(abilities[spec_ability_id], 'aart')),
         'specializations': build_specializations(abilities[spec_ability_id]),
-        'talents': _talents(branch['talents'], items, icon_index),
-        'abilities': [_ability(ability_id, abilities.get(ability_id), icon_index) for ability_id in branch['abilities']],
+        'talents': _talents(branch['talents'], items, icon_names),
+        'abilities': [_ability(ability_id, abilities.get(ability_id), icon_names) for ability_id in branch['abilities']],
     }
 
 
@@ -117,7 +119,7 @@ def _base_stats(unit):
     return {name: round(value, 2) if isinstance(value, float) else value for name, value in stats.items()}
 
 
-def _talents(talent_ids, items, icon_index):
+def _talents(talent_ids, items, icon_names):
     talents = []
     for slot, talent_id in enumerate(talent_ids, 1):
         if talent_id in PAGE_BUTTON_ITEMS:
@@ -127,20 +129,20 @@ def _talents(talent_ids, items, icon_index):
             'id': talent_id,
             'name': field(item, 'unam'),
             'tooltip': clean(field(item, 'utub')),
-            'icon': icon_index.get(field(item, 'iico'), -1),
+            'icon': icon_names.get(field(item, 'iico')),
             'page': 1 if slot <= TALENTS_PER_PAGE_SLOTS else 2,
         })
     return talents
 
 
-def _ability(ability_id, ability, icon_index):
+def _ability(ability_id, ability, icon_names):
     title = (ability or {}).get('fields', {}).get('atp1', {}).get(1)
     return {
         'id': ability_id,
         'name': plain(title or field(ability, 'anam') or ability_id).split(' [')[0].strip(),
         'hotkey': field(ability, 'ahky') or None,
-        'tooltip': clean((ability or {}).get('fields', {}).get('aub1', {}).get(1)),
-        'icon': icon_index.get(field(ability, 'aart'), -1),
+        'tooltip': EMPTY_COOLDOWN.sub('', clean((ability or {}).get('fields', {}).get('aub1', {}).get(1))),
+        'icon': icon_names.get(field(ability, 'aart')),
     }
 
 

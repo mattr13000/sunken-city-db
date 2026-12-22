@@ -28,7 +28,7 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 
 <BaseLayout title={heroClass.name} description={description}>
 	<div class="class-header" style={`--class-color:${heroClass.color}`}>
-		<Icon index={heroClass.icon} size={72} label={heroClass.name} />
+		<Icon name={heroClass.icon} size={72} label={heroClass.name} />
 		<div>
 			<h1><span class="class-dot" />{heroClass.name}</h1>
 			<p class="muted">{heroClass.hero} · {heroClass.attribute} hero</p>
@@ -74,7 +74,7 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 					<ul class="plain-list">
 						{talents.map(talent => (
 							<li class="entry">
-								<Icon index={talent.icon} label={talent.name} />
+								<Icon name={talent.icon} label={talent.name} />
 								<div>
 									<strong>{talent.name}</strong>
 									<Tooltip text={talent.tooltip} />
@@ -92,7 +92,7 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 		{
 			heroClass.abilities.map(ability => (
 				<li class="entry">
-					<Icon index={ability.icon} label={ability.name} />
+					<Icon name={ability.icon} label={ability.name} />
 					<div>
 						<strong>{ability.name}</strong>
 						{ability.hotkey && <kbd>{ability.hotkey}</kbd>}

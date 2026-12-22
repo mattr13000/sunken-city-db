@@ -1,10 +1,9 @@
-"""Extract the Sunken City class database from a .w3x map file.
+"""Extract the Sunken City database (classes, glyphs, shop items) from a .w3x map file.
 
-    python -I tools/extract/extract.py MAP.w3x [--out src/data/classes.json]
-        [--icons public/icons.jpg] [--csv-dir exports/]
+    python -I tools/extract/extract.py MAP.w3x [--data-dir src/data] [--icons-dir public/icons] [--csv-dir exports/]
 
-Writes the site data (tooltips keep their WC3 colour codes), an icon atlas, and
-optionally CSV exports with plain text. Needs Pillow for the icon atlas.
+Writes the site data (tooltips keep their WC3 colour codes), one WebP file per icon,
+and optionally CSV exports with plain text. Needs Pillow for the icons.
 """
 import argparse
 import csv
@@ -12,6 +11,7 @@ import io
 import json
 import os
 import re
+import shutil
 import struct
 import sys
 
@@ -20,10 +20,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from classes import build_class, find_hero_branches, icon_paths, plain  # noqa: E402
 from mpq import MapArchive  # noqa: E402
 from objects import load_objects, parse_strings  # noqa: E402
+from shop import build_glyphs, build_shop, shop_icon_paths  # noqa: E402
 
-ICON_SIZE_IN_PIXELS = 56
-ICON_ATLAS_COLUMNS = 24
-ICON_JPEG_QUALITY = 86
+ICON_SIZE_IN_PIXELS = 64
+ICON_WEBP_QUALITY = 82
 INFO_VERSION_WITH_GAME_VERSION = 28
 
 
@@ -34,24 +34,28 @@ def main():
     script = archive.read('scripts\\war3map.j') or archive.read('war3map.j')
     if not script:
         sys.exit('No JASS script found in the map (Lua maps are not supported).')
-    branches = list(find_hero_branches(script.decode('latin1')))
-    atlas = write_icon_atlas(archive, icon_paths(branches, objects), arguments.icons)
+    script = script.decode('latin1')
+    branches = list(find_hero_branches(script))
+    paths = icon_paths(branches, objects) + shop_icon_paths(script, objects['items'])
+    icons = write_icons(archive, list(dict.fromkeys(paths)), arguments.icons_dir)
+    map_name = read_map_name(archive)
     database = {
-        'map': read_map_name(archive),
-        'icons': {key: atlas[key] for key in ('size', 'columns', 'rows')},
-        'classes': [build_class(branch, objects, atlas['index']) for branch in branches],
+        'classes': {'map': map_name, 'classes': [build_class(branch, objects, icons['names']) for branch in branches]},
+        'glyphs': {'map': map_name, 'glyphs': build_glyphs(objects['items'], icons['names'])},
+        'items': dict({'map': map_name}, **build_shop(script, objects['items'], icons['names'])),
     }
-    write_json(database, arguments.out)
+    for name, content in database.items():
+        write_json(content, os.path.join(arguments.data_dir, name + '.json'))
     if arguments.csv_dir:
         write_csv_exports(database, arguments.csv_dir)
-    report(database, atlas)
+    report(map_name, database, icons)
 
 
 def parse_arguments():
-    parser = argparse.ArgumentParser(description='Extract the Sunken City class database from a map file.')
+    parser = argparse.ArgumentParser(description='Extract the Sunken City database from a map file.')
     parser.add_argument('map', help='path to the .w3x map file')
-    parser.add_argument('--out', default='src/data/classes.json')
-    parser.add_argument('--icons', default='public/icons.jpg')
+    parser.add_argument('--data-dir', default='src/data')
+    parser.add_argument('--icons-dir', default='public/icons')
     parser.add_argument('--csv-dir', help='also write plain-text CSV exports to this folder')
     return parser.parse_args()
 
@@ -68,25 +72,32 @@ def read_map_name(archive):
     return plain(raw_name)
 
 
-def write_icon_atlas(archive, paths, destination):
+def icon_file_name(path, taken):
+    """'ReplaceableTextures\\CommandButtons\\BTNPlateBar.blp' -> 'btnplatebar', suffixed when already taken."""
+    base = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(path.replace('\\', '/').split('/')[-1])[0].lower()).strip('-')
+    name, suffix = base, 2
+    while name in taken:
+        name, suffix = '%s-%d' % (base, suffix), suffix + 1
+    return name
+
+
+def write_icons(archive, paths, folder):
+    """Write one WebP per icon found in the map; icons from the base game are not in it and stay missing."""
     from PIL import Image
 
-    images, index = [], {}
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(folder)
+    names = {}
     for path in paths:
         if not archive.contains(path):
             continue
-        image = Image.open(io.BytesIO(archive.read(path)))
-        index[path] = len(images)
-        images.append(image.convert('RGB').resize((ICON_SIZE_IN_PIXELS, ICON_SIZE_IN_PIXELS), Image.LANCZOS))
-    rows = (len(images) + ICON_ATLAS_COLUMNS - 1) // ICON_ATLAS_COLUMNS
-    atlas = Image.new('RGB', (ICON_ATLAS_COLUMNS * ICON_SIZE_IN_PIXELS, rows * ICON_SIZE_IN_PIXELS))
-    for position, image in enumerate(images):
-        column, row = position % ICON_ATLAS_COLUMNS, position // ICON_ATLAS_COLUMNS
-        atlas.paste(image, (column * ICON_SIZE_IN_PIXELS, row * ICON_SIZE_IN_PIXELS))
-    os.makedirs(os.path.dirname(destination) or '.', exist_ok=True)
-    atlas.save(destination, quality=ICON_JPEG_QUALITY, optimize=True)
-    return {'size': ICON_SIZE_IN_PIXELS, 'columns': ICON_ATLAS_COLUMNS, 'rows': rows, 'index': index,
-            'missing': len(paths) - len(images)}
+        name = icon_file_name(path, set(names.values()))
+        image = Image.open(io.BytesIO(archive.read(path))).convert('RGB')
+        if image.size != (ICON_SIZE_IN_PIXELS, ICON_SIZE_IN_PIXELS):
+            image = image.resize((ICON_SIZE_IN_PIXELS, ICON_SIZE_IN_PIXELS), Image.LANCZOS)
+        image.save(os.path.join(folder, name + '.webp'), quality=ICON_WEBP_QUALITY, method=6)
+        names[path] = name
+    return {'names': names, 'missing': len(paths) - len(names)}
 
 
 def write_json(database, destination):
@@ -98,7 +109,9 @@ def write_json(database, destination):
 
 def write_csv_exports(database, folder):
     os.makedirs(folder, exist_ok=True)
-    classes = database['classes']
+    classes = database['classes']['classes']
+    category_names = {category['id']: category['name'] for category in database['items']['categories']}
+    item_names = {item['id']: item['name'] for item in database['items']['items']}
     tables = {
         'classes.csv': (['class', 'hero', 'attribute', 'specializations'],
                         [[c['name'], c['hero'], c['attribute'], ' / '.join(s['name'] for s in c['specializations'])]
@@ -112,6 +125,12 @@ def write_csv_exports(database, folder):
         'abilities.csv': (['class', 'ability_id', 'ability', 'hotkey', 'description'],
                           [[c['name'], a['id'], a['name'], a['hotkey'], plain(a['tooltip'])]
                            for c in classes for a in c['abilities']]),
+        'glyphs.csv': (['glyph', 'type', 'description'],
+                       [[g['name'], g['type'], plain(g['tooltip'])] for g in database['glyphs']['glyphs']]),
+        'items.csv': (['item_id', 'item', 'kind', 'cost', 'categories', 'built_from', 'description'],
+                      [[i['id'], i['name'], i['kind'], i['cost'], ' / '.join(category_names[c] for c in i['categories']),
+                        ' + '.join(item_names.get(m, m) for m in i['components']), plain(i['tooltip'])]
+                       for i in database['items']['items']]),
     }
     for name, (header, rows) in tables.items():
         with open(os.path.join(folder, name), 'w', newline='', encoding='utf-8-sig') as handle:
@@ -120,11 +139,15 @@ def write_csv_exports(database, folder):
             writer.writerows(rows)
 
 
-def report(database, atlas):
-    classes = database['classes']
-    print('%s: %d classes, %d specializations, %d talents, %d icons (%d missing from the map)' % (
-        database['map'], len(classes), sum(len(c['specializations']) for c in classes),
-        sum(len(c['talents']) for c in classes), len(atlas['index']), atlas['missing']))
+def report(map_name, database, icons):
+    classes = database['classes']['classes']
+    shop = database['items']
+    print('%s: %d classes, %d specializations, %d talents, %d glyphs, %d shop items in %d categories '
+          '(%d recipes), %d icons (%d missing from the map)' % (
+              map_name, len(classes), sum(len(c['specializations']) for c in classes),
+              sum(len(c['talents']) for c in classes), len(database['glyphs']['glyphs']), len(shop['items']),
+              len(shop['categories']), sum(1 for i in shop['items'] if i['components']), len(icons['names']),
+              icons['missing']))
 
 
 if __name__ == '__main__':

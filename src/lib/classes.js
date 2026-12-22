@@ -24,20 +24,3 @@ export function findClass(classId) {
 export function talentsOnPage(heroClass, pageNumber) {
 	return heroClass.talents.filter(talent => talent.page === pageNumber);
 }
-
-// Inline style that shows one cell of the icon atlas at the requested size, or null when the map lacks the icon.
-export function iconSpriteStyle(iconIndex, sizeInPixels, atlasUrl) {
-	if (iconIndex < 0) {
-		return null;
-	}
-	const { columns, rows } = database.icons;
-	const column = iconIndex % columns;
-	const row = Math.floor(iconIndex / columns);
-	return [
-		`width:${sizeInPixels}px`,
-		`height:${sizeInPixels}px`,
-		`background-image:url(${atlasUrl})`,
-		`background-size:${columns * sizeInPixels}px ${rows * sizeInPixels}px`,
-		`background-position:-${column * sizeInPixels}px -${row * sizeInPixels}px`,
-	].join(';');
-}

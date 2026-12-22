@@ -1,0 +1,3258 @@
+{
+	"map": "Sunken City v2.5.2e",
+	"categories": [
+		{
+			"id": "attack-damage",
+			"name": "Attack Damage",
+			"group": "Stats",
+			"icon": "btnstatdamage"
+		},
+		{
+			"id": "attack-speed",
+			"name": "Attack Speed",
+			"group": "Stats",
+			"icon": "btnstatattackspeed"
+		},
+		{
+			"id": "critical-strike",
+			"name": "Critical Strike",
+			"group": "Stats",
+			"icon": "btnstatcritical"
+		},
+		{
+			"id": "armor",
+			"name": "Armor",
+			"group": "Stats",
+			"icon": "btnstatarmor"
+		},
+		{
+			"id": "spell-damage-reduction",
+			"name": "Spell Damage Reduction",
+			"group": "Stats",
+			"icon": "btnstatsdr"
+		},
+		{
+			"id": "healing-power",
+			"name": "Healing Power",
+			"group": "Stats",
+			"icon": "btnstathealingpower"
+		},
+		{
+			"id": "health",
+			"name": "Health",
+			"group": "Stats",
+			"icon": "btnstathealth"
+		},
+		{
+			"id": "health-regen",
+			"name": "Health Regen",
+			"group": "Stats",
+			"icon": null
+		},
+		{
+			"id": "mana",
+			"name": "Mana",
+			"group": "Stats",
+			"icon": "btnstatmana"
+		},
+		{
+			"id": "mana-regen",
+			"name": "Mana Regen",
+			"group": "Stats",
+			"icon": "btnstatmanaregen"
+		},
+		{
+			"id": "primary-attribute",
+			"name": "Primary Attribute",
+			"group": "Stats",
+			"icon": "btnstatprimaryatt"
+		},
+		{
+			"id": "all-stats",
+			"name": "All Stats",
+			"group": "Stats",
+			"icon": "btnstatallstat"
+		},
+		{
+			"id": "luck",
+			"name": "Luck",
+			"group": "Stats",
+			"icon": "btnstatluck"
+		},
+		{
+			"id": "mastery",
+			"name": "Mastery",
+			"group": "Stats",
+			"icon": "btnstatmastery"
+		},
+		{
+			"id": "haste",
+			"name": "Haste",
+			"group": "Stats",
+			"icon": "btnstathaste"
+		},
+		{
+			"id": "potency",
+			"name": "Potency",
+			"group": "Stats",
+			"icon": "btnstatpotency"
+		},
+		{
+			"id": "pet-damage",
+			"name": "Pet Damage",
+			"group": "Stats",
+			"icon": "btnstatpetdamage"
+		},
+		{
+			"id": "summons",
+			"name": "Summons",
+			"group": "Traits",
+			"icon": "btnstatsummons"
+		},
+		{
+			"id": "damage-instances",
+			"name": "Damage Instances",
+			"group": "Traits",
+			"icon": null
+		},
+		{
+			"id": "magical-type",
+			"name": "Magical Type",
+			"group": "Traits",
+			"icon": "btnstatmagical"
+		},
+		{
+			"id": "physical-type",
+			"name": "Physical Type",
+			"group": "Traits",
+			"icon": "btnstatphysical"
+		},
+		{
+			"id": "on-attack",
+			"name": "On-Attack",
+			"group": "Traits",
+			"icon": "btnstatonattack"
+		},
+		{
+			"id": "on-spellcast",
+			"name": "On-Spellcast",
+			"group": "Traits",
+			"icon": "btnstatonspellcast"
+		},
+		{
+			"id": "buffs-debuffs",
+			"name": "Buffs/Debuffs",
+			"group": "Traits",
+			"icon": "btnstatbuffsdebuffs"
+		},
+		{
+			"id": "healing",
+			"name": "Healing",
+			"group": "Traits",
+			"icon": "btnstathealing"
+		},
+		{
+			"id": "taunting",
+			"name": "Taunting",
+			"group": "Traits",
+			"icon": null
+		},
+		{
+			"id": "shadow-crystal",
+			"name": "Shadow Crystal",
+			"group": "Traits",
+			"icon": null
+		},
+		{
+			"id": "other",
+			"name": "Other",
+			"group": "Traits",
+			"icon": "btnendlesschest"
+		}
+	],
+	"items": [
+		{
+			"id": "I02L",
+			"name": "Iron Hammer",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 280,
+			"categories": [
+				"attack-damage"
+			],
+			"tooltip": "+8 Damage",
+			"icon": "btnironhammer",
+			"components": []
+		},
+		{
+			"id": "I01B",
+			"name": "Claymore",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 525,
+			"categories": [
+				"attack-damage"
+			],
+			"tooltip": "+15 Damage",
+			"icon": "btnclaymore",
+			"components": []
+		},
+		{
+			"id": "I06A",
+			"name": "Light Sword",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 336,
+			"categories": [
+				"attack-speed"
+			],
+			"tooltip": "+12% Attack Speed",
+			"icon": "btnlightsword",
+			"components": []
+		},
+		{
+			"id": "gcel",
+			"name": "Gloves of Haste",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 224,
+			"categories": [
+				"attack-speed"
+			],
+			"tooltip": "+8% Attack Speed",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I04I",
+			"name": "Assassin's Blade",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 300,
+			"categories": [
+				"critical-strike"
+			],
+			"tooltip": "+6% Critical Strike",
+			"icon": "btnassassinsblade",
+			"components": []
+		},
+		{
+			"id": "I021",
+			"name": "Plate Bar",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 210,
+			"categories": [
+				"armor"
+			],
+			"tooltip": "+2 Armor",
+			"icon": "btnplatebar",
+			"components": []
+		},
+		{
+			"id": "I019",
+			"name": "Adamantium Shield",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 420,
+			"categories": [
+				"armor"
+			],
+			"tooltip": "+4 Armor",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I023",
+			"name": "Runed Mask",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 280,
+			"categories": [
+				"spell-damage-reduction"
+			],
+			"tooltip": "+10% Spell Damage Reduction",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "prvt",
+			"name": "Periapt of Vitality",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 250,
+			"categories": [
+				"health"
+			],
+			"tooltip": "+100 Health",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I01X",
+			"name": "Vitality Gem",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"health"
+			],
+			"tooltip": "+200 Health",
+			"icon": "btnvitalitygem",
+			"components": []
+		},
+		{
+			"id": "I0SJ",
+			"name": "Healing Salve",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 300,
+			"categories": [
+				"healing-power"
+			],
+			"tooltip": "+6% Healing Power",
+			"icon": "btnhealingsalveitem",
+			"components": []
+		},
+		{
+			"id": "I0SK",
+			"name": "Remedy Ring",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"healing-power"
+			],
+			"tooltip": "+10% Healing Power",
+			"icon": "btnremedyring",
+			"components": []
+		},
+		{
+			"id": "I05U",
+			"name": "Bead of Rejuvenation",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 225,
+			"categories": [
+				"health-regen"
+			],
+			"tooltip": "+5 Health per second",
+			"icon": "btnbeadrejuvenation",
+			"components": []
+		},
+		{
+			"id": "I05Q",
+			"name": "Apprentice Staff",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 250,
+			"categories": [
+				"mana"
+			],
+			"tooltip": "+70 Mana",
+			"icon": "btnapprenticestaff",
+			"components": []
+		},
+		{
+			"id": "I04L",
+			"name": "Deepsea Crown",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"mana"
+			],
+			"tooltip": "+140 Mana",
+			"icon": "btndeepseacrown",
+			"components": []
+		},
+		{
+			"id": "I000",
+			"name": "Sapphire",
+			"color": null,
+			"kind": "Shop Item",
+			"cost": 180,
+			"categories": [
+				"mana-regen"
+			],
+			"tooltip": "+4 Mana per 5 seconds",
+			"icon": "btnsapphire",
+			"components": []
+		},
+		{
+			"id": "I06T",
+			"name": "Manaflow Seal",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 360,
+			"categories": [
+				"mana-regen"
+			],
+			"tooltip": "+8 Mana per 5 seconds",
+			"icon": "btnmanaflowseal",
+			"components": []
+		},
+		{
+			"id": "I0IE",
+			"name": "Shifting Charm",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 330,
+			"categories": [
+				"primary-attribute"
+			],
+			"tooltip": "+6 to Primary Attribute",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I0ES",
+			"name": "Fusion Core",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 550,
+			"categories": [
+				"primary-attribute"
+			],
+			"tooltip": "+10 to Primary Attribute",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "ciri",
+			"name": "Mantle of the Sorcerer",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 270,
+			"categories": [
+				"primary-attribute"
+			],
+			"tooltip": "+6 Intelligence",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "belv",
+			"name": "Blade Treads",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 270,
+			"categories": [
+				"primary-attribute"
+			],
+			"tooltip": "+6 Agility",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "bgst",
+			"name": "Belt of Giant Strength",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 270,
+			"categories": [
+				"primary-attribute"
+			],
+			"tooltip": "+6 Strength",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I0ET",
+			"name": "Tearstone Ring",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 300,
+			"categories": [
+				"all-stats"
+			],
+			"tooltip": "+3 All Stats",
+			"icon": "btntearstonering",
+			"components": []
+		},
+		{
+			"id": "I03E",
+			"name": "Diamond",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 600,
+			"categories": [
+				"all-stats"
+			],
+			"tooltip": "+6 All Stats",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I08U",
+			"name": "Rusty Horseshoe",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 280,
+			"categories": [
+				"luck"
+			],
+			"tooltip": "+4% Luck",
+			"icon": "btnrustyhorseshoe",
+			"components": []
+		},
+		{
+			"id": "I08W",
+			"name": "Engraved Horseshoe",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 420,
+			"categories": [
+				"luck"
+			],
+			"tooltip": "+6% Luck",
+			"icon": "btnengravedhorseshoe",
+			"components": []
+		},
+		{
+			"id": "I00S",
+			"name": "Tome of Mastery",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 300,
+			"categories": [
+				"mastery"
+			],
+			"tooltip": "+6 Mastery",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I05Y",
+			"name": "Libram of Mastery",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"mastery"
+			],
+			"tooltip": "+10 Mastery",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I0AZ",
+			"name": "Stopwatch",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 288,
+			"categories": [
+				"haste"
+			],
+			"tooltip": "+6% Haste",
+			"icon": "btnstopwatch",
+			"components": []
+		},
+		{
+			"id": "I0SX",
+			"name": "Golden Stopwatch",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 480,
+			"categories": [
+				"haste"
+			],
+			"tooltip": "+10% Haste",
+			"icon": "btngoldenpocketwatch",
+			"components": []
+		},
+		{
+			"id": "I034",
+			"name": "Ancient Bindings",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 300,
+			"categories": [
+				"potency"
+			],
+			"tooltip": "+3 Potency",
+			"icon": "btnancientbindings",
+			"components": []
+		},
+		{
+			"id": "I0SW",
+			"name": "Beastmaster's Sigil",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 270,
+			"categories": [
+				"pet-damage"
+			],
+			"tooltip": "+6% Pet Damage",
+			"icon": "btnbeastmastersigil",
+			"components": []
+		},
+		{
+			"id": "I04O",
+			"name": "Talisman of Ferocity",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 450,
+			"categories": [
+				"pet-damage"
+			],
+			"tooltip": "+10% Pet Damage",
+			"icon": "btntalsimanofferocity",
+			"components": []
+		},
+		{
+			"id": "I01C",
+			"name": "Endless Treasure Chest",
+			"color": "#00ccff",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"other"
+			],
+			"tooltip": "+5% Magic Find\n|c005ddf26Equip: Generates 1 gold per 12 seconds.|r\n|c005ddf26Equip: You gain 1 additional gold every time an enemy non-lesser creature dies.|r",
+			"icon": "btnendlesschest",
+			"components": []
+		},
+		{
+			"id": "I04D",
+			"name": "Blood Machete",
+			"color": "#40da00",
+			"kind": "Shop Item",
+			"cost": 300,
+			"categories": [
+				"healing",
+				"on-attack"
+			],
+			"tooltip": "+4% Lifesteal",
+			"icon": "btnbloodmachete",
+			"components": []
+		},
+		{
+			"id": "I0B9",
+			"name": "Energy Sword",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 616,
+			"categories": [
+				"attack-speed",
+				"mana"
+			],
+			"tooltip": "+12% Attack Speed\n+80 Mana",
+			"icon": "btnblastsword",
+			"components": []
+		},
+		{
+			"id": "I01Y",
+			"name": "Essence Dagger",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"attack-speed",
+				"mana-regen"
+			],
+			"tooltip": "+15% Attack Speed\n|c005ddf26Equip: Your attacks restore 1,5 mana.|r",
+			"icon": "btnessencedagger",
+			"components": []
+		},
+		{
+			"id": "I06P",
+			"name": "Tribal Spear",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 502,
+			"categories": [
+				"attack-speed",
+				"mastery"
+			],
+			"tooltip": "+9% Attack Speed\n+5 Mastery",
+			"icon": "btntribalspear",
+			"components": []
+		},
+		{
+			"id": "I0OJ",
+			"name": "Crimson Blade",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 550,
+			"categories": [
+				"attack-damage",
+				"health"
+			],
+			"tooltip": "+10 Damage\n+80 Health",
+			"icon": "btncrimsonsword",
+			"components": []
+		},
+		{
+			"id": "I011",
+			"name": "Brawler's Helm",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 450,
+			"categories": [
+				"armor",
+				"health-regen"
+			],
+			"tooltip": "+3 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 15%.|r",
+			"icon": "btnbrawlerhelm",
+			"components": []
+		},
+		{
+			"id": "I0FH",
+			"name": "Energized Shoulderguards",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 560,
+			"categories": [
+				"armor",
+				"mana"
+			],
+			"tooltip": "+3 Armor\n+70 Mana",
+			"icon": "btnenergizedshoulderguards",
+			"components": []
+		},
+		{
+			"id": "I07Q",
+			"name": "Tome of Restoration",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 600,
+			"categories": [
+				"health",
+				"mana",
+				"mana-regen"
+			],
+			"tooltip": "+120 Health\n+80 Mana\n|c005ddf26Equip: Your spellcasts refund 10% of their mana cost.|r",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I022",
+			"name": "Chieftain's Girdle",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"health",
+				"mastery"
+			],
+			"tooltip": "+5 Mastery\n+100 Health",
+			"icon": "btnchieftaingridle",
+			"components": []
+		},
+		{
+			"id": "I0F3",
+			"name": "Spellweaver Hat",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 500,
+			"categories": [
+				"mana",
+				"mastery"
+			],
+			"tooltip": "+5 Mastery\n+70 Mana\n|c00eccf11\"In case anyone wonders why wizards carry hats with such shape, it's because the cone shape doesn't allow any magical energy to leave the top of their heads. Or something like that...\"|r",
+			"icon": "btnspellweaverhat",
+			"components": []
+		},
+		{
+			"id": "I04U",
+			"name": "Vase of Tranquillity",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 515,
+			"categories": [
+				"mana",
+				"mana-regen"
+			],
+			"tooltip": "+110 Mana\n|c005ddf26Equip: Restores mana equal to 0,3% of your maximum mana each second.|r",
+			"icon": "btnvaseoftranqulity",
+			"components": []
+		},
+		{
+			"id": "I028",
+			"name": "Ancient Amulet",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 472,
+			"categories": [
+				"haste",
+				"primary-attribute"
+			],
+			"tooltip": "+5 to Primary Attribute\n+4% Haste",
+			"icon": null,
+			"components": []
+		},
+		{
+			"id": "I0QM",
+			"name": "Scarab Idol",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 520,
+			"categories": [
+				"potency",
+				"primary-attribute"
+			],
+			"tooltip": "+4 to Primary Attribute\n+3 Potency",
+			"icon": "btnidolscarab",
+			"components": []
+		},
+		{
+			"id": "I067",
+			"name": "Blade of Cruelty",
+			"color": "#1e53c9",
+			"kind": "Shop Item",
+			"cost": 530,
+			"categories": [
+				"attack-damage",
+				"critical-strike"
+			],
+			"tooltip": "+8 Damage\n+5% Critical Strike",
+			"icon": "btnbladecruelty",
+			"components": []
+		},
+		{
+			"id": "I0IK",
+			"name": "Amplifying Bracers",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"luck",
+				"primary-attribute",
+				"haste",
+				"magical-type",
+				"physical-type"
+			],
+			"tooltip": "+10 to Primary Attribute\n+8% Haste\n+8% Luck\n|c005ddf26Use: Toggles between Magical and Physical modifier for this item's effect. (Cooldown: 5 seconds)|r\n|c005ddf26Equip: Increases the damage dealt by Glyphs of Hellfire, Blood Violence and Thunder by 50% and their damage is now classified as Magical or Physical.|r",
+			"icon": "btnamplifyingbracersmagical",
+			"components": [
+				"I028",
+				"I028",
+				"I08W"
+			]
+		},
+		{
+			"id": "I07U",
+			"name": "Apocalypse",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"attack-speed",
+				"mana-regen",
+				"mastery",
+				"potency",
+				"haste",
+				"primary-attribute",
+				"buffs-debuffs",
+				"shadow-crystal"
+			],
+			"tooltip": "+12% Attack Speed\n+8 Mana per 5 seconds\n+6 to Primary Attribute\n+6 Mastery\n+5% Haste\n+2 Potency\n|c005ddf26Equip: Your attacks apply Mark of War, reducing the target's damage dealt with attacks by 12%.|r\n|c005ddf26Equip: Your summons' damage apply Mark of Famine, reducing the target's Attack Speed by 12%.|r\n|c005ddf26Equip: Physical Type damage applies Mark of Conquest, reducing the target's Armor by 2.|r\n|c005ddf26Equip: Magical Type damage applies Mark of Death, reducing the target's Armor by 2.|r\n|c005ddf26Equip: Enemies affected by all 4 Marks take 12% more damage multiplicatively and deal 15% less damage. Each Mark lasts for 3 seconds.|r",
+			"icon": "btnapocalypse",
+			"components": []
+		},
+		{
+			"id": "I0SN",
+			"name": "Arbiter Helm",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"all-stats",
+				"healing-power",
+				"shadow-crystal"
+			],
+			"tooltip": "+25% Healing Power\n+15 All Stats",
+			"icon": "btnarbiterhelm",
+			"components": []
+		},
+		{
+			"id": "I0SY",
+			"name": "Archangel's Safeguard",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"primary-attribute",
+				"health",
+				"armor"
+			],
+			"tooltip": "+12 Strength\n+140 Health\n+6 Armor\n|c005ddf26Equip: If another Hero would take lethal damage, you will take Massive Attack Type damage equal to 200% of their maximum Health and they will be shielded for 1,5 seconds, preventing any further damage taken. This attack cannot be evaded.|r",
+			"icon": "btnarchangelsafeguard",
+			"components": [
+				"I019",
+				"prvt",
+				"bgst",
+				"bgst"
+			]
+		},
+		{
+			"id": "I0O5",
+			"name": "Arcpower Stone",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"primary-attribute",
+				"shadow-crystal"
+			],
+			"tooltip": "+25 to Primary Attribute\n+30 to Secondary Attribute\n|c005ddf26Use: Rotates this item's secondary attribute between Strength, Agility or Intelligence, but the secondary attribute can never be equal to the primary attribute. (Cooldown: 2 seconds)|r",
+			"icon": "btnarcpowerstone",
+			"components": []
+		},
+		{
+			"id": "I0BB",
+			"name": "Ardite Impaler",
+			"color": "#7c2abb",
+			"kind": "Crit Relic",
+			"cost": 1950,
+			"categories": [
+				"attack-speed",
+				"attack-damage",
+				"critical-strike"
+			],
+			"tooltip": "+20% Attack Speed\n+10% Critical Strike\n+10 Damage\n|c005ddf26Equip: Increases the damage dealt by your auto-attacks by 10%.|r\n|c005ddf26Equip: Critical Strike bonus damage is increased by additional 25%.|r",
+			"icon": "btnarditeimpaler",
+			"components": [
+				"I06A",
+				"I067",
+				"I04I"
+			]
+		},
+		{
+			"id": "I0D8",
+			"name": "Belt of Ulduar",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"mana-regen",
+				"primary-attribute",
+				"potency"
+			],
+			"tooltip": "+12 to Primary Attribute\n+150 Mana\n+3 Potency\n|c005ddf26Equip: Restores mana equal to 0,4% of your maximum mana each second.|r\n|c005ddf26Equip: Dealing damage from any source causes your hero to restore 0,08% of maximum mana.|r\n|c005ddf26Equip: Grants you up to 7 Potency scaling with current Mana.|r",
+			"icon": "btnbeltofulduar",
+			"components": [
+				"I04U",
+				"I0QM",
+				"I0IE"
+			]
+		},
+		{
+			"id": "I0UE",
+			"name": "Belt of the Warchief",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"health-regen",
+				"mastery",
+				"buffs-debuffs"
+			],
+			"tooltip": "+8 Mastery\n+200 Mana\n+9 Health per Second\n|c005ddf26Equip: Grants nearby allied heroes Warchief Aura, which increases Mastery by 12. Auras with the same name do not stack.|r",
+			"icon": "btnbeltwarlord",
+			"components": [
+				"I0F3",
+				"I05Q",
+				"I05U"
+			]
+		},
+		{
+			"id": "I0HR",
+			"name": "Black Raven",
+			"color": "#7c2abb",
+			"kind": "Attrition Relic",
+			"cost": 1400,
+			"categories": [
+				"primary-attribute",
+				"mastery",
+				"potency",
+				"damage-instances",
+				"shadow-crystal"
+			],
+			"tooltip": "+8 Potency\n+6 to Primary Attribute\n+6 Mastery\n|c005ddf26Equip: Damaging an enemy causes 7 shadow blasts, each dealing 30 |cff83d5fcspell|c005ddf26 damage. Cannot occur more than once every 2 seconds.|r",
+			"icon": "btnblackraven",
+			"components": []
+		},
+		{
+			"id": "I009",
+			"name": "Blackwater Cutlass",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"mana",
+				"mana-regen",
+				"physical-type"
+			],
+			"tooltip": "+23 Attack Damage\n+200 Mana\n|c005ddf26Equip: Restores mana equal to 1% of your maximum mana each second.|r\n|c005ddf26Equip: Your spellcasts refund 15% of their mana cost.|r\n|c005ddf26Equip: Increases the damage of Physical Type effects by up to 15% scaling with current mana percentage.|r",
+			"icon": "btnblackwatercutlass",
+			"components": [
+				"I01B",
+				"I04U"
+			]
+		},
+		{
+			"id": "I05N",
+			"name": "Bloodhowl",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"attack-damage",
+				"critical-strike",
+				"health",
+				"haste",
+				"physical-type"
+			],
+			"tooltip": "+20 Damage\n+150 Health\n+8% Critical Strike\n|c005ddf26Equip: Your attacks have their base cooldown reduced by up to 30% scaling with your missing Health.|r\n|c005ddf26Use: Halves your current Health and grants the Bloodhowl buff for 8 seconds which increases Haste by 10% and the damage dealt by your attacks and Physical type effects by 1% for every 40 points of Health lost by this effect. (Cooldown: 20 seconds)|r",
+			"icon": "btnbloodhowl",
+			"components": [
+				"I067",
+				"I0OJ"
+			]
+		},
+		{
+			"id": "I05V",
+			"name": "Bloodlord's Regalia",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"primary-attribute",
+				"armor",
+				"healing"
+			],
+			"tooltip": "+14 to Primary Attribute\n+120 Health\n+4 Armor\n|c005ddf26Equip: Increases the healing you receive from Healing Type effects by 10%.|r\n|c005ddf26Equip: Whenever you are healed by a Healing Type effect, the amount healed will be stored. The amount stored is 20% for healing from allies.|r\n|c005ddf26Equip: Every 3 seconds while in combat the Regalia bursts with blood, consuming the amount of healing stored and dealing damage to enemies within 500 range equal to 20% of the stored amount. Damage dealt is increased by 6% per Hero level multiplicatively.|r",
+			"icon": "btnbloodlordregalia",
+			"components": [
+				"I0ES",
+				"prvt",
+				"I021"
+			]
+		},
+		{
+			"id": "I0NU",
+			"name": "Bloodreaver Scythe",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"healing",
+				"health",
+				"mastery",
+				"on-attack",
+				"buffs-debuffs"
+			],
+			"tooltip": "+200 Health\n+18 Damage\n+7 Mastery\n|c005ddf26Equip: Grants you and nearby allies Vampiric Aura, which grants 10% lifesteal. Auras with the same name do not stack.|r\n|c005ddf26Equip: Units affected by Vampiric Aura deal 15% more damage with attacks. This item's effects are 33% stronger on your own units. This is a multiplicative increase.|r",
+			"icon": "btnbloodreaverscythe",
+			"components": [
+				"I022",
+				"I0OJ",
+				"I04D"
+			]
+		},
+		{
+			"id": "I0EC",
+			"name": "Bloodstone",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"buffs-debuffs",
+				"health",
+				"mastery",
+				"healing"
+			],
+			"tooltip": "+350 Health\n+10 Mastery\n|c005ddf26Use: Puts a targeted enemy to sleep for 5 seconds. While the unit is asleep, you regenerate 3% of your maximum health each second. (Cooldown: 45 seconds)|r\n|c005ddf26Equip: Affects nearby enemies with Sanguine Aura, causing you to restore Health equal to 2,5% of any damage they take. This effect is doubled while you are below 40% Health.|r",
+			"icon": "btnbloodstone2",
+			"components": [
+				"I022",
+				"I01X",
+				"I00S"
+			]
+		},
+		{
+			"id": "I05H",
+			"name": "Bone Armor",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"armor",
+				"health",
+				"primary-attribute",
+				"taunting",
+				"shadow-crystal"
+			],
+			"tooltip": "+300 Health\n+15 Strength\n+10 Armor\n+25% Taunt Duration",
+			"icon": "btnbonearmor",
+			"components": []
+		},
+		{
+			"id": "I0SP",
+			"name": "Butterfly",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"luck",
+				"attack-speed",
+				"on-attack"
+			],
+			"tooltip": "+34% Attack Speed\n+8% Luck\n|c005ddf26Equip: Each attack grants this item 1 Stack up to a maximum of 17. Stacks reset upon leaving combat. Cannot be sold while having Stacks.|r\n|c005ddf26Equip: Each Stack grants you 1% Luck.|r",
+			"icon": "btnbutterfly",
+			"components": [
+				"I06A",
+				"I06A",
+				"gcel",
+				"I08W"
+			]
+		},
+		{
+			"id": "I0C2",
+			"name": "Celestial Crown",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"all-stats",
+				"haste",
+				"mastery",
+				"shadow-crystal"
+			],
+			"tooltip": "+15 All Stats\n+15 Mastery\n+12% Haste",
+			"icon": "btncelestialcrown",
+			"components": []
+		},
+		{
+			"id": "I0IN",
+			"name": "Cenarion Helm",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"luck",
+				"haste",
+				"mana-regen"
+			],
+			"tooltip": "+16% Haste\n+10% Luck\n|c005ddf26Equip: Having Glyph of Thunder, Glyph of Fortune and Glyph of Renewal grants you +12% Haste and +8% Luck.|r\n|c005ddf26Equip: Your spellcasts refund 15% of their mana cost.|r",
+			"icon": "btncenarionhelm",
+			"components": [
+				"I0SX",
+				"I08U",
+				"I08U"
+			]
+		},
+		{
+			"id": "I02S",
+			"name": "Chemical Armor",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"health-regen",
+				"taunting"
+			],
+			"tooltip": "+330 Health\n+15 Health per second\n|c005ddf26Use: Grants you Chemical Rage for 5 seconds which increases your Health Regeneration by a factor of 2,5 and prevents lethal damage for the duration. This effect will also trigger when taking damage while below 12% of maximum Health. (Cooldown: 30 seconds)|r\n|c005ddf26Equip: Increases your Health Regeneration by 25%.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r",
+			"icon": "btnchemicalarmor",
+			"components": [
+				"I01X",
+				"prvt",
+				"I05U",
+				"I05U"
+			]
+		},
+		{
+			"id": "I06O",
+			"name": "Chromatic Hourglass",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"primary-attribute",
+				"haste",
+				"potency"
+			],
+			"tooltip": "+10 to Primary Attribute\n+6 Potency\n+90 Mana\n|c005ddf26Equip: Dealing damage from any source has |cff33937f6%|c005ddf26 chance to reduce the remaining cooldown of the hero's \"Q\" hotkey ability by 20% of its current cooldown.|r",
+			"icon": "btnchromatichourglass",
+			"components": [
+				"I0QM",
+				"I05Q",
+				"I0IE"
+			]
+		},
+		{
+			"id": "I0DE",
+			"name": "Claw of Soggoth",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"mana-regen",
+				"mastery",
+				"on-attack",
+				"buffs-debuffs"
+			],
+			"tooltip": "+16 Mastery\n+16% Attack Speed\n+5 Mana per 5 seconds\n|c005ddf26Equip: Causes your attacks to reduce the armor of the target by 5 for 4 seconds.|r",
+			"icon": "btnsoggothclaw",
+			"components": [
+				"I05Y",
+				"I06P",
+				"I000"
+			]
+		},
+		{
+			"id": "I054",
+			"name": "Cleric Rod",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"primary-attribute",
+				"mastery",
+				"armor",
+				"attack-damage",
+				"buffs-debuffs",
+				"on-spellcast"
+			],
+			"tooltip": "+12 Intelligence\n+12 Mastery\n+8 Mana per 5 seconds\n|c005ddf26Equip: Spellcasts that target a friendly unit also apply Bless which increases Armor by 6 and Attack Damage by 20% for 12 seconds.|r\n|c005ddf26Equip: Bless is consumed upon lethal damage and prevents it by also bringing the target back to 10% of their maximum health.|r",
+			"icon": "btnclericrod",
+			"components": [
+				"I05Y",
+				"ciri",
+				"I000"
+			]
+		},
+		{
+			"id": "I095",
+			"name": "Clover Necklace",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"luck"
+			],
+			"tooltip": "+15% Luck\n+10 Mana per 5 seconds\n|c005ddf26Equip: Grants you 5% Luck plus additional 1% per Hero Level.|r\n|c005ddf26Equip: Your abilities have |cff33937f25%|c005ddf26 chance to refund 50% of their mana cost.|r",
+			"icon": "btnclovernecklace",
+			"components": [
+				"I08W",
+				"I08U",
+				"I06T"
+			]
+		},
+		{
+			"id": "I08P",
+			"name": "Coldspine Rod",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"spell-damage-reduction",
+				"mana",
+				"magical-type",
+				"buffs-debuffs"
+			],
+			"tooltip": "+170 Mana\n+16% Spell Damage Reduction\n+4 Armor\n|c005ddf26Equip: Dealing damage with Magical Type effects has |cff33937f5%|c005ddf26 chance to Chill the target for 4 seconds, reducing attack speed by 25% and movement speed by 50%. The proc chance is increased by amount equal to 1% of maximum mana.|r\n|c005ddf26Equip: Chilled enemies deal 13% less damage.|r",
+			"icon": "btncoldspinerod",
+			"components": [
+				"I023",
+				"I04L",
+				"I021"
+			]
+		},
+		{
+			"id": "I066",
+			"name": "Crown of the Highlord",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"primary-attribute",
+				"haste",
+				"armor",
+				"healing",
+				"mana-regen",
+				"on-spellcast",
+				"taunting"
+			],
+			"tooltip": "+10 to Primary Attribute\n+10% Haste\n+4 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 15%.|r\n|c005ddf26Equip: Spellcasts restore health equal to 3% of your maximum Health. This is a Healing Type effect.|r\n|c005ddf26Equip: Spellcasts restore mana equal to 1% of your maximum Health.|r",
+			"icon": "btncrownhighlord",
+			"components": [
+				"I0IE",
+				"I0AZ",
+				"I011"
+			]
+		},
+		{
+			"id": "I0GJ",
+			"name": "Darkflayer",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"attack-damage",
+				"mastery"
+			],
+			"tooltip": "+22 Damage\n+12% Attack Speed\n+7 Mastery\n|c005ddf26Equip: Dealing damage from any source has |cff33937f3%|c005ddf26 chance to blast the target with shadow, dealing Attrition damage equal to 200% of your attack damage. This effect is registered as a Magic type auto-attack. As such it gains all benefits of auto-attacks. Cannot occur more than once every 0,2 seconds.|r",
+			"icon": "btndarkflayer",
+			"components": [
+				"I06P",
+				"I01B"
+			]
+		},
+		{
+			"id": "I06J",
+			"name": "Dark Iron Ale",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"health-regen",
+				"mana-regen",
+				"taunting"
+			],
+			"tooltip": "+7 Armor\n+8 Health per second\n+9 Mana per 5 seconds\n|c005ddf26Equip: Increases your Health Regeneration by 1% for every 3% of missing Health.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r\n|c005ddf26Equip: Grants you 18% Evasion while below 40% of your maximum Health.|r",
+			"icon": "btndarkironbeer",
+			"components": [
+				"I021",
+				"I011",
+				"I06T",
+				"I05U"
+			]
+		},
+		{
+			"id": "I08J",
+			"name": "Dark Ranger's Longbow",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"critical-strike",
+				"mastery",
+				"on-attack",
+				"buffs-debuffs"
+			],
+			"tooltip": "+16% Attack Speed\n+10% Critical Strike\n+10 Mastery\n|c005ddf26Power: Causes your attacks to Curse the target, reducing all damage it deals by 12% for 3 seconds.|r\n|c005ddf26Equip: Your ranged critical strikes will fire up to 2 dark arrows at enemy units within 800 range, each dealing 40% of Attack Damage and applying this item's power.|r\n|c005ddf26Equip: Increases your attack range for ranged attacks by 150.|r",
+			"icon": "btndarkrangerbow",
+			"components": [
+				"I06P",
+				"I04I"
+			]
+		},
+		{
+			"id": "I0SU",
+			"name": "Dark Veil Mantle",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"mana",
+				"all-stats",
+				"mana-regen",
+				"taunting"
+			],
+			"tooltip": "+220 Health\n+100 Mana\n+6 All Stats\n|c005ddf26Equip: Gives you 16% chance to evade incoming attacks.|r\n|c005ddf26Equip: Evading an attack restores 4% of your maximum Mana.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r",
+			"icon": "btndarkveilmantle",
+			"components": [
+				"I01X",
+				"I05Q",
+				"I0ET"
+			]
+		},
+		{
+			"id": "I00D",
+			"name": "Diamond Ring",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"haste",
+				"all-stats",
+				"mastery"
+			],
+			"tooltip": "+8% Haste\n+8 Mastery\n+7 All Stats\n|c005ddf26Use: Binds the last spell you've cast to this item. (Cooldown: 30 seconds)|r\n|c005ddf26Equip: Your bound spell has its base cooldown reduced by 30%.|r",
+			"icon": "btndiamondring",
+			"components": [
+				"I03E",
+				"I00S",
+				"I0AZ"
+			]
+		},
+		{
+			"id": "I0SV",
+			"name": "Dinokeeper's Rod",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"primary-attribute",
+				"pet-damage",
+				"potency",
+				"magical-type",
+				"physical-type",
+				"summons"
+			],
+			"tooltip": "+17% Pet Damage\n+6 to Primary Attribute\n+4 Potency\n|c005ddf26Equip: Stores 25% of any damage dealt by your summons. The stored damage cannot exceed 100 times your Hero Level and resets upon leaving combat.|r\n|c005ddf26Equip: Your Magical and Physical damage consumes the stored damage, to then deal increased damage equal to the consumed amount. The consumed amount cannot be higher than the damage of the instance that consumed it.|r",
+			"icon": "btndinokeeperrod",
+			"components": [
+				"I04O",
+				"I0SW",
+				"I0QM"
+			]
+		},
+		{
+			"id": "I0P2",
+			"name": "Dinokeeper's Warmace",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"pet-damage",
+				"on-attack",
+				"summons"
+			],
+			"tooltip": "+28% Attack Speed\n+15% Pet Damage\n|c005ddf26Equip: Reduces the damage taken by your summons by 12%.|r\n|c005ddf26Equip: Your attacks have |cff33937f25%|c005ddf26 chance to select one of your summons and cause it to deal damage to the attacked unit equal to 160% of your Attack Damage as its own attack. Prioritizes units with the highest amount of maximum Health. Cannot occur more than once every 0,2 seconds.|r",
+			"icon": "btndinokeeperwarmace",
+			"components": [
+				"I04O",
+				"I06A",
+				"gcel"
+			]
+		},
+		{
+			"id": "I02Q",
+			"name": "Dragonscale Chestplate",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"potency",
+				"health-regen",
+				"taunting",
+				"damage-instances"
+			],
+			"tooltip": "+6 Potency\n+6 Armor\n+6 Health per second\n|c005ddf26Equip: Grants you and nearby allies Dragonscale Aura, which causes your hero to reflect 10% of damage taken from attacks whenever an affected unit is attacked. Auras with the same name do not stack.|r\n|c005ddf26Equip: Dealing damage from any source has |cff33937f6%|c005ddf26 chance to Taunt the target for 4 seconds.|r",
+			"icon": "btndragonscalechestplate",
+			"components": [
+				"I021",
+				"I019",
+				"I05U"
+			]
+		},
+		{
+			"id": "I0NW",
+			"name": "Dragonscale Ring",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"health-regen",
+				"mastery",
+				"taunting"
+			],
+			"tooltip": "+14 Mastery\n+6 Health per second\n+5 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 25%.|r\n|c005ddf26Equip: You have |cff33937f30%|c005ddf26 chance to reduce incoming damage from attacks by amount equal to 100% of your Mastery. The proc chance is increased by 50%, multiplicatively, against Taunted enemies.|r",
+			"icon": "btndragonscalering",
+			"components": [
+				"I011",
+				"I05Y",
+				"I05U"
+			]
+		},
+		{
+			"id": "I027",
+			"name": "Dragonslayer",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"mastery"
+			],
+			"tooltip": "+25 Damage\n+12 Mastery\n|c005ddf26Equip: Increases your base Attack Damage by 5 plus 3 per Hero Level.|r\n|c005ddf26Equip: All damage dealt is increased by 15% against bosses. This is a multiplicative increase.|r\n|c00eccf11\"The mighty blade had cut through what must be countless of armored draconic scales.\"|r",
+			"icon": "btndragonslayer",
+			"components": [
+				"I01B",
+				"I02L",
+				"I05Y"
+			]
+		},
+		{
+			"id": "I0AL",
+			"name": "Earthshaper",
+			"color": "#7c2abb",
+			"kind": "Physical Caster Relic",
+			"cost": 1950,
+			"categories": [
+				"attack-damage",
+				"on-spellcast",
+				"haste",
+				"physical-type"
+			],
+			"tooltip": "+20 Damage\n+15% Haste\n|c005ddf26Equip: Increases the damage dealt by Physical Type effects by 10%.|r\n|c005ddf26Equip: Every 4 seconds while in combat cracks the ground beneath the closest enemy, dealing 30 damage plus additional amount equal to 150% of Attack Damage. Casting a spell reduces the cooldown of this effect by 1 second, doubled for Physical Type spellcasts. Excess reduction carries over for the next rotation. This is a Physical Type effect.|r",
+			"icon": "btnearthshaper",
+			"components": [
+				"I01B",
+				"I0SX"
+			]
+		},
+		{
+			"id": "I0T1",
+			"name": "Echo of the Night Forest",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"mana",
+				"primary-attribute",
+				"mana-regen",
+				"on-attack",
+				"magical-type"
+			],
+			"tooltip": "+18% Attack Speed\n+160 Mana\n+8 to Primary Attribute\n|c005ddf26Equip: Your attacks restore 2,5 mana, plus additional amount equal to 0,4% of maximum Mana.|r\n|c005ddf26Equip: Your spellcasts refund 10% of their mana cost.|r\n|c005ddf26Equip: Grants you up to 15% Attack Speed and increases the damage of Magical Type effects by up to 6% scaling with current Mana.|r",
+			"icon": "btnechonightforest",
+			"components": [
+				"I01Y",
+				"I0IE",
+				"I04L"
+			]
+		},
+		{
+			"id": "I02R",
+			"name": "Edge of the Red Court",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"on-attack",
+				"attack-damage",
+				"critical-strike",
+				"healing",
+				"buffs-debuffs"
+			],
+			"tooltip": "+10 Damage\n+10% Lifesteal\n+8% Critical Strike\n|c005ddf26Equip: Reduces all damage dealt by 10%, multiplicatively.|r\n|c005ddf26Equip: Lifesteal becomes a Healing Type effect.|r\n|c005ddf26Equip: Lifestealing restores 15 additional health plus additional 1 per Hero Level.|r\n|c005ddf26Equip: Affects other allied units within 600 range with Lifelink. Affected units restore 50% of the health you restore with Lifesteal.|r\n|c005ddf26Equip: Brushes off Stun, Curse, Sleep and Root effects 2 times per second.|r",
+			"icon": "btnedgeredcourt",
+			"components": [
+				"I067",
+				"I04D",
+				"I04D"
+			]
+		},
+		{
+			"id": "I07O",
+			"name": "Elemental Orb",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"all-stats",
+				"haste",
+				"damage-instances",
+				"buffs-debuffs",
+				"on-attack"
+			],
+			"tooltip": "+15% Attack Speed\n+10% Haste\n+6 All Stats\n|c005ddf26Use: Switches between 1 of 3 Orb Powers. (Cooldown: 5 seconds)\n|c005ddf26Fire: Attacks splash for 20 damage and additional 35% of Primary Attribute.|r\n|c00a7a7a4Frost: Attacks Chill the target, reducing its movement speed by 50% and its attack speed by 25% for 4 seconds.|r\n|c00a7a7a4Shadow: Attacks ignore 6 of the target's Armor.|r",
+			"icon": "btnelementalorb",
+			"components": [
+				"I0ET",
+				"I06A",
+				"I0AZ"
+			]
+		},
+		{
+			"id": "I09K",
+			"name": "Epic Hearthstone Card",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"primary-attribute",
+				"luck",
+				"mastery",
+				"shadow-crystal"
+			],
+			"tooltip": "+15% Luck\n+15 to Primary Attribute\n+15 Mastery\n|c00eccf11\"It's never Huffer.\"|r",
+			"icon": "btnepichearthstonecard",
+			"components": []
+		},
+		{
+			"id": "I0OO",
+			"name": "Eye of Discord",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"primary-attribute",
+				"potency",
+				"pet-damage",
+				"summons",
+				"damage-instances",
+				"buffs-debuffs",
+				"luck"
+			],
+			"tooltip": "+5 to Primary Attribute\n+4 Potency\n+5% Luck\n+10% Pet Damage\n|c005ddf26Equip: Targeting an enemy with a spell applies Insanity for 8 seconds, increasing its attack speed by 25% but reducing the damage it deals from attacks by 40%. Whenever it attacks, it deals 20 damage plus 60% of your Primary Attribute to all its nearby allies. Damage dealt has |cff33937f40%|c005ddf26 chance to occur twice and is registered as Pet Damage. Only one enemy can be affected at a time.|r",
+			"icon": "btneyeofdiscord",
+			"components": [
+				"I0QM",
+				"I0SW",
+				"I08U"
+			]
+		},
+		{
+			"id": "I0FE",
+			"name": "Faerie Charm",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"primary-attribute",
+				"haste",
+				"potency",
+				"damage-instances",
+				"on-spellcast",
+				"luck"
+			],
+			"tooltip": "+6 to Primary Attribute\n+6% Haste\n+7% Luck\n+4 Potency\n|c005ddf26Equip: Each spellcast causes |cff83d5fcspell|c005ddf26 damage equal to 60% of your Primary Attribute to enemies within 500 range. This effect has |cff33937f25%|c005ddf26 chance to occur one additional time.|r\n|c005ddf26Equip: Your spellcasts refund 10% of their mana cost.|r",
+			"icon": "btnfaeriecharm",
+			"components": [
+				"I08W",
+				"I034",
+				"I028"
+			]
+		},
+		{
+			"id": "I062",
+			"name": "Fist of the Vindicator",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"spell-damage-reduction",
+				"primary-attribute",
+				"healing",
+				"taunting"
+			],
+			"tooltip": "+12 Strength\n+12 Intelligence\n+15% Spell Damage Reduction\n|c005ddf26Equip: Reduces damage taken from all sources by 5, increased by amount equal to 8% of Strength.|r\n|c005ddf26Equip: Increases the amount of health restored by Healing Type effects by 5, increased by amount equal to 5% of Intelligence.|r\n|c005ddf26Equip: While above 40% health, increases the duration of Taunting effects by 25%.|r",
+			"icon": "btnfistvindicator",
+			"components": [
+				"I023",
+				"ciri",
+				"bgst"
+			]
+		},
+		{
+			"id": "I096",
+			"name": "Flask of Sands",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"mana-regen",
+				"haste",
+				"shadow-crystal",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+12% Haste\n+12% Spell Damage Reduction\n+12 Mana per 5 seconds\n|c005ddf26Equip: Reduces the cooldowns of all abilities by 0,5 seconds.|r\n|c005ddf26Equip: Your spellcasts refund 15% of their mana cost.|r",
+			"icon": "btnflasksands",
+			"components": []
+		},
+		{
+			"id": "I056",
+			"name": "Forbidden Seal",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"attack-speed",
+				"haste",
+				"potency",
+				"armor",
+				"mastery",
+				"health",
+				"primary-attribute",
+				"mana",
+				"luck",
+				"shadow-crystal"
+			],
+			"tooltip": "+10 Mastery\n+100 Health\n+100 Mana\n+7 Primary Attribute\n|c005ddf26+Bonus Stat|r\n|c005ddf26Use: Grants a bonus stat of 20% Attack Speed, 5 Armor, 10% Haste, 5 Potency or 7% Luck. (Cooldown: 2 seconds)|r\n|c005ddf26Equip: Provides an additional Talent Slot. (Max: 4)|r",
+			"icon": "btnforbiddensealpurple",
+			"components": []
+		},
+		{
+			"id": "I08L",
+			"name": "Frostguard",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"mana",
+				"mana-regen",
+				"buffs-debuffs",
+				"taunting"
+			],
+			"tooltip": "+200 Mana\n+8 Armor\n|c005ddf26Equip: Restores mana equal to 0,5% of your maximum mana each second.|r\n|c005ddf26Equip: Affects enemies within 500 range with Frost Aura which reduces their Attack and Movement Speed by 18%.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r",
+			"icon": "btnfrostguard",
+			"components": [
+				"I04U",
+				"I0FH",
+				"I011"
+			]
+		},
+		{
+			"id": "I0IS",
+			"name": "Gladiator's Insignia",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"luck",
+				"haste",
+				"on-spellcast",
+				"healing",
+				"taunting"
+			],
+			"tooltip": "+9% Haste\n+6% Luck\n+6 Armor\n|c005ddf26Equip: Gives you 16% chance to evade incoming attacks.|r\n|c005ddf26Equip: Evading an attack restore 2,5% of your maximum Health. This is a Healing Type effect.|r\n|c005ddf26Equip: Spellcasts taunt a random non-Lesser Creature enemy within 500 range for 3 seconds.|r",
+			"icon": "btngladiatoremblem",
+			"components": [
+				"I019",
+				"I0AZ",
+				"I08U"
+			]
+		},
+		{
+			"id": "I05J",
+			"name": "Gladius",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"primary-attribute",
+				"healing-power",
+				"healing",
+				"buffs-debuffs"
+			],
+			"tooltip": "+10 Strength\n+10 Intelligence\n+8% Healing Power\n+2 Armor\n|c005ddf26Equip: Grants nearby allies Devotion Aura, which increases Armor by 5. Auras with the same name do not stack.|r\n|c005ddf26Equip: If a Hero affected by Devotion Aura would take lethal damage, they will restore 12% of maximum Health plus 200% of your Strength and Intelligence. This is a Healing Type effect. Cannot occur more than once every 60 seconds. Cannot be sold while on cooldown.|r",
+			"icon": "btngladius",
+			"components": [
+				"ciri",
+				"bgst",
+				"I021",
+				"I0SJ"
+			]
+		},
+		{
+			"id": "I085",
+			"name": "Greatstaff of Elune",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"mana-regen",
+				"primary-attribute",
+				"healing-power"
+			],
+			"tooltip": "+6 to Primary Attribute\n+6 Intelligence\n+8% Healing Power\n+150 Mana\n|c005ddf26Equip: While all Heroes are above 70% Mana, you gain 20% Healing Power.|r\n|c005ddf26Equip: Your Healing Type effects restore mana to their target equal to 2% of the healed amount.|r",
+			"icon": "btngreatstaffelune",
+			"components": [
+				"ciri",
+				"I0IE",
+				"I0SJ",
+				"I04L"
+			]
+		},
+		{
+			"id": "I0H8",
+			"name": "Hammer of Twilight",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"mana",
+				"mana-regen",
+				"haste",
+				"on-spellcast"
+			],
+			"tooltip": "+12% Haste\n+220 Health\n+100 Mana\n|c005ddf26Equip: Your spellcasts refund 12% of their mana cost.|r\n|c005ddf26Equip: Your spellcasts spawn a Dark Sprite for 10 seconds. Each Dark Sprite grants you 2% Haste and only up to 8 Dark Sprites can be active at a time.|r",
+			"icon": "btnhammertwillight",
+			"components": [
+				"I07Q",
+				"prvt",
+				"I0SX"
+			]
+		},
+		{
+			"id": "I06M",
+			"name": "Hand of the Magi",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"spell-damage-reduction",
+				"mana-regen",
+				"primary-attribute",
+				"haste",
+				"buffs-debuffs",
+				"shadow-crystal"
+			],
+			"tooltip": "+12 to Primary Attribute\n+10 Mana per 5 seconds\n+14% Spell Damage Reduction\n|c005ddf26Equip: Grants nearby allied heroes Arcane Aura, which increases Haste by 12%. Auras with the same name do not stack. This effect is 50% weaker on your own hero.|r",
+			"icon": "btnhandofthemagi",
+			"components": []
+		},
+		{
+			"id": "I06G",
+			"name": "Helm of Tyranny",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"spell-damage-reduction",
+				"armor",
+				"primary-attribute",
+				"buffs-debuffs",
+				"taunting"
+			],
+			"tooltip": "+12 Strength\n+16% Spell Damage Reduction\n+5 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 25%.|r\n|c005ddf26Equip: Taunting an enemy unit applies Fear of Death on them, Silencing and reducing their damage dealt by 30% for 1,5 seconds. Cannot be applied on already affected units.|r",
+			"icon": "btnhelmtyranny",
+			"components": [
+				"bgst",
+				"bgst",
+				"I011",
+				"I023"
+			]
+		},
+		{
+			"id": "I0TA",
+			"name": "Hull of Exodar",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"mana",
+				"spell-damage-reduction",
+				"mana-regen",
+				"buffs-debuffs",
+				"taunting"
+			],
+			"tooltip": "+130 Mana\n+15% Spell Damage Reduction\n+6 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r\n|c005ddf26Equip: Grants you Exodar Aura which affects all nearby units, causing them to restore 0,1 mana plus additional 0,5% of all of your mitigated damage. Non-hero units restore 25% of that amount. Auras with the same name do not stack.|r\n|c005ddf26Equip: Reduces the damage taken from Chaos Attacks by 8%.|r",
+			"icon": "btnhullexodar",
+			"components": [
+				"I0FH",
+				"I011",
+				"I023"
+			]
+		},
+		{
+			"id": "I06I",
+			"name": "Husk of Nordrassil",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"health",
+				"healing"
+			],
+			"tooltip": "+400 Health\n+5 Armor\n|c005ddf26Equip: Increases the healing you receive from Healing Type effects by 18%. Increased to 30% for your own Healing Type abilities.|r",
+			"icon": "btnhusknordrassil",
+			"components": [
+				"I01X",
+				"I019",
+				"prvt"
+			]
+		},
+		{
+			"id": "I015",
+			"name": "Icecrown Ring",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"health",
+				"mana",
+				"mana-regen",
+				"buffs-debuffs"
+			],
+			"tooltip": "+150 Health\n+160 Mana\n+5 Armor\n|c005ddf26Equip: Attacks against your hero restore 2 mana and additional 0,2% of maximum mana.|r\n|c005ddf26Equip: Whenever an allied hero is attacked, the attacker will get Frozen for 2,5 seconds. This effect has a separate 20 seconds cooldown for each hero. If the effect procs while below 30% of maximum health, the cooldown will be 10 seconds instead. Does not function for Lesser Creatures attacks.|r",
+			"icon": "btnicecrownring",
+			"components": [
+				"I0FH",
+				"I05Q",
+				"prvt"
+			]
+		},
+		{
+			"id": "I0NI",
+			"name": "Infinity Breaker",
+			"color": "#7c2abb",
+			"kind": "Battlecaster Relic",
+			"cost": 1400,
+			"categories": [
+				"attack-speed",
+				"primary-attribute",
+				"mastery",
+				"magical-type",
+				"on-attack",
+				"on-spellcast",
+				"shadow-crystal"
+			],
+			"tooltip": "+10 to Primary Attribute\n+16% Attack Speed\n+8 Mastery\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 12%.|r\n|c005ddf26Equip: Your attacks have |cff33937f20%|c005ddf26 chance to cause 40 damage plus 150% of Primary Attribute. After casting your \"Q\" ability the proc chance will be 100% and the damage dealt will be increased by 20%. This is a Magical Type effect.|r",
+			"icon": "btninfinitybreaker",
+			"components": []
+		},
+		{
+			"id": "I055",
+			"name": "Iron Cleaver",
+			"color": "#7c2abb",
+			"kind": "Physical Caster Relic",
+			"cost": 1400,
+			"categories": [
+				"mastery",
+				"attack-damage",
+				"physical-type",
+				"primary-attribute",
+				"shadow-crystal"
+			],
+			"tooltip": "+25 Damage\n+5 Mastery\n+5 to Primary Attribute\n|c005ddf26Equip: Increases the damage dealt by Physical Type effects by 18%.|r\n|c005ddf26Equip: Physical Type damage ignores 3 of the target's Armor.|r",
+			"icon": "btnironcleaver",
+			"components": []
+		},
+		{
+			"id": "I0SL",
+			"name": "Jade Forest Mantle",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"luck",
+				"healing-power",
+				"all-stats",
+				"healing"
+			],
+			"tooltip": "+10% Healing Power\n+7% Luck\n+5 All Stats\n|c005ddf26Equip: When allied heroes take damage, you have |cff33937f20%|c005ddf26 chance to heal them for 40% of the damage taken. This effect can proc only once per damage instance across multiple heroes wielding the item. This is a Healing Type effect.|r",
+			"icon": "btnjadeforestmantle",
+			"components": [
+				"I08W",
+				"I0SJ",
+				"I0ET"
+			]
+		},
+		{
+			"id": "I0IF",
+			"name": "Jade Forest Sabatons",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"luck",
+				"haste",
+				"mana",
+				"buffs-debuffs"
+			],
+			"tooltip": "+5% Luck\n+10% Haste\n+190 Mana\n|c005ddf26Equip: Grants you Jade Aura which provides allied heroes with 10% Luck and 10% Movement Speed. Auras with the same name don't stack.|r",
+			"icon": "btnsabatonsjadeforest",
+			"components": [
+				"I08U",
+				"I0AZ",
+				"I04L"
+			]
+		},
+		{
+			"id": "I0IW",
+			"name": "Lightbringer",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"mana",
+				"healing-power",
+				"buffs-debuffs",
+				"on-attack"
+			],
+			"tooltip": "+10% Healing Power\n+110 Mana\n+22% Attack Speed\n|c005ddf26Equip: Your Basic Attacks have 15% chance to Stun your opponent for 1 second.|r\n|c005ddf26Equip: Your attacks spawn a Holy Sprite that lasts for 5 seconds. Each Holy Sprite grants you 4% Healing Power.|r",
+			"icon": "btnlightbringer",
+			"components": [
+				"gcel",
+				"I0B9",
+				"I0SJ"
+			]
+		},
+		{
+			"id": "I07F",
+			"name": "Lightning Rod",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"primary-attribute",
+				"potency",
+				"damage-instances",
+				"magical-type"
+			],
+			"tooltip": "+10 to Primary Attribute\n+9 Mana per 5 seconds\n+5 Potency\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 13%.|r\n|c005ddf26Equip: Siphons energy from the spellcasts of allied Heroes to trigger an electric discharge, dealing 10 plus additional 40% of Primary Attribute Magical Type damage to enemies within 400 range.|r",
+			"icon": "btnlightningrod",
+			"components": [
+				"I0IE",
+				"I06T",
+				"I034"
+			]
+		},
+		{
+			"id": "I02T",
+			"name": "Maelstrom's Fury",
+			"color": "#7c2abb",
+			"kind": "Battlecaster Relic",
+			"cost": 1950,
+			"categories": [
+				"attack-speed",
+				"primary-attribute",
+				"haste",
+				"on-spellcast"
+			],
+			"tooltip": "+10 to Primary Attribute\n+20% Attack Speed\n+6% Haste\n|c005ddf26Equip: Your spellcasts have |cff33937f25%|c005ddf26 chance to grant you 25% Attack Speed for 8 seconds.|r\n|c005ddf26Equip: Allows you to benefit from Glyph of Arc Striking. If you already benefit from the Glyph, its effectiveness is increased by 40% instead.|r",
+			"icon": "btnmaelstrom-sfury",
+			"components": [
+				"I06A",
+				"I028"
+			]
+		},
+		{
+			"id": "I0NP",
+			"name": "Magic Shiv",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"critical-strike",
+				"mana",
+				"mana-regen",
+				"on-attack"
+			],
+			"tooltip": "+16% Attack Speed\n+12% Critical Strike\n+120 Mana\n|c005ddf26Equip: Your attacks restore 2 mana, plus additional amount equal to 0,3% of maximum Mana. This amount is doubled for Critical Strikes.|r\n|c005ddf26Equip: Your attacks deal up to 12% more damage, scaling with current mana percentage.|r",
+			"icon": "btnmagicshiv",
+			"components": [
+				"I01Y",
+				"I04I",
+				"I05Q"
+			]
+		},
+		{
+			"id": "I06B",
+			"name": "Mark of the Wild",
+			"color": "#7c2abb",
+			"kind": "Summoner Relic",
+			"cost": 1400,
+			"categories": [
+				"primary-attribute",
+				"potency",
+				"pet-damage",
+				"summons",
+				"shadow-crystal"
+			],
+			"tooltip": "+16% Pet Damage\n+5 to Primary Attribute\n+4 Potency\n|c005ddf26Equip: Reduces the damage taken by your summons by 10%.|r\n|c005ddf26Equip: Increases the damage of your summons by 18%. Additionally, if the summon has mana it will gain 40 maximum Mana, otherwise it will gain 7% Critical Strike chance.|r",
+			"icon": "btnbarkskintalent",
+			"components": []
+		},
+		{
+			"id": "I0IB",
+			"name": "Masochist Mask",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"armor",
+				"health",
+				"healing",
+				"buffs-debuffs",
+				"taunting"
+			],
+			"tooltip": "+600 Health\n|c005ddf26Use: Binds the last spell cast to this item. (Cooldown: 30 seconds)|r\n|c005ddf26Equip: You gain 1 armor for every 10% of missing health.|r\n|c005ddf26Equip: Affects enemies in 500 range with Provoking Aura which increases their attack speed by 20% and causes attacks against your hero to restore 0,3% of maximum Health. The healing is doubled for attacks by taunted enemies. This is a Healing Type effect.|r\n|c005ddf26Equip: Casting the bound spell taunts all enemies affected by Provoking Aura for duration equal to 25% of its base cooldown.|r",
+			"icon": "btnmasochistmask",
+			"components": [
+				"I01X",
+				"I01X",
+				"prvt"
+			]
+		},
+		{
+			"id": "I0ON",
+			"name": "Mechanical Mace",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"health",
+				"primary-attribute",
+				"haste",
+				"on-attack",
+				"buffs-debuffs",
+				"summons"
+			],
+			"tooltip": "+10 to Primary Attribute\n+180 Health\n+10% Haste\n|c005ddf26Equip: Your Basic Attacks have 15% chance to Stun your opponent for 1 second.|r\n|c005ddf26Use: Upgrades a targeted allied non-ward unit, permanently giving it 25% Attack Speed and 12% reduced damage taken from all sources. If the target is a non-Hero unit, any units spawned of the same type will also gain this buff. Only 1 type of unit can be affected at a time. (Cooldown: 60 seconds)|r",
+			"icon": "btnmechanicalmace",
+			"components": [
+				"I0IE",
+				"I0AZ",
+				"prvt"
+			]
+		},
+		{
+			"id": "I0NH",
+			"name": "Mok'Nathal Vestment",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"health",
+				"primary-attribute",
+				"luck",
+				"summons",
+				"physical-type"
+			],
+			"tooltip": "+20 Damage\n+100 Health\n+6 Agility\n+4% Luck\n|c005ddf26Equip: Whenever an enemy attacks an allied unit, there is |cff33937f35%|c005ddf26 chance to order one of your summons to shred the attacker for an amount equal to 150% of your Attack Damage. If you control no summoned units, your Hero will deal the damage as Physical Type instead.|r",
+			"icon": "btnmoknatahalvest",
+			"components": [
+				"I0OJ",
+				"belv",
+				"I02L",
+				"I08U"
+			]
+		},
+		{
+			"id": "I058",
+			"name": "Moon Scythe",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"mana",
+				"healing",
+				"on-attack",
+				"mana-regen",
+				"buffs-debuffs"
+			],
+			"tooltip": "+28% Attack Speed\n+200 Mana\n|c005ddf26Equip: Your attacks restore 2 Mana plus additional 0,5% of maximum Mana.|r\n|c005ddf26Equip: Grants you and nearby allies Moonlight Aura, which causes your attacks to restore health equal to 3,5% of your maximum Mana to all affected allies. This is a Healing Type effect.|r\n|c005ddf26Equip: Brushes off Stun, Curse, Sleep and Root effects 2 times per second.|r",
+			"icon": "btnmoonscythe",
+			"components": [
+				"I01Y",
+				"I0B9",
+				"I05Q"
+			]
+		},
+		{
+			"id": "I0SM",
+			"name": "Moonglade Crown",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"healing-power",
+				"mana",
+				"mana-regen"
+			],
+			"tooltip": "+16% Healing Power\n+200 Mana\n|c005ddf26Equip: Your Healing Type spells refund 30% of their Mana cost.|r\n|c005ddf26Equip: Restores mana equal to 0,4% of your maximum mana each second. The mana restored is multiplicatively increased by amount equal to 100% of Healing Power.|r",
+			"icon": "btnmoongladecrown",
+			"components": [
+				"I04U",
+				"I0SK",
+				"I0SJ"
+			]
+		},
+		{
+			"id": "I08R",
+			"name": "Nature Guardian",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"healing-power",
+				"primary-attribute",
+				"mastery",
+				"buffs-debuffs"
+			],
+			"tooltip": "+14% Healing Power\n+8 Mastery\n+7 to Primary Attribute\n|c005ddf26Equip: Whenever you overheal a hero unit with a Healing Type effect, it will receive the Guarded by Nature buff for 10 seconds which reduces any damage taken by 16%.|r",
+			"icon": "btnnature-guardian",
+			"components": [
+				"I0SK",
+				"I0IE",
+				"I00S"
+			]
+		},
+		{
+			"id": "I04F",
+			"name": "Nightfall",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"critical-strike",
+				"primary-attribute",
+				"mana",
+				"magical-type"
+			],
+			"tooltip": "+13 to Primary Attribute\n+100 Mana\n+8% Critical Strike\n|c005ddf26Equip: Your Magical Type effects benefit from Critical Strike chance and Critical Strike modifiers, allowing them to be Critical, dealing 65% more damage, but will not trigger effects that activate on Critical Strikes.|r",
+			"icon": "btnnightfall",
+			"components": [
+				"I04I",
+				"I05Q",
+				"I0ES"
+			]
+		},
+		{
+			"id": "I003",
+			"name": "Nightborne Pendant",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mastery",
+				"primary-attribute",
+				"mana-regen"
+			],
+			"tooltip": "+20 Mastery\n+9 to Primary Attribute\n|c005ddf26Equip: Increases your Mastery by 2 per Hero Level.|r\n|c005ddf26Equip: Your spellcasts refund mana equal to 15% of your Mastery.|r",
+			"icon": "btnnightbornependant",
+			"components": [
+				"I05Y",
+				"I00S",
+				"I0IE"
+			]
+		},
+		{
+			"id": "I04J",
+			"name": "Orb of Unstable Magic",
+			"color": "#7c2abb",
+			"kind": "Magical Caster Relic",
+			"cost": 1950,
+			"categories": [
+				"primary-attribute",
+				"haste",
+				"magical-type",
+				"on-spellcast"
+			],
+			"tooltip": "+12 Primary Attribute\n+15% Haste\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 10%.|r\n|c005ddf26Equip: Every 3rd Magical Type spellcast fires a massive bolt of Arcane Energy at the closest non-Lesser Creature enemy, dealing damage equal to 20% of Primary Attribute for each second of the total base cooldown of the 3 spells that were cast. Spells  benefit from this effect at 10% effectiveness while having Glyph of Arc Striking. This is a Magical Type effect.|r",
+			"icon": "btnorbunstablemagic",
+			"components": [
+				"I028",
+				"I0IE",
+				"I0AZ"
+			]
+		},
+		{
+			"id": "I0GQ",
+			"name": "Packleader's Talisman",
+			"color": "#7c2abb",
+			"kind": "Summoner Relic",
+			"cost": 1950,
+			"categories": [
+				"pet-damage",
+				"haste",
+				"mastery",
+				"summons"
+			],
+			"tooltip": "+15% Pet Damage\n+8% Haste\n+7 Mastery\n|c005ddf26Equip: Reduces the damage taken by your summons by 15%.|r\n|c005ddf26Equip: Every time you summon a unit, it will permanently gain 5 Armor and 25% Attack Speed.|r",
+			"icon": "btnpackleadertalisman",
+			"components": [
+				"I04O",
+				"I00S",
+				"I0AZ"
+			]
+		},
+		{
+			"id": "I0EZ",
+			"name": "Plaguedoctor's Mask",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"potency",
+				"healing-power",
+				"spell-damage-reduction",
+				"damage-instances",
+				"healing"
+			],
+			"tooltip": "+10% Healing Power\n+14% Spell Damage Reduction\n+6 Potency\n|c005ddf26Equip: Dealing damage from any source has a |cff33937f3%|c005ddf26 chance, increased to |cff33937f6%|c005ddf26 for Magical Type effects, to apply Draining Plague for 3 seconds. Affected enemies take 20 damage plus 15% of Primary Attribute each second, healing the most wounded nearby Hero for 40 plus 25% of Primary Attribute. This is a Healing Type effect.|r\n|c005ddf26Equip: Each point of Potency increases the amount of health restored by Healing Type effects by 0,5.|r",
+			"icon": "btnplaguedoctormask",
+			"components": [
+				"I034",
+				"I0SJ",
+				"I023"
+			]
+		},
+		{
+			"id": "I06S",
+			"name": "Pot of Greed",
+			"color": "#00ccff",
+			"kind": "Relic",
+			"cost": 1100,
+			"categories": [
+				"mana",
+				"mana-regen",
+				"other"
+			],
+			"tooltip": "+40% Magic Find\n+150 Mana\n|c005ddf26Use: Disenchants a droppable Uncommon, Rare or Epic item in Slot 1, granting a random value of a random stat. Players without Pot of Greed will gain gold equal to 60% of the disenchanted item's sell price, split evenly, except for Materialized and Reforged items. Partially Materialized items will only grant portion of their sell price. Total stats summary appears in the Customization Menu (F8).|r\n|c005ddf26Equip: Enables Class Item drops for your class.|r\n|c005ddf26Equip: Multiplicatively increases Magic Find by 25% for each other wielder of this item.|r\n|c005ddf26Equip: Generates 1 gold per 8 seconds.|r\n|c005ddf26Equip: You gain 3 additional gold every time an enemy non-lesser creature dies.|r\n|c005ddf26Equip: Restores mana equal to 0,4% of your maximum mana each second.|r\n|cffff8080Purchase: Permanently prevents you from equipping Shop Items.|r",
+			"icon": "btnpotofgreed",
+			"components": [
+				"I04U",
+				"I01C"
+			]
+		},
+		{
+			"id": "I05W",
+			"name": "Predaplant Thorn",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"critical-strike",
+				"potency",
+				"summons"
+			],
+			"tooltip": "+15% Critical Strike\n+8 Potency\n|c005ddf26Equip: The attacks of your hero and summons benefit from Potency at double effectiveness.|r\n|c005ddf26Equip: Critical Strike bonus damage is increased by additional 20% for your hero and summons.|r",
+			"icon": "btnpredaplantthorn",
+			"components": [
+				"I04I",
+				"I04I",
+				"I034",
+				"I034"
+			]
+		},
+		{
+			"id": "I0P3",
+			"name": "Primalist Ring",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"haste",
+				"mana-regen",
+				"health-regen",
+				"magical-type",
+				"physical-type"
+			],
+			"tooltip": "+8% Haste\n+12 Health per second\n+12 Mana per 5 seconds\n|c005ddf26Equip: Each point of Health Regeneration increases Physical Type damage by 0,5% or by 0,4% for Strength Heroes.|r\n|c005ddf26Equip: Each point of Mana Regeneration increases your Magical Type damage by 1,5% or by 0,75% for Intelligence Heroes.|r",
+			"icon": "btnprimalistring",
+			"components": [
+				"I0AZ",
+				"I06T",
+				"I05U",
+				"I05U"
+			]
+		},
+		{
+			"id": "I0SZ",
+			"name": "Raging Core Pendant",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"luck",
+				"haste",
+				"all-stats",
+				"on-spellcast",
+				"magical-type",
+				"physical-type"
+			],
+			"tooltip": "+12% Haste\n+6% Luck\n+5 All Stats\n|c005ddf26Use: Toggles between Magical and Physical for this item’s damage type.|r\n|c005ddf26Equip: Casting a spell deals 25 damage plus additional 4,5% maximum of Health or 6% of maximum Mana, whichever would be higher, to a random enemy non-lesser creature. Damage dealt has a |cff33937f25%|c005ddf26 chance to benefit from both of its Mana and Health scalings.|r",
+			"icon": "btnragingcorependantp",
+			"components": [
+				"I0SX",
+				"I08U",
+				"I0ET"
+			]
+		},
+		{
+			"id": "I05X",
+			"name": "Razorwind",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"attack-speed",
+				"haste",
+				"potency",
+				"shadow-crystal"
+			],
+			"tooltip": "+32% Attack Speed\n+18% Haste\n+8 Potency",
+			"icon": "btnrazorwind",
+			"components": []
+		},
+		{
+			"id": "I0SO",
+			"name": "Robes of the Lifebinder",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"mana",
+				"healing-power",
+				"mana-regen"
+			],
+			"tooltip": "+10% Healing Power\n+200 Health\n+140 Mana\n|c005ddf26Equip: You gain 15% Healing Power for every Hero at or below 40% health.|r\n|c005ddf26Equip: Allied heroes at or below 40% health take 8% less damage from all sources.|r\n|c005ddf26Equip: Your spellcasts refund 15% of their mana cost.|r",
+			"icon": "btnrobeslifebinder",
+			"components": [
+				"I0SJ",
+				"I07Q"
+			]
+		},
+		{
+			"id": "I0HT",
+			"name": "Runesword",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"spell-damage-reduction",
+				"health",
+				"mana-regen",
+				"on-attack"
+			],
+			"tooltip": "+240 Health\n+20% Attack Speed\n+12% Spell Damage Reduction\n|c005ddf26Equip: Reduces your damage taken from all sources by 15% while standing still.|r\n|c005ddf26Equip: Every 7th attack, you gain a shield for 15 seconds which absorbs |cff83d5fcSpell|c005ddf26 damage equal to 10% of your maximum health. While the shield is up, your attacks restore 3 mana plus 0,4% of maximum mana. The absorb amount can be refreshed, but does not stack.|r",
+			"icon": "btnrunesword",
+			"components": [
+				"I01X",
+				"I06A",
+				"I023"
+			]
+		},
+		{
+			"id": "I06R",
+			"name": "Runic Gauntlets",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"spell-damage-reduction",
+				"primary-attribute",
+				"magical-type",
+				"physical-type",
+				"on-spellcast"
+			],
+			"tooltip": "+13 to Primary Attribute\n+12 Damage\n+12% Spell Damage Reduction\n|c005ddf26Use: Bind the last spell you've cast to this item. (Cooldown: 30 seconds)|r\n|c005ddf26Equip: Casting the bound spell grants you Runic Charge for 4 seconds, increasing the damage of Magical and Physical Type effects by 25%. This effect becomes 40% weaker for \"Q\" abilities, but will also increase the cooldown reduction of Glyph of Arc Striking by 40%, multiplicatively.|r",
+			"icon": "btnrunicgauntlets",
+			"components": [
+				"I0ES",
+				"I023",
+				"I02L"
+			]
+		},
+		{
+			"id": "I06K",
+			"name": "Saberclaws",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"critical-strike",
+				"primary-attribute",
+				"pet-damage",
+				"summons",
+				"on-attack"
+			],
+			"tooltip": "+12% Pet Damage\n+12% Critical Strike\n+7 to Primary Attribute\n|c005ddf26Equip: The attacks of your hero have |cff33937f50%|c005ddf26 chance to shred the target, causing damage equal to 150% of your Primary Attribute as Pet Damage. This effect benefits from Critical Strike chance and damage modifiers. This effect can be applied by attacks of summons, with proc chance equal to |cff33937f1% of their maximum health|c005ddf26.|r",
+			"icon": "btnsaberclaws",
+			"components": [
+				"I04O",
+				"I04I",
+				"I0IE"
+			]
+		},
+		{
+			"id": "I0SR",
+			"name": "Seraphim Staff",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"healing-power",
+				"primary-attribute",
+				"haste",
+				"on-spellcast",
+				"healing"
+			],
+			"tooltip": "+12% Haste\n+10% Healing Power\n+8 to Primary Attribute\n|c005ddf26Equip: Spellcasts restore 25 health to the most wounded nearby Hero, increased by an amount equal to 75% of Primary Attribute. This is a Healing Type effect.|r",
+			"icon": "btnseraphimstaff",
+			"components": [
+				"I028",
+				"I0AZ",
+				"I0SJ"
+			]
+		},
+		{
+			"id": "I00O",
+			"name": "Serpent Staff",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"primary-attribute",
+				"haste",
+				"summons",
+				"damage-instances",
+				"on-spellcast"
+			],
+			"tooltip": "+12 to Primary Attribute\n+120 Mana\n+8% Haste\n|c005ddf26Equip: Your spellcasts have |cff33937f80%|c005ddf26 chance to summon an immobile Spell Immune ward near your hero. Each ward shoots at nearby enemies for 25 Pierce damage plus 10% of your Attack Damage and lasts for 12 seconds. The proc chance is reduced by 8% for each currently active Ward. Wards don't proc effects that trigger on summon deaths.|r",
+			"icon": "btnserpentstaff",
+			"components": [
+				"I0ES",
+				"I0AZ",
+				"I05Q"
+			]
+		},
+		{
+			"id": "I06L",
+			"name": "Shield of Revendreth",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health-regen",
+				"armor",
+				"spell-damage-reduction",
+				"buffs-debuffs",
+				"taunting"
+			],
+			"tooltip": "+12% Spell Damage Reduction\n+10 Health per second\n+7 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r\n|c005ddf26Equip: Increases your Health Regeneration by an amount equal to 1% of your maximum Health.|r\n|c005ddf26Equip: Affects nearby allied heroes with Transfusion Aura, which increases their Health Regeneration by amount equal to 65% of your Health Regeneration. Does not affect your hero.|r",
+			"icon": "btnshieldrevendreth",
+			"components": [
+				"I023",
+				"I011",
+				"I021",
+				"I05U"
+			]
+		},
+		{
+			"id": "I024",
+			"name": "Shoulderpads of Crimson Fury",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"mastery",
+				"primary-attribute",
+				"healing"
+			],
+			"tooltip": "+300 Health\n+7 to Primary Attribute\n+7 Mastery\n|c005ddf26Use: If above 40% health, sets your health to 38%. If not, you restore 15% of missing health. This is a Healing Type effect. (Cooldown: 10 seconds)|r\n|c005ddf26Equip: During combat Healing Type effects, Health Regeneration and Lifesteal cannot restore your health above 38% of maximum.|r\n|c005ddf26Equip: Reduces all damage taken by 15% and increases all damage dealt by 15% while at or below 40% of maximum health.|r",
+			"icon": "btnshoulderpadscrimsonfury",
+			"components": [
+				"I022",
+				"prvt",
+				"I0IE"
+			]
+		},
+		{
+			"id": "I0NF",
+			"name": "Shroud of the Nathrezim",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mastery",
+				"mana",
+				"all-stats",
+				"healing",
+				"buffs-debuffs"
+			],
+			"tooltip": "+100 Mana\n+8 Mastery\n+7 All Stats\n|c005ddf26Equip: Affects enemies within 400 range with Dread Aura which reduces armor by 2. Whenever an ally damages a unit affected by this Aura, they will restore health equal to 10% of damage dealt. Dread Aura does not stack with Glyph of Bloodthirst.|r",
+			"icon": "btnshroudnathrezim",
+			"components": [
+				"I03E",
+				"I0F3",
+				"I04D"
+			]
+		},
+		{
+			"id": "I07W",
+			"name": "Signet of the Swarm",
+			"color": "#7c2abb",
+			"kind": "Attrition Relic",
+			"cost": 1950,
+			"categories": [
+				"primary-attribute",
+				"potency",
+				"damage-instances"
+			],
+			"tooltip": "+14 to Primary Attribute\n+6 Potency\n|c005ddf26Equip: Affects enemies within 500 range with Locust Swarm, which causes them to take 10 damage and additional 20% of your Primary Attribute every 1,25 seconds. The Swarm has |cff33937f1% chance for every 4% of the target's missing health|c005ddf26 to tick twice.|r\n|c005ddf26Equip: Dealing damage from any source against targets affected by Locust Swarm has |cff33937f3%|c005ddf26 chance to deal 25 Attrition damage plus 5 per Hero Level.|r",
+			"icon": "btnsignetswarm",
+			"components": [
+				"I0QM",
+				"I0IE",
+				"I034"
+			]
+		},
+		{
+			"id": "I0QN",
+			"name": "Silent Messenger",
+			"color": "#7c2abb",
+			"kind": "Crit Relic",
+			"cost": 1400,
+			"categories": [
+				"attack-speed",
+				"critical-strike",
+				"attack-damage",
+				"on-attack",
+				"shadow-crystal"
+			],
+			"tooltip": "+23 Damage\n+12% Critical Strike\n|c005ddf26Equip: Your attacks ignore 3 of the target's Armor.|r\n|c005ddf26Equip: Your Critical Strikes grant you 28% Attack Speed for 3 seconds.|r",
+			"icon": "btnsilentmessenger",
+			"components": []
+		},
+		{
+			"id": "I01Z",
+			"name": "Silver Bow",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"all-stats"
+			],
+			"tooltip": "+8 All Stats\n+24% Attack Speed\n|c005ddf26Equip: Shoots a silver arrow every 2,25 seconds at a random nearby enemy unit that deals 135% of your attack damage and is registered as a Pierce auto-attack.|r",
+			"icon": "btnsilverbow",
+			"components": [
+				"I06A",
+				"gcel",
+				"I03E"
+			]
+		},
+		{
+			"id": "I01F",
+			"name": "Skyfeather Crown",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"primary-attribute",
+				"haste",
+				"summons",
+				"damage-instances",
+				"magical-type",
+				"physical-type",
+				"on-spellcast"
+			],
+			"tooltip": "+16 Damage\n+10 to Primary Attribute\n+8% Haste\n|c005ddf26Use: Binds the last spell you've cast to this item. (Cooldown: 5 seconds)|r\n|c005ddf26Equip: Casting the bound spell calls forth the Spirit of Aviana for duration equal to the spell's cooldown. The Spirit attacks for 25 Pierce damage plus 3 per Hero Level every 0,45 seconds. Your spellcasts have |cff33937f50%|c005ddf26 chance to empower the Spirit's next attack to cause damage equal to 35 times your Hero Level. This damage inherits the Type of the spell that triggered it. Only 1 Spirit can be active at a time.|r",
+			"icon": "btnskyfeathercrown",
+			"components": [
+				"I028",
+				"I01B"
+			]
+		},
+		{
+			"id": "I0T2",
+			"name": "Skyfeather Gloves",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"pet-damage",
+				"mana",
+				"potency",
+				"summons",
+				"mana-regen"
+			],
+			"tooltip": "+12% Pet Damage\n+160 Mana\n+4 Potency\n|c005ddf26Equip: Restores mana equal to 0,4% of your maximum mana each second.|r\n|c005ddf26Equip: Your hero restores mana equal to 1% of any damage dealt by your summons. The mana restored is increased by 1%, multiplicatively, for every 25 points of maximum Mana.|r\n|c005ddf26Equip: Whenever your summons deal damage, they restore 0,15% of your maximum mana.|r\n|c005ddf26Equip: Grants you up to 10% Pet Damage scaling with current Mana.|r",
+			"icon": "btnskyfeathergloves",
+			"components": [
+				"I04O",
+				"I04U",
+				"I034"
+			]
+		},
+		{
+			"id": "I077",
+			"name": "Soothing Harp",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"mana-regen",
+				"mastery",
+				"primary-attribute",
+				"critical-strike",
+				"on-attack",
+				"buffs-debuffs",
+				"summons"
+			],
+			"tooltip": "+16% Attack Speed\n+9 Mastery\n+6 to Primary Attribute\n+6 Mana per 5 seconds\n|c005ddf26Equip: Grants you and nearby allied units Soothing Aura, which grants 12% Critical Strike to your Hero, 10% to other Heroes and 15% to non-Hero units. Auras with the same name do not stack.|r\n|c005ddf26Equip: Your Critical Strikes restore 4 mana to all units affected by Soothing Aura.|r",
+			"icon": "btnsoothingharp",
+			"components": [
+				"I06P",
+				"I0IE",
+				"I000"
+			]
+		},
+		{
+			"id": "I06D",
+			"name": "Soul Lantern",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"mana-regen",
+				"mastery"
+			],
+			"tooltip": "+15 Mastery\n+150 Mana\n+5 Mana per 5 seconds\n|c005ddf26Equip: Whenever an enemy unit that is not a Lesser Creature dies, it will leave behind a Soul Shard. When allied heroes consume a Soul Shard, it will permanently increase their Mana by 4, up to a maximum of 200. If that maximum is reached for a hero, he will instead restore 4% of maximum mana when taking the fragment.|r",
+			"icon": "btnsoullantern",
+			"components": [
+				"I0F3",
+				"I00S",
+				"I05Q",
+				"I000"
+			]
+		},
+		{
+			"id": "I03L",
+			"name": "Soulstealer",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"mana",
+				"mastery",
+				"damage-instances",
+				"magical-type",
+				"on-attack"
+			],
+			"tooltip": "+10 Mastery\n+100 Mana\n+22% Attack Speed\n|c005ddf26Equip: Each attack deals increased damage equal to 0,3% of the target's current health.|r\n|c005ddf26Equip: Each attack causes Magical Type damage equal to 0,3% of the target's current health.|r\n|c005ddf26Equip: This item's effects are 65% weaker on bosses.|r",
+			"icon": "btnsoulstealer",
+			"components": [
+				"I0B9",
+				"I06P"
+			]
+		},
+		{
+			"id": "I0VB",
+			"name": "Spark of the Titans",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"all-stats",
+				"primary-attribute",
+				"mastery",
+				"healing",
+				"mana-regen",
+				"shadow-crystal"
+			],
+			"tooltip": "+8 All Stats\n+7 to Primary Attribute\n+6 Mastery\n|c005ddf26Equip: Glyph of Class Mastery now grants all bonuses regardless of your Primary Attribute and it no longer needs to wear off before occuring again.|r",
+			"icon": "btnsparktitans",
+			"components": []
+		},
+		{
+			"id": "I0I8",
+			"name": "Spellshatter Shield",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"spell-damage-reduction",
+				"health",
+				"taunting",
+				"buffs-debuffs"
+			],
+			"tooltip": "+320 Health\n+25% Spell Damage Reduction\n|c005ddf26Equip: Increases the duration of Taunting effects by 20%.|r\n|c005ddf26Equip: Whenever an ally is targeted by an enemy spell, the caster will be Taunted for 4 seconds.|r\n|c005ddf26Equip: Affects enemies within 600 range with Spellshatter Aura, decreasing the |cff83d5fcspell|c005ddf26 damage they deal by 25%.|r",
+			"icon": "btnspellshattershield",
+			"components": [
+				"I01X",
+				"prvt",
+				"I023",
+				"I023"
+			]
+		},
+		{
+			"id": "I0QU",
+			"name": "Springheaven Wand",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"mastery",
+				"magical-type",
+				"physical-type",
+				"on-spellcast",
+				"summons",
+				"buffs-debuffs"
+			],
+			"tooltip": "+16 Mastery\n+15 Mana per 5 seconds\n|c005ddf26Equip: Targeting a unit with a spell grants them Springheaven for 12 seconds, which increases movement speed by 15% and removes Stuns and Roots.|r\n|c005ddf26Equip: Units with Springheaven zap an enemy within 500 range whenever they cast a spell, dealing damage equal to 140% of their Primary Attribute. The damage is increased by 1% for each point of your Mastery and inherits the Type of the spell that triggered it.|r",
+			"icon": "btnspringheavenwand",
+			"components": [
+				"I05Y",
+				"I000",
+				"I06T"
+			]
+		},
+		{
+			"id": "I0IG",
+			"name": "Staff of Dark Rituals",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"spell-damage-reduction",
+				"primary-attribute",
+				"potency",
+				"buffs-debuffs"
+			],
+			"tooltip": "+12 to Primary Attribute\n+8 Intelligence\n+16% Spell Damage Reduction\n|c005ddf26Equip: Grants you and nearby allies Dark Ritual Aura, increasing Potency by 5. Auras with the same name do not stack.|r\n|c005ddf26Equip: Targeting a hero with a spell grants them the Dark Ritualist buff for 8 seconds. The Dark Ritual Aura grants additional 2 Potency for each Dark Ritualist.|r",
+			"icon": "btnstaffdarkrituals",
+			"components": [
+				"I0ES",
+				"ciri",
+				"I023"
+			]
+		},
+		{
+			"id": "I0JO",
+			"name": "Staff of Galactic Fury",
+			"color": "#7c2abb",
+			"kind": "Magical Caster Relic",
+			"cost": 1400,
+			"categories": [
+				"mastery",
+				"primary-attribute",
+				"shadow-crystal",
+				"magical-type"
+			],
+			"tooltip": "+16 to Primary Attribute\n+10 Mastery\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 30%.|r\n|c005ddf26Equip: Increases your base attack cooldown by 20%.|r",
+			"icon": "btngalacticfury",
+			"components": []
+		},
+		{
+			"id": "I06C",
+			"name": "Staff of Idrassil",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"spell-damage-reduction",
+				"mastery",
+				"health",
+				"primary-attribute",
+				"armor",
+				"healing",
+				"buffs-debuffs"
+			],
+			"tooltip": "+12% Spell Damage Reduction\n+120 Health\n+10 Mastery\n+8 Intelligence\n|c005ddf26Equip: Whenever an allied Hero takes damage, they will receive Blessing of Idrassil for 5 seconds which increases Armor by 2 and restores 1% of theirs plus 1% of your maximum Health every second. This is a Healing Type effect. Cannot be applied on already affected targets.|r",
+			"icon": "btnstaffidrassil",
+			"components": [
+				"ciri",
+				"I023",
+				"I022"
+			]
+		},
+		{
+			"id": "I07K",
+			"name": "Staff of Kil'jaeden",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-damage",
+				"potency",
+				"mastery",
+				"damage-instances",
+				"physical-type",
+				"buffs-debuffs"
+			],
+			"tooltip": "+16 Damage\n+10 Mastery\n+4 Potency\n|c005ddf26Equip: Increases the damage dealt by Physical Type effects by 13%.|r\n|c005ddf26Equip: Affects nearby enemies with Pain Aura, causing them to take 10 Physical Type damage plus amount equal to 15% of your Attack Damage every 1,25 seconds. The damage will be dealt three times if only one unit is affected.|r",
+			"icon": "btnstaffkiljaeden",
+			"components": [
+				"I034",
+				"I00S",
+				"I02L"
+			]
+		},
+		{
+			"id": "I0P0",
+			"name": "Stormpike",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"luck",
+				"haste",
+				"on-attack"
+			],
+			"tooltip": "+18% Attack Speed\n+12% Haste\n+6% Luck\n|c005ddf26Equip: Your attacks have |cff33937f20%|c005ddf26 chance to grant you 6% Haste for 8 seconds, stacking up to 3 times. While at 3 stacks, you benefit from 20% Attack and Movement Speed.|r",
+			"icon": "btnstormpike",
+			"components": [
+				"I0SX",
+				"I06A",
+				"I08U"
+			]
+		},
+		{
+			"id": "I094",
+			"name": "Stormwarden's Vigil",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"mana-regen",
+				"mastery",
+				"spell-damage-reduction",
+				"buffs-debuffs"
+			],
+			"tooltip": "+14 Mastery\n+130 Mana\n+12% Spell Damage Reduction\n|c005ddf26Use: Calls down a lightning at a target area that deals damage to enemies equal to 30% of current mana and Stuns them for 3 seconds. (Cooldown: 40 seconds)|r\n|c005ddf26Equip: Grants you and nearby allies Static Aura, which reduces |cff83d5fcSpell|c005ddf26 damage taken by 15%. Auras with the same name do not stack.|r\n|c005ddf26Equip: Units affected by Static Aura restore 0,3% of maximum mana each second.|r",
+			"icon": "btncrownstormlord",
+			"components": [
+				"I05Y",
+				"I04U",
+				"I023"
+			]
+		},
+		{
+			"id": "I0QT",
+			"name": "Sulfuron Gloves",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"primary-attribute",
+				"attack-damage",
+				"armor",
+				"magical-type",
+				"physical-type"
+			],
+			"tooltip": "+14 to Primary Attribute\n+9 Damage\n+4 Armor\n|c005ddf26Equip: Increases your Magical and Physical Type effectiveness by 13%, increased by an additional amount up to 25% based on the target's current Health.|r\n|c005ddf26Equip: Increases the base cooldown of all abilities by 10%. This effect stacks additively.|r",
+			"icon": "btnsulfurongloves",
+			"components": [
+				"I0ES",
+				"I02L",
+				"I021"
+			]
+		},
+		{
+			"id": "I065",
+			"name": "Sunfire Sword",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"attack-damage",
+				"critical-strike",
+				"health-regen",
+				"damage-instances",
+				"on-attack"
+			],
+			"tooltip": "+20 Damage\n+15% Attack Speed\n+8 Health per second\n|c005ddf26Equip: Increases your Critical Strike by 5%.|r\n|c005ddf26Equip: Engulfs your hero in damaging flames that deal 20 |cff83d5fcspell|c005ddf26 damage to all enemies in melee range each second.|r\n|c005ddf26Equip: Causes your attacks to cleave enemies within 250 range for 15% of the damage dealt.|r",
+			"icon": "btnsunfiresword",
+			"components": [
+				"I01B",
+				"I06A",
+				"I05U"
+			]
+		},
+		{
+			"id": "I04M",
+			"name": "Sunstrider Crown",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"health-regen",
+				"mana-regen",
+				"primary-attribute",
+				"damage-instances",
+				"magical-type",
+				"on-spellcast"
+			],
+			"tooltip": "+300 Health\n+8 Health per second\n+8 Intelligence\n|c005ddf26Power: Your spellcasts refund 50% of their Mana cost, but deal double that amount of damage to your Hero.|r\n|c005ddf26Equip: Whenever you take damage from auto-attacks or this item's Power, you scorch a random nearby enemy, dealing Magical Type damage equal to 15% of the damage taken, increased to 20 plus 250% of the damage taken for this item's Power.|r",
+			"icon": "btnsunstridercrown",
+			"components": [
+				"I01X",
+				"ciri",
+				"I05U"
+			]
+		},
+		{
+			"id": "I08T",
+			"name": "Thunder God's Vigor",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1400,
+			"categories": [
+				"primary-attribute",
+				"haste",
+				"spell-damage-reduction",
+				"on-spellcast",
+				"healing",
+				"shadow-crystal"
+			],
+			"tooltip": "+10 to Primary Attribute\n+12% Haste\n+14% Spell Damage Reduction\n|c005ddf26Equip: Allows you to benefit from Glyph of Renewal and Glyph of Thunder.|r",
+			"icon": "btnthundergodvigor",
+			"components": []
+		},
+		{
+			"id": "I060",
+			"name": "Tol'vir Belt of Life",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"health",
+				"mastery"
+			],
+			"tooltip": "+300 Health\n+15 Mastery\n|c005ddf26Equip: Each point of Mastery increases your Health by 10.|r",
+			"icon": "btntolvirbeltlife",
+			"components": [
+				"I00S",
+				"prvt",
+				"I022"
+			]
+		},
+		{
+			"id": "I0SQ",
+			"name": "Tol'vir Gloves of Life",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"healing-power",
+				"mastery",
+				"buffs-debuffs"
+			],
+			"tooltip": "+15% Healing Power\n+15 Mastery\n|c005ddf26Equip: Grants you and nearby allied units Tol’vir Aura, which grants 5% Healing Power and 10% Movement Speed. Auras with the same name do not stack.|r\n|c005ddf26Equip: Every 3 points of Mastery grant you 1% Healing Power.|r",
+			"icon": "btntolvirgloveslife",
+			"components": [
+				"I05Y",
+				"I0SK"
+			]
+		},
+		{
+			"id": "I05E",
+			"name": "Tome of Supreme Power",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"mana-regen",
+				"primary-attribute",
+				"magical-type"
+			],
+			"tooltip": "+14 to Primary Attribute\n+200 Mana\n|c005ddf26Equip: Restores mana equal to 1% of your maximum mana each second.|r\n|c005ddf26Equip: Your spellcasts refund 15% of their mana cost.|r\n|c005ddf26Equip: Increases the damage of Magical Type effects by up to 15% scaling with current mana percentage.|r",
+			"icon": "btntomeofsupremepower",
+			"components": [
+				"I04U",
+				"I0IE",
+				"I000"
+			]
+		},
+		{
+			"id": "I0FW",
+			"name": "Unbound Power Core",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"primary-attribute"
+			],
+			"tooltip": "+55 to Primary Attribute\n|c005ddf26Equip: Increases the cooldown of all abilities by 12%. This effect stacks additively.|r",
+			"icon": "btnunboundpowercore",
+			"components": [
+				"I0ES",
+				"I0ES",
+				"I0ES"
+			]
+		},
+		{
+			"id": "I0VD",
+			"name": "Unstable Energy Rod",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana",
+				"all-stats",
+				"spell-damage-reduction",
+				"magical-type",
+				"physical-type",
+				"buffs-debuffs"
+			],
+			"tooltip": "+8 All Stats\n+80 Mana\n+15% Spell Damage Reduction\n|c005ddf26Equip: Grants nearby allied heroes Unstable Energy Aura, which increases the damage of Magical and Physical effects by 12%. Auras with the same name do not stack.|r",
+			"icon": "btnunstableenergyrod",
+			"components": [
+				"I03E",
+				"I023",
+				"I05Q"
+			]
+		},
+		{
+			"id": "I0NE",
+			"name": "Ursoc's Claw",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"armor",
+				"on-attack",
+				"healing",
+				"taunting"
+			],
+			"tooltip": "+30% Attack Speed\n+6 Armor\n|c005ddf26Equip: Your attacks restore 3% of your maximum health. This is a Healing Type effect.|r\n|c005ddf26Equip: Your Basic Attacks have 15% chance to Stun your opponent for 1 second.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 25%.|r\n|c005ddf26Equip: Brushes off Stun, Curse, Sleep and Root effects 2 times per second.|r",
+			"icon": null,
+			"components": [
+				"I011",
+				"I06A",
+				"I06A"
+			]
+		},
+		{
+			"id": "I026",
+			"name": "Viper",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"primary-attribute",
+				"healing",
+				"on-attack",
+				"damage-instances",
+				"buffs-debuffs"
+			],
+			"tooltip": "+10 to Primary Attribute\n+10 Agility\n+16% Attack Speed\n|c005ddf26Equip: Your attacks apply Numbing Poison on the target, which reduces attack and movement speed by 25% for 3 seconds. When attacking already debuffed targets you cause damage equal to 25% of your Attack Damage and benefit from 10% Lifesteal.|r",
+			"icon": "btnviper",
+			"components": [
+				"I0ES",
+				"belv",
+				"I06A"
+			]
+		},
+		{
+			"id": "I02N",
+			"name": "Void Hunter",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"attack-speed",
+				"attack-damage",
+				"primary-attribute",
+				"haste",
+				"on-spellcast",
+				"on-attack",
+				"buffs-debuffs"
+			],
+			"tooltip": "+10 to Primary Attribute\n+10 Damage\n+8% Attack Speed\n+8% Haste\n|c005ddf26Equip: Attacking or targeting an enemy unit with a spell applies Void Prison that lasts for up to 5 minutes. Only one unit may be affected per Hero at a time.|r\n|c005ddf26Equip: You deal 25% increased damage from all sources to units affected by Void Prison and 5% decreased damage to unaffected units.|r",
+			"icon": "btnvoidhunter",
+			"components": [
+				"I028",
+				"gcel",
+				"I02L"
+			]
+		},
+		{
+			"id": "I02O",
+			"name": "War Drums",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"all-stats",
+				"attack-speed",
+				"buffs-debuffs"
+			],
+			"tooltip": "+10 All Stats\n+10 Mana per 5 seconds\n|c005ddf26Equip: Grants you and nearby allies Endurance Aura, which increases attack speed by 15% and movement speed by 10%. Auras with the same name do not stack.|r\n|c005ddf26Equip: Increases the damage dealt by auto-attacks of units affected by Endurance Aura by 15%.|r",
+			"icon": "btnwardrums",
+			"components": [
+				"I03E",
+				"I06T"
+			]
+		},
+		{
+			"id": "I0ID",
+			"name": "Witchwood Sword",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"mana-regen",
+				"all-stats",
+				"haste",
+				"physical-type",
+				"magical-type",
+				"on-spellcast"
+			],
+			"tooltip": "+10% Haste\n+7 All Stats\n+7 Mana per 5 seconds\n|c005ddf26Use: Toggles between Magical and Physical for this item’s damage type.|r\n|c005ddf26Equip: Targeting an enemy with a spell deals 40 damage plus additional 75% of All Stats. The damage dealt by this effect is increased by 1% per point of your lowest Attribute.|r",
+			"icon": "btnwitchwoodswordm",
+			"components": [
+				"I03E",
+				"I0AZ",
+				"I000"
+			]
+		},
+		{
+			"id": "I0SS",
+			"name": "Witchwood Staff",
+			"color": "#7c2abb",
+			"kind": "Shop Item",
+			"cost": 1900,
+			"categories": [
+				"haste",
+				"healing-power",
+				"mana-regen",
+				"on-spellcast",
+				"buffs-debuffs",
+				"healing"
+			],
+			"tooltip": "+12% Healing Power\n+12 Mana per 5 seconds\n+7% Haste\n|c005ddf26Use: Shields a targeted allied Hero, removing any Stun, Root or Curse effects and grants Witchwood Shield for 6 seconds, which reduces all damage taken by 25%. (Cooldown: 30 seconds).|r\n|c005ddf26Equip: Targeting an ally with a spell or with this item's Use effect restores 50 health plus additional amount equal to 15% of their missing health. This is a Healing Type effect.|r",
+			"icon": "btnwitchwoodgreatstaff",
+			"components": [
+				"I0SK",
+				"I06T",
+				"I0AZ"
+			]
+		}
+	]
+}

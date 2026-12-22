@@ -1,15 +1,15 @@
 // Integrity of the extracted database: every class the site renders has the fields its pages rely on.
+import { existsSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
-import database from '../src/data/classes.json';
-import { findClass, groupClassesByAttribute, iconSpriteStyle, listClasses } from '../src/lib/classes.js';
+import { findClass, groupClassesByAttribute, listClasses } from '../src/lib/classes.js';
+import { iconUrl } from '../src/lib/icons.js';
 
 const PLAYABLE_CLASS_COUNT = 21;
 const CLASSES_PER_ATTRIBUTE = 7;
 const MINIMUM_TALENTS = 15;
 const MAXIMUM_TALENTS = 18;
-const ICON_SIZE_IN_PIXELS = 40;
-const iconCount = database.icons.columns * database.icons.rows;
 
 describe('class database', () => {
 	it('lists the 21 playable classes, 7 per attribute', () => {
@@ -50,27 +50,31 @@ describe('class database', () => {
 		}
 	});
 
-	it('points every icon inside the atlas or marks it missing', () => {
-		const icons = listClasses().flatMap(heroClass => [
-			heroClass.icon,
-			...heroClass.talents.map(talent => talent.icon),
-			...heroClass.abilities.map(ability => ability.icon),
-		]);
-		for (const icon of icons) {
-			expect(icon).toBeGreaterThanOrEqual(-1);
-			expect(icon).toBeLessThan(iconCount);
-		}
+	it('points every icon to an extracted file or marks it missing', () => {
+		const names = listClasses()
+			.flatMap(heroClass => [
+				heroClass.icon,
+				heroClass.specIcon,
+				...heroClass.talents.map(talent => talent.icon),
+				...heroClass.abilities.map(ability => ability.icon),
+			])
+			.filter(Boolean);
+		const missingFiles = names.filter(
+			iconName => !existsSync(new URL(`../public${iconUrl(iconName)}`, import.meta.url)),
+		);
+		expect(names.length).toBeGreaterThan(0);
+		expect(missingFiles).toEqual([]);
+	});
+
+	it('drops the empty cooldown line the game fills at runtime', () => {
+		const tooltips = listClasses().flatMap(heroClass => heroClass.abilities.map(ability => ability.tooltip));
+		expect(tooltips.filter(tooltip => /Cooldown: ?(\|r)?\s*$/.test(tooltip))).toEqual([]);
 	});
 });
 
-describe('findClass and iconSpriteStyle', () => {
+describe('findClass', () => {
 	it('finds a class by id and returns null otherwise', () => {
 		expect(findClass('rogue')?.name).toBe('Rogue');
 		expect(findClass('unknown')).toBeNull();
-	});
-
-	it('returns no style for a missing icon', () => {
-		expect(iconSpriteStyle(-1, ICON_SIZE_IN_PIXELS, '/icons.jpg')).toBeNull();
-		expect(iconSpriteStyle(0, ICON_SIZE_IN_PIXELS, '/icons.jpg')).toContain('background-position:-0px -0px');
 	});
 });

@@ -1,14 +1,14 @@
 ---
-// One icon cut from the extracted atlas (public/icons.jpg). Icons the map does not embed show the label's first letter.
-import { iconSpriteStyle } from '../lib/classes.js';
+// One extracted icon (public/icons/<name>.webp). Icons the map does not embed show the label's first letter.
+import { iconUrl } from '../lib/icons.js';
 
-const { index, size = 40, label } = Astro.props;
-const style = iconSpriteStyle(index, size, `${import.meta.env.BASE_URL}icons.jpg`);
+const { name, size = 40, label } = Astro.props;
+const source = iconUrl(name, import.meta.env.BASE_URL);
 ---
 
 {
-	style ? (
-		<span class="icon" style={style} role="img" aria-label={label} />
+	source ? (
+		<img class="icon" src={source} width={size} height={size} alt={label ?? ''} loading="lazy" decoding="async" />
 	) : (
 		<span class="icon fallback" style={`width:${size}px;height:${size}px`} aria-hidden="true">
 			{(label ?? '?').charAt(0)}
@@ -22,7 +22,6 @@ const style = iconSpriteStyle(index, size, `${import.meta.env.BASE_URL}icons.jpg
 		display: inline-grid;
 		place-items: center;
 		border-radius: var(--radius);
-		background-repeat: no-repeat;
 	}
 
 	.fallback {

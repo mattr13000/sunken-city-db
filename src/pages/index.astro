@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL;
 					{group.classes.map(heroClass => (
 						<li>
 							<a class="card class-card" href={`${base}classes/${heroClass.id}/`}>
-								<Icon index={heroClass.icon} size={48} label={heroClass.name} />
+								<Icon name={heroClass.icon} size={48} label={heroClass.name} />
 								<span>
 									<strong style={`--class-color:${heroClass.color}`}>
 										<span class="class-dot" />
