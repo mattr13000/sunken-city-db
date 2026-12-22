@@ -110,16 +110,25 @@ h2 {
 
 .tablist.small .tab {
 	padding: 0 var(--space-3);
-	border: 1px solid var(--color-border);
 	background: none;
 	color: var(--color-text-muted);
 	border-radius: var(--radius-small);
 }
 
 .tablist.small .tab[aria-selected='true'] {
-	color: var(--color-text);
-	border-color: var(--color-text-muted);
+	background: var(--color-title-bar);
+	border-color: var(--color-accent);
+	color: var(--color-accent);
 	font-weight: 400;
+}
+
+.tab:not([aria-selected='true']):hover {
+	background: var(--color-hover);
+}
+
+/* Keeps the title bar beside a floated portrait. */
+.tab-heading {
+	display: flow-root;
 }
 
 .js .tab-heading {
@@ -165,8 +174,17 @@ h2 {
 	outline: 2px solid var(--color-border);
 }
 
+.board button:hover .icon {
+	outline-color: var(--color-text-muted);
+}
+
 .board button[aria-pressed='true'] .icon {
 	outline: 3px solid var(--color-accent);
+}
+
+/* Clear of the ring of the selected icon. */
+.board button:focus-visible {
+	outline-offset: 5px;
 }
 
 .details {
@@ -253,7 +271,14 @@ kbd {
 
 table {
 	width: 100%;
+	border: 1px solid var(--color-border);
 	border-collapse: collapse;
+	background: var(--color-surface);
+}
+
+thead {
+	background: var(--color-title-bar);
+	color: var(--color-accent);
 }
 
 th,
@@ -281,48 +306,28 @@ td {
 
 	.stack td {
 		border: 0;
-		padding: var(--space-1) 0;
+		padding: var(--space-1) var(--space-3);
 	}
 }
 
-/* Shared panel and row states, including the cards and filters rendered by pages. */
+/* Alternate rows and form controls. */
 small {
 	font-size: var(--font-size-tiny);
 }
 
-.cards .card-link > .card {
-	border-color: var(--color-border);
+.card-link:nth-child(even) > .card,
+tbody tr:nth-child(even) {
+	background: var(--color-row-alternate);
 }
 
-.card-link:nth-child(even) > .card,
-tbody tr:nth-child(even),
-.item-list > :nth-child(even) {
+/* The items filter hides rows: count only the visible ones. Kept apart for browsers without "of". */
+.item-list > :nth-child(even of :not([hidden])) {
 	background: var(--color-row-alternate);
 }
 
 .card-link > .card:hover,
-tbody tr:hover,
-.tab:not([aria-selected='true']):hover {
+tbody tr:hover {
 	background: var(--color-hover);
-}
-
-.card-link > .card strong {
-	color: var(--accent, var(--color-link));
-}
-
-table {
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
-}
-
-thead {
-	background: var(--color-title-bar);
-	color: var(--color-accent);
-}
-
-.content input[type='search'][name] {
-	background: var(--color-surface-deep);
-	border-color: var(--color-border-strong);
 }
 
 input[type='search']::placeholder {
@@ -332,33 +337,4 @@ input[type='search']::placeholder {
 
 input:is([type='checkbox'], [type='radio']) {
 	accent-color: var(--color-accent);
-}
-
-.item-list {
-	background: var(--color-surface);
-	border-inline: 1px solid var(--color-border);
-}
-
-.item-list details[open] > summary {
-	border-inline-start: 3px solid var(--color-accent);
-	padding-inline-start: calc(var(--space-2) - 3px);
-}
-
-.tablist.small .tab[aria-selected='true'] {
-	background: var(--color-title-bar);
-	border-color: var(--color-accent);
-	color: var(--color-accent);
-}
-
-.board button:hover .icon {
-	outline-color: var(--color-text-muted);
-}
-
-.board button[aria-pressed='true']:hover .icon {
-	outline-color: var(--color-accent);
-}
-
-/* Brighten the item list labels while retaining the map's rarity hues. */
-.item-list summary .item-name {
-	color: color-mix(in srgb, var(--rarity, var(--color-text)) 40%, var(--color-text));
 }

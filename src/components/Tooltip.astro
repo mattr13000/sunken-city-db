@@ -1,6 +1,6 @@
 ---
 // In-game tooltip text with its WC3 colour codes, on the black surface the colours were made for.
-// "bare" drops the padding for tooltips embedded in other components.
+// "bare" drops the surface when the tooltip already sits in a black panel.
 import { tooltipToHtml } from '../lib/tooltip.js';
 
 const { text, bare = false } = Astro.props;
@@ -18,6 +18,7 @@ const { text, bare = false } = Astro.props;
 	}
 
 	.bare {
+		background: none;
 		padding: 0;
 	}
 </style>

@@ -19,7 +19,7 @@ const isCurrent = href => path === href;
 		{
 			groupClassesByAttribute().map(group => (
 				<>
-					<p class="group" data-attribute={group.attribute}>{group.attribute}</p>
+					<p class="group">{group.attribute}</p>
 					{group.classes.map(heroClass => {
 						const href = `${base}classes/${heroClass.id}/`;
 						return (
@@ -40,7 +40,7 @@ const isCurrent = href => path === href;
 		{
 			groupGlyphsByType().map(group => (
 				<>
-					<p class="group" data-attribute={group.attribute}>{group.type}</p>
+					<p class="group">{group.type}</p>
 					{group.glyphs.map(glyph => (
 						<a class="row" href={`${base}glyphs/#${glyph.id}`}>
 							<Icon name={glyph.icon} size={SIDEBAR_ICON} label={glyph.name} />
@@ -58,7 +58,7 @@ const isCurrent = href => path === href;
 		{
 			groupCategories().map(group => (
 				<>
-					<p class="group" data-attribute={group.attribute}>{group.name}</p>
+					<p class="group">{group.name}</p>
 					{group.categories.map(category => (
 						<a class="row" href={`${base}items/?categories=${category.id}`}>
 							<Icon name={category.icon} size={SIDEBAR_ICON} label={category.name} />
@@ -139,18 +139,6 @@ const isCurrent = href => path === href;
 		font-size: var(--font-size-tiny);
 		margin: 0;
 		padding: var(--space-2) var(--space-2) 2px 30px;
-	}
-
-	.group[data-attribute='Strength'] {
-		color: var(--color-attribute-strength);
-	}
-
-	.group[data-attribute='Agility'] {
-		color: var(--color-attribute-agility);
-	}
-
-	.group[data-attribute='Intelligence'] {
-		color: var(--color-attribute-intelligence);
 	}
 
 	.row {

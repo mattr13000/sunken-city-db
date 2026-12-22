@@ -9,6 +9,7 @@ import Icon from '../../components/Icon.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listClasses, talentsOnPage } from '../../lib/classes.js';
+import { classSeo } from '../../lib/seo.js';
 
 export function getStaticPaths() {
 	const directory = 'public/portraits';
@@ -50,11 +51,9 @@ const statLine = [
 	['Range', stats.range],
 	['Attack', stats.attackCooldown && `${stats.attackCooldown}s`],
 ];
-const specNames = heroClass.specializations.map(spec => spec.name).join(', ');
-const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: ${specNames} specializations, Mastery effects, talents and abilities.`;
 ---
 
-<BaseLayout title={heroClass.name} description={description}>
+<BaseLayout {...classSeo(heroClass)}>
 	<div style={`--accent:${heroClass.color}`}>
 		{showPortrait && <HeroPortrait id={heroClass.id} hero={heroClass.hero} />}
 		<div class="page-head">
@@ -121,12 +120,12 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 						{spec.mastery.map(line => (
 							<div class="mastery">
 								<span class="mastery-label">Mastery</span>
-								<Tooltip text={line} bare />
+								<Tooltip text={line} />
 							</div>
 						))}
 						{spec.effects.length > 0 && (
 							<div class="effects">
-								<Tooltip text={spec.effects.join('\n')} bare />
+								<Tooltip text={spec.effects.join('\n')} />
 							</div>
 						)}
 					</li>
@@ -174,9 +173,5 @@ const description = `${heroClass.name} (${heroClass.attribute}) in Sunken City: 
 	.effects {
 		font-size: var(--font-size-small);
 		margin-top: var(--space-1);
-	}
-
-	.effects {
-		color: var(--color-text-soft);
 	}
 </style>
