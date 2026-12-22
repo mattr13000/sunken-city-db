@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-12-22
+
+- Stability and performance improvements.
+
 ## 0.4.0 — 2026-12-22
 
 - Talents: all the talents of a class are now in one list, instead of the two pages of the game.
