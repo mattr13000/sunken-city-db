@@ -1,4 +1,4 @@
-﻿// Publish all public pages as absolute URLs for search engines.
+// Publish all public pages as absolute URLs for search engines.
 import { listRoutes } from '../lib/routes.js';
 
 export function GET({ site }) {

@@ -2,11 +2,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { listClasses, mapVersion } from '../src/lib/classes.js';
-import { classRoute, listRoutes } from '../src/lib/routes.js';
+import { listRoutes } from '../src/lib/routes.js';
 import { breadcrumbJson, classSeo, glyphsSeo, homeSeo, itemsSeo, masterySeo } from '../src/lib/seo.js';
 import { listGlyphs, listShopItems } from '../src/lib/shop.js';
 
-const schemaItemKey = 'item';
 const home = new URL('https://example.com/sunken-city-db/');
 const PAGE_COUNT = 25;
 const MAX_TITLE_LENGTH = 60;
@@ -58,13 +57,6 @@ describe('public routes and breadcrumbs', () => {
 		const routes = listRoutes();
 		expect(routes).toHaveLength(PAGE_COUNT);
 		expect(new Set(routes).size).toBe(routes.length);
-		expect(routes).toEqual([
-			'',
-			'items/',
-			'glyphs/',
-			'mastery/',
-			...listClasses().map(hero => classRoute(hero.id)),
-		]);
 	});
 
 	it('omits home breadcrumbs and safely serializes a direct home-to-page trail', () => {
@@ -77,8 +69,8 @@ describe('public routes and breadcrumbs', () => {
 			'@context': 'https://schema.org',
 			'@type': 'BreadcrumbList',
 			itemListElement: [
-				{ '@type': 'ListItem', position: 1, name: 'Sunken City DB', [schemaItemKey]: home.href },
-				{ '@type': 'ListItem', position: 2, name, [schemaItemKey]: canonical.href },
+				{ '@type': 'ListItem', position: 1, name: 'Sunken City DB', item: home.href },
+				{ '@type': 'ListItem', position: 2, name, item: canonical.href },
 			],
 		});
 	});

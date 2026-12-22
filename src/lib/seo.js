@@ -42,21 +42,23 @@ export function classSeo(heroClass) {
 	};
 }
 
+// Home-to-page trail for search engines. The home has none. Escaping < keeps the JSON inside its script tag.
 export function breadcrumbJson(home, canonical, name) {
 	if (canonical.href === home.href) return undefined;
 	if (!name?.trim()) throw new Error(`Missing breadcrumb name for ${canonical.href}`);
-	const schemaItemKey = 'item';
 	const pages = [
-		{ name: 'Sunken City DB', [schemaItemKey]: home.href },
-		{ name, [schemaItemKey]: canonical.href },
+		['Sunken City DB', home.href],
+		[name, canonical.href],
 	];
 	return JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
-		itemListElement: pages.map((page, index) => ({
+		itemListElement: pages.map(([pageName, url], index) => ({
 			'@type': 'ListItem',
 			position: index + 1,
-			...page,
+			name: pageName,
+			// oxlint-disable-next-line id-denylist -- Schema.org names this property.
+			item: url,
 		})),
 	}).replaceAll('<', '\\u003c');
 }
