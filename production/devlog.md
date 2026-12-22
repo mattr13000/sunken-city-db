@@ -8,6 +8,12 @@ Newest first. Include the ticket ID and title, What, Why and Next.
 - Why: Let players reach a specific class, item category or glyph directly from the home page.
 - Next: Review the home on desktop and phone, then add search in SCDB-2.
 
+## SCDB-12 (Sitemap, canonical URLs and breadcrumbs)
+
+- What: Publish a sitemap, canonical URLs and structured breadcrumbs, and check them in the deployment build.
+- Why: Give search engines one address per page, including filtered views of items.
+- Next: Run the Rich Results Test after release.
+
 ## SCDB-20 (Keep lightened class colours saturated)
 
 - What: Lighten the eight dark class colours by HSL lightness instead of mixing them with white, and pin them in the tests.

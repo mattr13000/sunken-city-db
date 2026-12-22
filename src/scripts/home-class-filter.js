@@ -1,6 +1,5 @@
-﻿// Enable the home attribute filter after its buttons can respond.
-const filter = document.querySelector('[data-class-filter]');
-const buttons = filter.querySelectorAll('button');
+// Home attribute filter: show the classes of one attribute, or all of them.
+const buttons = document.querySelectorAll('[data-class-filter] button');
 const classes = document.querySelectorAll('#home-classes [data-attribute]');
 
 for (const button of buttons) {
@@ -14,5 +13,3 @@ for (const button of buttons) {
 		}
 	});
 }
-
-filter.hidden = false;

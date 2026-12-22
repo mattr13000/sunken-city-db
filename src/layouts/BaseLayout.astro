@@ -4,16 +4,21 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import { mapName } from '../lib/classes.js';
+import { breadcrumbJson } from '../lib/seo.js';
 
 interface Props {
 	title: string;
 	description: string;
+	breadcrumbName?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, breadcrumbName } = Astro.props;
 if (!title?.trim() || !description?.trim()) {
 	throw new Error('Every page requires a title and description.');
 }
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = new URL(import.meta.env.BASE_URL, Astro.site);
+const breadcrumbs = breadcrumbJson(home, canonical, breadcrumbName);
 ---
 
 <!doctype html>
@@ -23,6 +28,8 @@ if (!title?.trim() || !description?.trim()) {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical.href} />
+		{breadcrumbs && <script is:inline type="application/ld+json" set:html={breadcrumbs} />}
 		<script is:inline>
 			document.documentElement.classList.add('js');
 		</script>

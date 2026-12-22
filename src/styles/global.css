@@ -315,17 +315,15 @@ small {
 	font-size: var(--font-size-tiny);
 }
 
-.card-link:nth-child(even) > .card,
 tbody tr:nth-child(even) {
 	background: var(--color-row-alternate);
 }
 
-/* The items filter hides rows: count only the visible ones. Kept apart for browsers without "of". */
+/* The items filter hides rows: count only the visible ones. */
 .item-list > :nth-child(even of :not([hidden])) {
 	background: var(--color-row-alternate);
 }
 
-.card-link > .card:hover,
 tbody tr:hover {
 	background: var(--color-hover);
 }

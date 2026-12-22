@@ -1,4 +1,4 @@
-﻿---
+---
 // Home shortcuts to classes, shop categories, glyphs and Mastery.
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -26,7 +26,7 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 	<section class="panel" aria-labelledby="classes-heading">
 		<div class="panel-heading">
 			<h2 id="classes-heading">Classes</h2>
-			<div class="tablist small" role="group" aria-label="Filter classes by attribute" data-class-filter hidden>
+			<div class="tablist small" role="group" aria-label="Filter classes by attribute" data-class-filter>
 				{['All', ...ATTRIBUTE_ORDER].map(attribute => (
 					<button class="tab" type="button" value={attribute}
 						aria-pressed={attribute === 'All'} aria-controls="home-classes">
@@ -38,9 +38,9 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		</div>
 		<ul class="cards class-grid" id="home-classes">
 			{classes.map(heroClass => (
-				<li class="card-link" data-attribute={heroClass.attribute} style={classAccentStyle(heroClass.color)}>
+				<li data-attribute={heroClass.attribute} style={classAccentStyle(heroClass.color)}>
 					<a class="card class-card" href={base + 'classes/' + heroClass.id + '/'}>
-						<span aria-hidden="true"><Icon name={heroClass.icon} size={CLASS_ICON} label={heroClass.name} /></span>
+						<Icon name={heroClass.icon} size={CLASS_ICON} />
 						<span class="class-details">
 							<strong>{heroClass.name}</strong>
 							<span class="muted specs">{heroClass.specializations.map(spec => spec.name).join(', ')}</span>
@@ -63,7 +63,7 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 					<li>
 						<a href={base + 'items/?categories=' + encodeURIComponent(category.id)}>
 							<Icon name={category.icon} size={CATEGORY_ICON} />
-							<span>{category.name}</span>
+							<span class="category-name">{category.name}</span>
 							<span class="muted count">{category.itemCount}</span>
 						</a>
 					</li>
@@ -84,7 +84,7 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 							{group.glyphs.map(glyph => (
 								<li>
 									<a href={base + 'glyphs/#' + glyph.id} aria-label={glyph.name}>
-										<span aria-hidden="true"><Icon name={glyph.icon} size={GLYPH_ICON} label={glyph.name} /></span>
+										<Icon name={glyph.icon} size={GLYPH_ICON} />
 										<span class="glyph-name">{glyph.name}</span>
 									</a>
 								</li>
@@ -109,6 +109,10 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		justify-content: space-between;
 		gap: var(--space-3);
 		margin-bottom: var(--space-3);
+	}
+
+	.home-heading > div {
+		flex: 1 1 300px;
 	}
 
 	.home-heading p {
@@ -138,6 +142,11 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 
 	.panel-heading > a {
 		margin-inline-start: auto;
+		text-decoration: none;
+	}
+
+	.panel-heading > a:hover {
+		text-decoration: underline;
 	}
 
 	.panel-heading .tablist {
@@ -145,17 +154,15 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		margin: 0;
 	}
 
-	.panel-heading .tablist[hidden] {
-		display: none;
-	}
-
 	.panel-heading .tab {
 		padding: var(--space-1) var(--space-2);
+		border-width: 0 0 0 1px;
+		border-color: var(--color-border-strong);
 	}
 
 	.panel-heading .tab[aria-pressed='true'] {
-		color: var(--color-accent);
-		border-color: var(--color-accent);
+		color: var(--color-text);
+		font-weight: 700;
 	}
 
 	.class-grid,
@@ -167,7 +174,7 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 
 	.class-grid {
 		gap: 1px;
-		background: var(--color-row-line);
+		overflow: hidden;
 	}
 
 	.class-card,
@@ -183,16 +190,18 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		height: 100%;
 		padding: var(--space-1) var(--space-2);
 		border: 0;
+		background: var(--row-background, var(--color-surface));
+		/* Lines drawn by the cards: empty cells at the end stay plain. */
+		box-shadow: 0 0 0 1px var(--color-row-line);
+	}
+
+	.class-card:hover {
+		background: var(--color-hover);
 	}
 
 	.class-card:focus-visible,
 	.category-grid a:focus-visible {
 		outline-offset: -2px;
-	}
-
-	.class-card > span:first-child,
-	.glyph-grid a > span:first-child {
-		display: flex;
 	}
 
 	.class-details {
@@ -244,7 +253,12 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		background: var(--color-hover);
 	}
 
+	.category-name {
+		overflow-wrap: anywhere;
+	}
+
 	.count {
+		flex: none;
 		margin-inline-start: auto;
 		font-variant-numeric: tabular-nums;
 	}
@@ -279,6 +293,10 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 		aspect-ratio: 1;
 	}
 
+	.glyph-grid a:hover :global(.icon) {
+		border-color: var(--color-accent);
+	}
+
 	.glyph-name {
 		position: absolute;
 		z-index: 1;
@@ -295,27 +313,51 @@ const attributeLabels = { Strength: 'Str', Agility: 'Agi', Intelligence: 'Int' }
 	.glyph-grid li:nth-child(-n + 2) .glyph-name { left: 0; }
 	.glyph-grid li:nth-last-child(-n + 2) .glyph-name { right: 0; }
 
-	.glyph-grid a:is(:hover, :focus) .glyph-name {
+	.glyph-grid a:is(:hover, :focus-visible) .glyph-name {
 		visibility: visible;
+	}
+
+	/* Alternate rows: count the visible cards only, by the number of columns. */
+	@media (min-width: 1001px) {
+		.class-grid > :nth-child(6n + 4 of :not([hidden])),
+		.class-grid > :nth-child(6n + 5 of :not([hidden])),
+		.class-grid > :nth-child(6n + 6 of :not([hidden])) { --row-background: var(--color-row-alternate); }
+	}
+
+	@media (min-width: 561px) and (max-width: 1000px) {
+		.class-grid > :nth-child(4n + 3 of :not([hidden])),
+		.class-grid > :nth-child(4n + 4 of :not([hidden])) { --row-background: var(--color-row-alternate); }
+	}
+
+	@media (max-width: 1180px) {
+		.references { grid-template-columns: minmax(0, 1fr); }
 	}
 
 	@media (max-width: 1000px) {
 		.class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.references { grid-template-columns: minmax(0, 1fr); }
 	}
 
 	@media (max-width: 560px) {
-		.home-heading { flex-direction: column; align-items: stretch; }
 		.class-grid { grid-template-columns: minmax(0, 1fr); }
+		.class-grid > :nth-child(even of :not([hidden])) { --row-background: var(--color-row-alternate); }
 		.category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.glyph-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.category-grid a,
+		.panel-heading .tab { min-height: 40px; }
+	}
+
+	/* No hover on phones and tablets: write the glyph names beside the icons. */
+	@media (max-width: 560px), (hover: none) {
+		.glyph-grid { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); }
+		.glyph-grid a { display: flex; align-items: center; gap: var(--space-2); text-align: start; }
 		.glyph-name {
 			position: static;
 			visibility: visible;
 			width: auto;
-			padding: var(--space-1) 0;
+			min-width: 0;
+			padding: 0;
 			border: 0;
 			background: none;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>

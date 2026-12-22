@@ -1,4 +1,5 @@
-// Check local links and media against the case-sensitive GitHub Pages file tree after an Astro build.
+// Check links, media, search metadata and the sitemap of the built site, as GitHub Pages serves it (case-sensitive).
+// The patterns match the exact markup Astro writes: a change of markup fails here instead of passing unseen.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -7,14 +8,38 @@ const files = new Set(readdirSync('dist', { recursive: true }).map(file => file.
 assert(files.has('index.html'), 'Missing home page');
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(readFileSync('dist/version.txt', 'utf8').trim(), version, 'Unexpected site version');
-let pages = 0;
+
+const findAll = (text, pattern) => Array.from(text.matchAll(pattern), match => match[1]);
+const pages = [];
 const targets = new Set();
+// Page using each title and description, to refuse duplicates.
+const owners = new Map();
+
+function checkMetadata(file, address, html) {
+	assert.deepEqual(findAll(html, /<link rel="canonical" href="([^"]*)"/g), [address], `${file}: wrong canonical`);
+	const [title] = findAll(html, /<title>([^<]+)<\/title>/g);
+	const [description] = findAll(html, /<meta name="description" content="([^"]+)"/g);
+	const [footer] = findAll(html, /<footer[^>]*>([^<]*)/g);
+	for (const [label, text] of Object.entries({ title, description })) {
+		assert(text, `${file}: missing ${label}`);
+		assert(!owners.has(text), `${file}: same ${label} as ${owners.get(text)}`);
+		owners.set(text, file);
+	}
+	assert(description.includes('Warcraft III'), `${file}: the description must name Warcraft III`);
+	assert(footer?.includes('Warcraft III'), `${file}: the footer must name Warcraft III`);
+	const trails = findAll(html, /<script type="application\/ld\+json">([^<]*)</g).map(json =>
+		JSON.parse(json).itemListElement.map(crumb => crumb.item),
+	);
+	assert.deepEqual(trails, address === root.href ? [] : [[root.href, address]], `${file}: wrong breadcrumb`);
+}
+
 for (const file of files) {
 	if (!file.endsWith('.html')) continue;
-	pages++;
 	const page = new URL(file.replace(/index\.html$/, ''), root);
 	const html = readFileSync(`dist/${file}`, 'utf8');
-	for (const [, path] of html.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
+	pages.push(page.href);
+	checkMetadata(file, page.href, html);
+	for (const path of findAll(html, /\s(?:href|src|data-src)="([^"]+)"/g)) {
 		const url = new URL(path, page);
 		if (url.origin !== root.origin) continue;
 		assert(url.pathname.startsWith(root.pathname), `${file} links outside the project: ${path}`);
@@ -24,4 +49,9 @@ for (const file of files) {
 		targets.add(target);
 	}
 }
-console.log(`Checked ${pages} pages and ${targets.size} distinct local targets.`);
+
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+assert(sitemap.trimEnd().endsWith('</urlset>'), 'Incomplete sitemap.xml');
+const listed = findAll(sitemap, /<loc>([^<]*)<\/loc>/g);
+assert.deepEqual(listed.sort(), pages.sort(), 'The sitemap and the built pages differ');
+console.log(`Checked ${pages.length} pages, their metadata, the sitemap and ${targets.size} distinct local targets.`);
