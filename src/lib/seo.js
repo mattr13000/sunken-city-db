@@ -14,16 +14,19 @@ export const homeSeo = {
 };
 
 export const itemsSeo = {
+	breadcrumbName: 'Items',
 	title: 'Sunken City Items & Recipes – Warcraft 3',
 	description: `Browse ${itemCount} shop items and their recipes from ${mapLabel}, with combinable category filters.`,
 };
 
 export const glyphsSeo = {
+	breadcrumbName: 'Glyphs',
 	title: 'Sunken City Glyphs & Effects – Warcraft 3',
 	description: `Browse all ${glyphCount} glyphs by type and read their in-game effects in ${mapLabel}.`,
 };
 
 export const masterySeo = {
+	breadcrumbName: 'Mastery',
 	title: 'Sunken City Mastery by Specialization – Warcraft 3',
 	description: `See what one point of Mastery does for every specialization in ${mapLabel}.`,
 };
@@ -31,9 +34,29 @@ export const masterySeo = {
 export function classSeo(heroClass) {
 	const specializations = heroClass.specializations.map(specialization => specialization.name).join(', ');
 	return {
+		breadcrumbName: heroClass.name,
 		title: `${heroClass.name} Talents & Abilities – Sunken City Warcraft 3`,
 		description:
 			`${heroClass.name} talents, abilities and Mastery in Sunken City for Warcraft III. ` +
 			`Specializations: ${specializations}.`,
 	};
+}
+
+export function breadcrumbJson(home, canonical, name) {
+	if (canonical.href === home.href) return undefined;
+	if (!name?.trim()) throw new Error(`Missing breadcrumb name for ${canonical.href}`);
+	const schemaItemKey = 'item';
+	const pages = [
+		{ name: 'Sunken City DB', [schemaItemKey]: home.href },
+		{ name, [schemaItemKey]: canonical.href },
+	];
+	return JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: pages.map((page, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			...page,
+		})),
+	}).replaceAll('<', '\\u003c');
 }
