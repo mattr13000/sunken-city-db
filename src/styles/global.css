@@ -357,6 +357,7 @@ input:is([type='checkbox'], [type='radio']) {
 
 .database-search input {
 	width: 100%;
+	font: inherit;
 	min-height: 36px;
 	padding: var(--space-2);
 	border: 1px solid var(--color-border-strong);
