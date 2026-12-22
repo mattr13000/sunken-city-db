@@ -3,7 +3,8 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
-import { mapName } from '../lib/classes.js';
+import { version } from '../../package.json';
+import { mapVersion } from '../lib/classes.js';
 import { breadcrumbJson } from '../lib/seo.js';
 
 interface Props {
@@ -48,8 +49,10 @@ const breadcrumbs = breadcrumbJson(home, canonical, breadcrumbName);
 					<slot />
 				</main>
 				<footer class="muted site-footer">
-					Data extracted from {mapName}, the Warcraft III custom map. Tooltips are the in-game texts.
+					Data extracted from Sunken City, the Warcraft III custom map. Tooltips are the in-game texts.
 					<div class="footer-links">
+						<span>Map version: {mapVersion}</span>
+						<span>DB version: v{version}</span>
 						<a href="https://www.hiveworkshop.com/projects/sunken-city.7/">Map on Hive Workshop</a>
 						<a href="https://github.com/mattr13000/sunken-city-db">
 							<svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

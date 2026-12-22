@@ -12,6 +12,8 @@ assert(files.has('index.html'), 'Missing home page');
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(readFileSync('dist/version.txt', 'utf8').trim(), version, 'Unexpected site version');
 
+const mapVersion = JSON.parse(readFileSync('src/data/classes.json', 'utf8')).map.replace('Sunken City ', '');
+
 const findAll = (text, pattern) => Array.from(text.matchAll(pattern), match => match[1]);
 const pages = [];
 const targets = new Set();
@@ -32,6 +34,11 @@ function checkMetadata(file, address, html) {
 	}
 	assert(description.includes('Warcraft III'), `${file}: the description must name Warcraft III`);
 	assert(footer?.split('<', 1)[0].includes('Warcraft III'), `${file}: the footer must name Warcraft III`);
+	assert.deepEqual(
+		findAll(footer, /<span[^>]*>([^<]*)<\/span>/g),
+		[`Map version: ${mapVersion}`, `DB version: v${version}`],
+		`${file}: wrong footer versions`,
+	);
 	const footerLinks = findAll(footer, /<a\b[^>]*\shref="([^"]+)"/g);
 	assert.deepEqual(
 		footerLinks,
