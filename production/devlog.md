@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-22 (Rebuild the home page)
+
+- What: Add a filterable class grid, item category links with counts and glyph shortcuts by type.
+- Why: Let players reach a specific class, item category or glyph directly from the home page.
+- Next: Review the home on desktop and phone, then add search in SCDB-2.
+
 ## SCDB-20 (Keep lightened class colours saturated)
 
 - What: Lighten the eight dark class colours by HSL lightness instead of mixing them with white, and pin them in the tests.
