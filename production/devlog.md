@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-24 (Whole names on phones)
+
+- What: Use the compact hero header up to 420 px, and a narrower type column on the smallest phones.
+- Why: "Necromancer" and "Bloodthirst" were cut in the middle of the word.
+- Next: Add the filters above the table (SCDB-25).
+
 ## SCDB-24 (Fix hero table and home filter review findings)
 
 - What: Restore the home filter styling, show missing armor and fallback icons, and refine table values, section bands, and narrow layouts.

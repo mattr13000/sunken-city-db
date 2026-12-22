@@ -130,4 +130,7 @@ const { label, sections, details = false } = Astro.props;
 		.effect, .values { grid-column: 2 / -1; }
 		.label .name, .label .effect { grid-column: 1 / -1; }
 	}
+	@media (max-width: 340px) {
+		.type { max-width: 12ch; }
+	}
 </style>
