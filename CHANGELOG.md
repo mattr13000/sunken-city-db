@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-22
+
+- Talents: all the talents of a class are now in one list, instead of the two pages of the game.
+- Class tables are simpler: the key and type of an ability are under its name, and its values under its effect, leaving more room for the text.
+- New links at the bottom of every page to the map on Hive Workshop and to the site's source code.
+- The map version and the site version are shown at the bottom of every page.
+- The site now has its own icon in browser tabs and bookmarks.
+- Stability and performance improvements.
+
 ## 0.3.0 — 2026-12-22
 
 - New class pages: abilities, specializations and talents are all readable in one table, with no icon to click.
