@@ -13,6 +13,7 @@ const SRGB_OFFSET = 0.055;
 const SRGB_SCALE = 1.055;
 const SRGB_EXPONENT = 2.4;
 const CONTRAST_OFFSET = 0.05;
+// WCAG relative luminance weights for red, green and blue.
 const RED_WEIGHT = 0.2126;
 const GREEN_WEIGHT = 0.7152;
 const BLUE_WEIGHT = 0.0722;
@@ -23,6 +24,15 @@ function hexChannels(hex) {
 		.slice(1)
 		.match(/.{2}/g)
 		.map(channel => Number.parseInt(channel, HEX_RADIX));
+}
+
+function toHex(channels) {
+	const pairs = channels.map(channel =>
+		Math.round(channel * MAX_CHANNEL)
+			.toString(HEX_RADIX)
+			.padStart(2, '0'),
+	);
+	return `#${pairs.join('')}`;
 }
 
 function luminance(hex) {
@@ -41,17 +51,21 @@ export function contrastRatio(first, second) {
 	return (Math.max(...levels) + CONTRAST_OFFSET) / (Math.min(...levels) + CONTRAST_OFFSET);
 }
 
+// How far the channels can spread around an HSL lightness between 0 and 1.
+const spread = lightness => 1 - Math.abs(2 * lightness - 1);
+
+// Raise the HSL lightness only: mixing with white would turn the browns and reds grey.
 function readableAccent(color) {
-	const channels = hexChannels(color);
+	const channels = hexChannels(color).map(channel => channel / MAX_CHANNEL);
+	const start = (Math.max(...channels) + Math.min(...channels)) / 2;
 	let candidate = color;
-	// Mix with white in sRGB to preserve hue apart from rounding to whole channels.
 	for (
-		let step = 1;
-		step <= MAX_CHANNEL && contrastRatio(candidate, CLASS_NAME_BACKGROUND) < MINIMUM_CONTRAST;
-		step += 1
+		let lightness = start;
+		lightness < 1 && contrastRatio(candidate, CLASS_NAME_BACKGROUND) < MINIMUM_CONTRAST;
+		lightness += 1 / MAX_CHANNEL
 	) {
-		const lighter = channels.map(channel => Math.round(channel + ((MAX_CHANNEL - channel) * step) / MAX_CHANNEL));
-		candidate = '#' + lighter.map(channel => channel.toString(HEX_RADIX).padStart(2, '0')).join('');
+		const scale = spread(lightness) / (spread(start) || 1);
+		candidate = toHex(channels.map(channel => lightness + (channel - start) * scale));
 	}
 	return candidate;
 }
