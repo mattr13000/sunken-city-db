@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-30 (Site favicon)
+
+- What: Show a gold temple sinking into the water as the icon of every page.
+- Why: Players can spot the site among their tabs and bookmarks.
+- Next: None.
+
 ## SCDB-27 (One glyph order across the site)
 
 - What: List Offensive glyphs first on the glyph page, like the sidebar and the home page.

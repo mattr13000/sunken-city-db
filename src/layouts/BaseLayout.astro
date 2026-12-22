@@ -30,6 +30,7 @@ const breadcrumbs = breadcrumbJson(home, canonical, breadcrumbName);
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical.href} />
+		<link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + 'favicon.svg'} />
 		{breadcrumbs && <script is:inline type="application/ld+json" set:html={breadcrumbs} />}
 		<script is:inline>
 			document.documentElement.classList.add('js');

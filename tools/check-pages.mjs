@@ -20,6 +20,8 @@ const owners = new Map();
 
 function checkMetadata(file, address, html) {
 	assert.deepEqual(findAll(html, /<link rel="canonical" href="([^"]*)"/g), [address], `${file}: wrong canonical`);
+	const icons = findAll(html, /<link rel="icon" type="image\/svg\+xml" href="([^"]*)"/g);
+	assert.deepEqual(icons, [`${root.pathname}favicon.svg`], `${file}: wrong site icon`);
 	const [title] = findAll(html, /<title>([^<]+)<\/title>/g);
 	const [description] = findAll(html, /<meta name="description" content="([^"]+)"/g);
 	const [footer] = findAll(html, /<footer[^>]*>([^<]*)/g);
