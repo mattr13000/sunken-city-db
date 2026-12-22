@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-22 (Rebuild the home page)
+
+- What: Add a filterable class grid, item category links with counts and glyph shortcuts by type.
+- Why: Let players reach a specific class, item category or glyph directly from the home page.
+- Next: Review the home on desktop and phone, then add search in SCDB-2.
+
 ## SCDB-12 (Sitemap, canonical URLs and breadcrumbs)
 
 - What: Publish a sitemap, canonical URLs and structured breadcrumbs, and check them in the deployment build.
