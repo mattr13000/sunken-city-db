@@ -60,7 +60,7 @@ const { label, sections } = Astro.props;
 						<span class="entry-name">{row.name}</span>
 						{(row.key || row.type) && (
 							<div class="ability-meta">
-								{row.key && <span class="key">{row.key}</span>}
+								{row.key && <Fragment><span class="visually-hidden">Key </span><span class="key">{row.key}</span></Fragment>}
 								{row.key && row.type && ' · '}
 								{row.type && <span class="type"><Fragment set:html={tooltipToHtml(row.type)} /></span>}
 							</div>
@@ -119,7 +119,7 @@ const { label, sections } = Astro.props;
 	.ability-meta, .values { font-size: var(--font-size-tiny); color: var(--color-text-muted); }
 	.ability-meta { font-weight: 400; }
 	.ability-meta .key { white-space: nowrap; }
-	.values { display: flex; flex-wrap: wrap; column-gap: var(--space-3); }
+	.values { display: flex; flex-wrap: wrap; column-gap: var(--space-3); margin-top: var(--space-1); }
 	.effect p { margin: 0; }
 	.effect p + p { margin-top: var(--space-1); }
 	tr[id] { scroll-margin-block-start: calc(var(--reference-filter-height, 0px) + var(--space-1)); }

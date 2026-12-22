@@ -104,7 +104,13 @@ function checkEntry(table, entry, kind, note = '', requirement = '') {
 	const body = visibleText(entryPart(row, 'div', 'effect'));
 	const values = visibleText(entryPart(row, 'div', 'values').replaceAll('</span><span', '</span> <span'));
 	assert.equal(visibleText(entryPart(meta, 'span', 'key')), entry.hotkey ?? '', id + ' key');
-	assert.equal(visibleText(meta), [entry.hotkey, type].filter(Boolean).join(' · '), id + ' metadata');
+	assert.equal(
+		visibleText(meta),
+		[entry.hotkey && 'Key ' + entry.hotkey, type].filter(Boolean).join(' · '),
+		id + ' metadata',
+	);
+	assert.equal(row.includes('class="ability-meta"'), Boolean(entry.hotkey || type), id + ' empty metadata line');
+	assert.equal(row.includes('class="values"'), values !== '', id + ' empty values line');
 	assert.equal([type, body, values].filter(Boolean).join(' '), mapText(entry.tooltip).replace(/^Type:\s*/, ''), id);
 	assert.equal(visibleText(row.match(/<small\b[^>]*>([\s\S]*?)<\/small>/)?.[1] ?? ''), note, id + ' note');
 	assert.equal(
