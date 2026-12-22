@@ -6,7 +6,7 @@ import { hasPortrait } from '../../lib/portraits.js';
 import HeroPortrait from '../../components/HeroPortrait.astro';
 import Icon from '../../components/Icon.astro';
 import ReferenceTable from '../../components/ReferenceTable.astro';
-import ReferenceFilters from '../../components/ReferenceFilters.astro';
+import FilteredReference from '../../components/FilteredReference.astro';
 import { tooltipToHtml } from '../../lib/tooltip.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listClasses } from '../../lib/classes.js';
@@ -123,17 +123,13 @@ const statLine = [
 				{description.extra.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
 			</div>
 		</header>
-		<div data-filtered-reference>
-			<ReferenceFilters groups={filterGroups} />
+		<FilteredReference groups={filterGroups}>
 			<ReferenceTable label={heroClass.name + ' abilities, specializations and talents'} sections={sections} details />
-			<p class="reference-status" data-reference-status></p>
-		</div>
+		</FilteredReference>
 	</div>
 </BaseLayout>
 
 <style>
-	.reference-status { margin: 0; padding: var(--space-4); text-align: center; color: var(--color-text-muted); border: 1px solid var(--color-border); }
-	.reference-status:empty { padding: 0; border: 0; }
 	.hero-header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
 	.hero-header { overflow-wrap: anywhere; }
 	.hero-summary { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }

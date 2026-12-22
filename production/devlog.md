@@ -2,6 +2,18 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-27 (Closer paragraphs in glyph effects)
+
+- What: Split long glyph effects into paragraphs like the hero pages, and remove the tooltip option only the old board used.
+- Why: Hellfire and Class Mastery showed empty lines.
+- Next: Review the hero and glyph pages with the user.
+
+## SCDB-27 (Glyph page as one table with filters)
+
+- What: List all glyph effects in a grouped table with type and text filters.
+- Why: Let players read, search and share glyph effects directly.
+- Next: None.
+
 ## SCDB-25 (No outdated entry count)
 
 - What: Empty the announced entry count when Back, Forward or a link changes the filters.
