@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-11 (Name Warcraft III in titles, descriptions and page text)
+
+- What: Give every page distinct search metadata and identify Sunken City as a Warcraft III custom map on the home page and in the footer.
+- Why: Help players recognize the database when searching for the map.
+- Next: None.
+
 ## SCDB-10 (Prepare GitHub Pages deployment)
 
 - What: Build under the repository path and check links, assets and version before publishing from main.

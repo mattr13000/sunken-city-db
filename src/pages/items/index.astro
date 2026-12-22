@@ -5,6 +5,7 @@
 import Icon from '../../components/Icon.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { itemsSeo } from '../../lib/seo.js';
 import { tooltipToPlainText } from '../../lib/tooltip.js';
 import { countComponents, groupCategories, listCategories, listRecipesUsing, listShopItems } from '../../lib/shop.js';
 
@@ -21,7 +22,7 @@ const items = listShopItems().map((shopItem, position) => ({
 }));
 ---
 
-<BaseLayout title="Shop items" description={`The ${items.length} Sunken City shop items with combinable category filters.`}>
+<BaseLayout {...itemsSeo}>
 	<h1>Shop items</h1>
 	<p class="muted">
 		{items.length} items sold in the shop. Pick categories to filter them like in game: items holding all the selected
