@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-29 (Link the GitHub repository and the Hive Workshop map page in the footer)
+
+- What: Added the Hive Workshop map link and an icon with the GitHub link to the shared footer.
+- Why: Players can open the map page or browse the site's source from any page.
+- Next: None.
+
 ## SCDB-28 (Corrections after the review)
 
 - What: Set the values apart from the effect text, name the key for screen readers, and check that entries without details have no empty line.

@@ -24,14 +24,20 @@ function checkMetadata(file, address, html) {
 	assert.deepEqual(icons, [`${root.pathname}favicon.svg`], `${file}: wrong site icon`);
 	const [title] = findAll(html, /<title>([^<]+)<\/title>/g);
 	const [description] = findAll(html, /<meta name="description" content="([^"]+)"/g);
-	const [footer] = findAll(html, /<footer[^>]*>([^<]*)/g);
+	const [footer] = findAll(html, /<footer[^>]*>([\s\S]*?)<\/footer>/g);
 	for (const [label, text] of Object.entries({ title, description })) {
 		assert(text, `${file}: missing ${label}`);
 		assert(!owners.has(text), `${file}: same ${label} as ${owners.get(text)}`);
 		owners.set(text, file);
 	}
 	assert(description.includes('Warcraft III'), `${file}: the description must name Warcraft III`);
-	assert(footer?.includes('Warcraft III'), `${file}: the footer must name Warcraft III`);
+	assert(footer?.split('<', 1)[0].includes('Warcraft III'), `${file}: the footer must name Warcraft III`);
+	const footerLinks = findAll(footer, /<a\b[^>]*\shref="([^"]+)"/g);
+	assert.deepEqual(
+		footerLinks,
+		['https://www.hiveworkshop.com/projects/sunken-city.7/', 'https://github.com/mattr13000/sunken-city-db'],
+		`${file}: wrong footer links`,
+	);
 	const trails = findAll(html, /<script type="application\/ld\+json">([^<]*)</g).map(json =>
 		JSON.parse(json).itemListElement.map(crumb => crumb.item),
 	);
