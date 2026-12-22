@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-20 (Readable class colours on dark surfaces)
+
+- What: Adjust class name colours for 4.5 to 1 contrast on cards, sidebar rows, class headings and the Mastery table.
+- Why: Make dark class names easier to read while preserving their hue and original marker colours.
+- Next: Review the colour changes in the browser with the user.
+
 ## SCDB-21 (Colours and depth across the site)
 
 - What: Add square, bordered panels, alternating rows, gold title bars and visible control states across the database.

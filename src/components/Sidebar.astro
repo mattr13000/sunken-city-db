@@ -1,5 +1,6 @@
 ---
 // Site browser: foldable Classes, Glyphs and Items sections. The section holding the current page starts open.
+import { classAccentStyle } from '../lib/contrast.js';
 import Icon from './Icon.astro';
 import { groupClassesByAttribute, listClasses } from '../lib/classes.js';
 import { groupCategories, groupGlyphsByType, listGlyphs, listShopItems } from '../lib/shop.js';
@@ -23,7 +24,7 @@ const isCurrent = href => path === href;
 					{group.classes.map(heroClass => {
 						const href = `${base}classes/${heroClass.id}/`;
 						return (
-							<a class="row" href={href} style={`--accent:${heroClass.color}`} aria-current={isCurrent(href) ? 'page' : undefined}>
+							<a class="row" href={href} style={classAccentStyle(heroClass.color)} aria-current={isCurrent(href) ? 'page' : undefined}>
 								<Icon name={heroClass.icon} size={SIDEBAR_ICON} label={heroClass.name} />
 								{heroClass.name}
 							</a>
@@ -157,7 +158,7 @@ const isCurrent = href => path === href;
 
 	.row[aria-current='page'] {
 		background: var(--color-hover);
-		color: var(--accent, var(--color-accent));
+		color: var(--accent-text, var(--color-accent));
 		font-weight: 600;
 		border-inline-start: 3px solid var(--color-accent);
 		padding-left: 23px;
