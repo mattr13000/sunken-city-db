@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-26 (Extract the missing hero abilities)
+
+- What: Extract ten abilities named in specialization replacement effects and include them on hero pages and in search.
+- Why: Players can look up both abilities in each specialization swap.
+- Next: None.
+
 ## SCDB-2 (Search corrections after the review)
 
 - What: Find names whatever their punctuation, list classes first, keep the list readable on tablets, mark the opened specialization and close the phone menu after a choice.

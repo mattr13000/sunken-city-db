@@ -4,6 +4,7 @@ The hero selection triggers (Trig_Select_<Attr>_Hero_Actions) are the source of 
 each branch names the hero unit, its talent shop items, its abilities and its
 specialization ability. Specializations are the levels of that ability, limited by its
 level count; its higher levels hold stale texts the game never reads.
+Specialization change triggers supply additional abilities named by those effects.
 """
 import re
 
@@ -18,6 +19,8 @@ LEADING_BULLET = re.compile(r'^\s*(\|c[0-9a-fA-F]{8})?[\u2022\ufffd](\|r)?\s*')
 # Ability tooltips end with "Cooldown: " and the game appends the value at runtime.
 EMPTY_COOLDOWN = re.compile(r'\n*\|c[0-9a-fA-F]{8}Cooldown: ?(\|r)?\s*$')
 SPEC_INTRO = re.compile(r'^.*?switches between the different [^\n]*?Specializations(\|r)?\.\s*', re.S)
+REPLACEMENT = re.compile(r'Replaces (.+?) with (.+?)\.$')
+ABILITY_ALIASES = {'Backdraft': 'Backdraft (Fire)', 'Tree of Life': 'Tree of Life Form'}
 
 
 def plain(text):
@@ -49,6 +52,7 @@ def find_hero_branches(script):
             unit_ids = re.findall(r"'(\w{4})'", function_body(script, condition))
             yield {
                 'attribute': ATTRIBUTES[short_attribute],
+                'hero_variable': re.search(r'set (udg_Hero_\w+)\s*=\s*GetSoldUnit\(\)', branch).group(1),
                 'unit_id': unit_ids[0],
                 'talents': _indexed_ids(branch, 'udg_Talents_' + short_attribute),
                 'abilities': _indexed_ids(branch, 'udg_Ability_' + short_attribute),
@@ -86,6 +90,40 @@ def _pick_spec_ability(candidates, abilities):
     return named[0] if named else candidates[-1]
 
 
+def append_specialization_abilities(branches, script, abilities):
+    """Append named replacements in trigger order, before looking up icons."""
+    candidates = {}
+    # The script can put carriage returns inside statements.
+    for body in re.findall(r'function Trig_Specialization_Change_\w+ takes\b(.*?)endfunction',
+                           script.replace('\r', ''), re.S):
+        for ability_id, hero in re.findall(
+            r"Unit(?:Add|Remove)AbilityBJ\(\s*'(\w{4})'\s*,\s*(udg_Hero_\w+)\s*\)", body
+        ):
+            candidates.setdefault(hero, {})[ability_id] = None
+
+    for branch in branches:
+        spec_id = _pick_spec_ability(branch['spec_candidates'], abilities)
+        names = {
+            ABILITY_ALIASES.get(name, name)
+            for spec in build_specializations(abilities[spec_id])
+            for effect in spec['effects']
+            for pair in REPLACEMENT.findall(plain(effect).strip())
+            for name in pair
+        }
+        added = branch['abilities']
+        known_names = {_ability(ability_id, abilities.get(ability_id), {})['name'] for ability_id in added}
+        for ability_id in candidates.get(branch['hero_variable'], {}):
+            ability = abilities.get(ability_id)
+            if not ability or ability_id in added:
+                continue
+            record = _ability(ability_id, ability, {}, strip_passive=True)
+            name = record['name']
+            if name in names and name not in known_names and plain(record['tooltip']).strip():
+                added.append(ability_id)
+                known_names.add(name)
+                branch.setdefault('replacement_ids', set()).add(ability_id)
+
+
 def build_class(branch, objects, icon_names):
     units, items, abilities = objects['units'], objects['items'], objects['abilities']
     unit = units[branch['unit_id']]
@@ -105,7 +143,10 @@ def build_class(branch, objects, icon_names):
         'specIcon': icon_names.get(field(abilities[spec_ability_id], 'aart')),
         'specializations': build_specializations(abilities[spec_ability_id]),
         'talents': _talents(branch['talents'], items, icon_names),
-        'abilities': [_ability(ability_id, abilities.get(ability_id), icon_names) for ability_id in branch['abilities']],
+        'abilities': [
+            _ability(ability_id, abilities.get(ability_id), icon_names, ability_id in branch.get('replacement_ids', ()))
+            for ability_id in branch['abilities']
+        ],
     }
 
 
@@ -135,11 +176,12 @@ def _talents(talent_ids, items, icon_names):
     return talents
 
 
-def _ability(ability_id, ability, icon_names):
+def _ability(ability_id, ability, icon_names, strip_passive=False):
     title = (ability or {}).get('fields', {}).get('atp1', {}).get(1)
+    name = plain(title or field(ability, 'anam') or ability_id).split(' [')[0].strip()
     return {
         'id': ability_id,
-        'name': plain(title or field(ability, 'anam') or ability_id).split(' [')[0].strip(),
+        'name': name.removesuffix(' (Passive)') if strip_passive else name,
         'hotkey': field(ability, 'ahky') or None,
         'tooltip': EMPTY_COOLDOWN.sub('', clean((ability or {}).get('fields', {}).get('aub1', {}).get(1))),
         'icon': icon_names.get(field(ability, 'aart')),

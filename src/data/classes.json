@@ -652,6 +652,13 @@
 					"hotkey": "E",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Increases all damage dealt against |cff9482c9Chilled|r enemies by |cffffcc008%|r and by |cffffcc0015%|r against |cff9482c9Frozen|r enemies.\n\n|cffffcc00Active:|r Strikes a targeted enemy with chilling cold, dealing damage |c00cd7004(+5% of maximum Health) (+15% of maximum Mana)|r and |cff9482c9Freezes|r the target for |cffffcc001,5|r seconds.\n\nDamage: |cffffcc0070|r\n\nHealth Cost: |cffc41e3b10% of Current Health|r",
 					"icon": "btnfroststrike"
+				},
+				{
+					"id": "A038",
+					"name": "Plaguebearer",
+					"hotkey": null,
+					"tooltip": "Dealing damage from any source has |cff33937f5%|r chance to apply |cff8080c0Outbreak|r on the target. The proc chance is halved for already affected units. Applying |cff8080c0Outbreak|r on an already affected target will instantly deal |cffffcc0020|r |cffc9368aAttrition|r damage |c00cd7004(+1,5% of maximum Health)|c00cccc00.\n\n|cffe74d3eUnholy Fury|r does not need to be learned for this effect to function.",
+					"icon": "pasbtnplaguecloud"
 				}
 			]
 		},
@@ -1501,6 +1508,27 @@
 					"hotkey": "E",
 					"tooltip": "Type: |cffd56262Summoning|r\nPlaces a |cffabd473Minigun Sentry|r that lasts for |cffffcc0020|r seconds and deals |c00bdbdb6Pierce|r damage |c00cd7004(+10% of Attack Damage)|r. |cffabd473Minigun Sentries|r attacks have |cff33937f25%|r chance to fire a single |cffe74d3eHoming Missile|r if the ability is learned. This |cffe74d3eHoming Missile|r’s damage is dealt by the |cffabd473Minigun Sentry|r while in |cfff6b687Engineering Specialization|r. Only up to |cffffcc002|r |cffabd473Minigun Sentries|r can be up at a time.\n\nDamage: |cffffcc0015|r\nHealth: |cffffcc00125|r",
 					"icon": "btnminigunsentry"
+				},
+				{
+					"id": "A0C2",
+					"name": "Napalm",
+					"hotkey": null,
+					"tooltip": "The Tinker’s demolitions have different chance to set the target on fire for |cffffcc005|r seconds, causing it to take |cffffcc005|r |cffff8000Physical|r damage |c00cd7004(+25% of Attack Damage)|r each second. Applying |cff9482c9Napalm|r on an already affected enemy, increases the periodic damage by |cffffcc001|r |c00cd7004(+4% of Attack Damage)|r. |cffe74d3eNapalm|r’s damage cannot exceed |cffffcc0075|r times the Tinker’s level before damage modifiers.\n\n- |cffabd473Suicide Goblins|r: |cff33937f50%|r\n- Tinker's Attacks: |cff33937f35%|r\n- |cffe74d3eHoming Missiles|r: |cff33937f20%|r\n- |cffabd473Minigun Sentry|r Attacks: |cff33937f15%|r",
+					"icon": "pasnapalm"
+				},
+				{
+					"id": "A0C1",
+					"name": "Master Engineer",
+					"hotkey": null,
+					"tooltip": "While you control less than |cffffcc0018|r |cffabd473Mechanical Goblins|r, dealing damage from any source has |cff33937f1,5%|r chance to spawn a |cffabd473Mechanical Goblin|r that lasts half as long.",
+					"icon": "pasmasterengineer"
+				},
+				{
+					"id": "A0A5",
+					"name": "Exosuit",
+					"hotkey": "R",
+					"tooltip": "Arms the Tinker with an |cffc79c6eExosuit|r that grants |cffffcc004|r Armor, but reduces the Tinker’s attack range to melee. While in an |cffc79c6eExosuit|r, the Tinker benefits from the following effects:\n\n- |cffe74d3eHoming Missiles|r becomes a |cff0099ffMagical|r Type ability that deals |cff0099ffMagical|r Type damage.\n- Each point of Strength increases the damage of |cffe74d3eIon Grenade|r by |cffffcc000,4%|r.\n- Each point of Intelligence increases the damage of |cffe74d3eIon Grenade|r by |cffffcc000,2%|r.\n- Increase the healing of |cffe74d3eReinforce|r by |cffffcc0012%|r.\n\n|cfff58cbaCooldown: 5.0|r\n|c00999999(Unaffected by CDR)|r",
+					"icon": "btnexosuit"
 				}
 			]
 		},
@@ -2385,6 +2413,27 @@
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r\nBites a targeted enemy, dealing damage |c00cd7004(+150% of Damage)|r. If cast while shapeshifted, also grants the |cff9482c9Berserk|r buff which lasts for |cffffcc005|r seconds and has different effect based on the Feral Druid's current |cffc79c6eShapeshift Form|r. Otherwise, deals |cffffcc0025%|r more damage.\n\n|cffc79c6eBear Form:|r Increases Armor by |cffffcc003|r.\n|cffc79c6eCat Form:|r Increases Attack Damage by |cffffcc0020%|r.\n\nDamage: |cffffcc00100|r",
 					"icon": "btnsavagebite"
+				},
+				{
+					"id": "A0E8",
+					"name": "Ferocity",
+					"hotkey": null,
+					"tooltip": "Generates |cffffcc0012|r |cffeee0aaFerocity|r per second, up to a maximum of |cffffcc00100|r. While above |cffffcc0040|r |cffeee0aaFerocity|r, some abilities can consume it to get enhanced. Haste increases the passive generation rate of |cffeee0aaFerocity|r.\n\n|cffe74d3eSavage Bite:|r Consumes up to |cffffcc0080|r |cffeee0aaFerocity|r to trigger at reduced cooldown of |cffffcc000,1|r seconds per |cffeee0aaFerocity|r spent. Consumes only the necessary amount of |cffeee0aaFerocity|r to reduce the remaining cooldown.\n|cffe74d3eSwipe:|r Consumes up to |cffffcc0080|r |cffeee0aaFerocity|r to deal |cffffcc001%|r more damage per |cffeee0aaFerocity|r spent.",
+					"icon": "pasferocity"
+				},
+				{
+					"id": "A0MQ",
+					"name": "Bear Form",
+					"hotkey": "R",
+					"tooltip": "The Feral Druid turns into a savage grizzly, gaining |cffffcc00180|r health |c00cd7004(+20 per Hero Level)|r. The Feral Druid's attack type will change to |c00ff1717Massive|r and his armor type to |cffffcc00Heavy|r. In addition, while in |cffc79c6eBear Form|r Health Regeneration will be |c0000cc33Healing|r Type, the Feral Druid will gain bonus Health Regeneration |c00cd7004(+20% of Agility)|r and |cffe74d3eStampeding Roar|r and |cffe74d3eSavage Bite|r will |cfff6a002Taunt|r for |cffffcc005|r seconds.\n\n|cfff58cbaCooldown: 5.0|r\n|c00999999(Unaffected by CDR)|r",
+					"icon": "btnbearform"
+				},
+				{
+					"id": "A0MS",
+					"name": "Cat Form",
+					"hotkey": "R",
+					"tooltip": "The Feral Druid turns into a wild cat, reducing his base attack cooldown by |cffffcc000,3|r seconds and gains |cffffcc0010%|r Critical Strike and |cffffcc0035|r Movement Speed.\n\n|cfff58cbaCooldown: 5.0|r\n|c00999999(Unaffected by CDR)|r",
+					"icon": "btncatform"
 				}
 			]
 		},
@@ -3487,6 +3536,13 @@
 					"hotkey": "R",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Casting |cffe74d3eStarfire|r spawns a |cffe74d3eStarfall|r beam at the Druid that lasts half as long as the original. The beam is spawned before |cffe74d3eStarfire|r deals damage.\n\n|cffffcc00Active:|r Creates a beam of moonlight at a targeted location that shoots stars at enemies within |cffffcc00500|r range every |cffffcc000,5|r seconds each dealing |cffffcc0010|r damage |c00cd7004(+30% of Intelligence)|r. Lasts for |cffffcc007|r seconds |c00cd7004(+0,2% of maximum Mana)|c00cccc00.",
 					"icon": "btnstarfalldruid"
+				},
+				{
+					"id": "A095",
+					"name": "Tree of Life Form",
+					"hotkey": "R",
+					"tooltip": "Transforms the Druid into a |cffc79c6eTree of Life|r which grants him |cffffcc005|r Armor and causes |c0000cc33Healing|r Type effects to restore additional |cffffcc005|r health |c00cd7004(+3% of Intelligence)|r. In addition, |cffe74d3eStarfire|r |cff9482c9Stuns|r targets affected by |cff9482c9Wisp Guardian|r for |cffffcc002,5|r seconds.\n\n|cfff58cbaCooldown: 6.0|r\n|c00999999(Unaffected by CDR)|r",
+					"icon": "btntreeoflifeform"
 				}
 			]
 		},
@@ -4169,6 +4225,13 @@
 					"hotkey": "D",
 					"tooltip": "Type: |c0000cc33Healing|r\nConsumes |cffffcc008%|r of the Necromancer's current health, launching pairs of sharp teeth at nearby enemies, each dealing |cffffcc0020|r damage |c00cd7004(+80% of Intelligence) (+5% of maximum Health)|r and restoring |cffffcc004%|r of the Necromancer's maximum health. The Necromancer will also gain |cffffcc008%|r Attack Speed for each enemy hit, up to a maximum of |cffffcc0048%|r and resets upon leaving combat. Damage dealt is registered as a |c00bdbdb6Pierce|r attack.",
 					"icon": "btnteeth"
+				},
+				{
+					"id": "A0FR",
+					"name": "Raise Dead",
+					"hotkey": "D",
+					"tooltip": "Drains |cffffcc002|r mana per second. Upon ticking |cffffcc006|r times, a |cffabd473Skeleton Warrior|r will be summoned at the Necromancer for |cffffcc0011|r seconds. Each level of |cffe74d3eTombstone|r increases the mana drained by |cffffcc001,5|r and the attack damage of |cffabd473Skeletons|r by |cffffcc004|r. Haste causes this ability to tick faster. Any excess ticks gained through other effects carry over for the next rotation.\n\n|cffabd473Skeleton Warriors|r have |cffffcc00100|r health |c00cd7004(+30% of maximum Health)|r, |cffffcc006|r |c00b07d00Normal|r attack damage |c00cd7004(+20% of Attack Damage)|r and |cffffcc001|r Armor |c00cd7004(+20% of Armor)|r.",
+					"icon": "btnraisedeadnecro"
 				}
 			]
 		},
@@ -4401,6 +4464,13 @@
 					"hotkey": "R",
 					"tooltip": "Type: |c00999999N/A|r\nThe Warlock's next attack hurls a destructive bolt of fel energies at the target, dealing |cffffcc0075|r damage |c00cd7004(+150% of Damage)|r as |c004fe41dChaos|r damage. Each point of Critical Strike increases the damage dealt by |cffffcc001%|r. |cffe74d3eBackdraft|r |cffffcc00Fire|r procs triggered by the Warlock reduce the remaining cooldown of |cffe74d3eChaos Bolt|r by |cffffcc000,75|r seconds.",
 					"icon": "btnchaosboltwarlock"
+				},
+				{
+					"id": "A0LI",
+					"name": "Agony",
+					"hotkey": null,
+					"tooltip": "Warlock effects have chance to apply |cff9482c9Agony|r onto the target for |cffffcc0012|r seconds. |cff9482c9Agony|r causes |cffffcc005|r |cff0099ffMagical|r damage |c00cd7004(+10% of Intelligence)|r each second. Has additional effects based on current |cfff6b687Specialization|r.\n\nHaunt periodic damage: |cff33937f20%|r\nHaunt instant damage: |cffffcc00100%|r\nSiphon Life damage: |cff33937f5%|r\nWarlock attacks: |cff33937f5%|r\nSummon attacks: |cff33937f5%|r\n\n|cfff6b687Affliction|r: |cff9482c9Agony|r increases the damage taken from all of your sources by |cffffcc005|r |c00cd7004(+7% of Intelligence)|r.\n\n|cfff6b687Demonology|r: Each |cff9482c9Agony|r tick has |cff33937f20%|r chance to grant one of your |cffabd473Demons|r |cff9482c9Revel in Pain|r, which causes their next attack to deal |cffffcc0050%|r more damage. Will prioritize unaffected |cffabd473Demons|r.",
+					"icon": "pasagony"
 				}
 			]
 		},

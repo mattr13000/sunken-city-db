@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from casc import GameStorage  # noqa: E402
-from classes import build_class, find_hero_branches, icon_paths, plain  # noqa: E402
+from classes import append_specialization_abilities, build_class, find_hero_branches, icon_paths, plain  # noqa: E402
 from mpq import MapArchive  # noqa: E402
 from objects import fill_default_icons, load_objects, parse_strings  # noqa: E402
 from shop import build_glyphs, build_shop, shop_icon_paths  # noqa: E402
@@ -43,6 +43,7 @@ def main():
         sys.exit('No JASS script found in the map (Lua maps are not supported).')
     script = script.decode('latin1')
     branches = list(find_hero_branches(script))
+    append_specialization_abilities(branches, script, objects['abilities'])
     paths = icon_paths(branches, objects) + shop_icon_paths(script, objects['items'])
     icons = write_icons([archive, game], list(dict.fromkeys(paths)), arguments.icons_dir)
     map_name = read_map_name(archive)
