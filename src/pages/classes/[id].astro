@@ -120,12 +120,12 @@ const statLine = [
 						{spec.mastery.map(line => (
 							<div class="mastery">
 								<span class="mastery-label">Mastery</span>
-								<Tooltip text={line} bare />
+								<Tooltip text={line} />
 							</div>
 						))}
 						{spec.effects.length > 0 && (
 							<div class="effects">
-								<Tooltip text={spec.effects.join('\n')} bare />
+								<Tooltip text={spec.effects.join('\n')} />
 							</div>
 						)}
 					</li>
@@ -173,9 +173,5 @@ const statLine = [
 	.effects {
 		font-size: var(--font-size-small);
 		margin-top: var(--space-1);
-	}
-
-	.effects {
-		color: var(--color-text-soft);
 	}
 </style>

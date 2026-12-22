@@ -153,7 +153,7 @@ const items = listShopItems().map((shopItem, position) => ({
 	.clear {
 		background: var(--color-surface);
 		color: var(--color-text);
-		border: 1px solid var(--color-border);
+		border: 1px solid var(--color-border-strong);
 		border-radius: var(--radius);
 		padding: var(--space-1) var(--space-2);
 		font: inherit;
@@ -161,6 +161,13 @@ const items = listShopItems().map((shopItem, position) => ({
 
 	input[type='search'] {
 		width: min(100%, 260px);
+		background: var(--color-surface-deep);
+	}
+
+	select:hover,
+	.clear:hover {
+		background: var(--color-hover);
+		border-color: var(--color-text-muted);
 	}
 
 	.clear {
@@ -209,6 +216,11 @@ const items = listShopItems().map((shopItem, position) => ({
 		opacity: 0;
 	}
 
+	.chip:hover {
+		background: var(--color-hover);
+		border-color: var(--color-text-muted);
+	}
+
 	.chip:has(input:checked) {
 		border-color: var(--color-accent);
 		background: var(--color-hover);
@@ -229,7 +241,9 @@ const items = listShopItems().map((shopItem, position) => ({
 		list-style: none;
 		padding: 0;
 		margin: 0;
-		border-top: 1px solid var(--color-border);
+		border: 1px solid var(--color-border);
+		border-bottom: 0;
+		background: var(--color-surface);
 	}
 
 	.item-list li {
@@ -256,6 +270,16 @@ const items = listShopItems().map((shopItem, position) => ({
 		background: var(--color-hover);
 	}
 
+	summary:hover:not(:focus-visible) {
+		outline: 1px solid var(--color-border-strong);
+		outline-offset: -1px;
+	}
+
+	[open] > summary {
+		border-inline-start: 3px solid var(--color-accent);
+		padding-inline-start: calc(var(--space-2) - 3px);
+	}
+
 	summary > :global(.icon) {
 		grid-area: icon;
 	}
@@ -263,7 +287,7 @@ const items = listShopItems().map((shopItem, position) => ({
 	.item-name {
 		grid-area: name;
 		font-weight: 600;
-		color: color-mix(in srgb, var(--rarity, var(--color-text)) 65%, var(--color-text));
+		color: color-mix(in srgb, var(--rarity, var(--color-text)) 40%, var(--color-text));
 	}
 
 	.kind {

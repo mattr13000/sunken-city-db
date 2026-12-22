@@ -1,24 +1,29 @@
 /* Design tokens: the only file allowed to hold colour literals. */
-/* Dark "game UI" direction: sidebar browser, talent boards and black tooltips like in game. */
+/* Neutral surfaces and gold titles for a classic fan database. */
 /* Tooltips keep a black surface: the map's colour codes are made for the game's black tooltips. */
 
 :root {
 	color-scheme: dark;
-	--color-background: #121417;
-	--color-sidebar: #0d0f12;
-	--color-surface: #1a1d21;
-	--color-surface-deep: #0b0d0f;
-	--color-hover: #1e2227;
-	--color-border: #2a2f35;
-	--color-border-strong: #3b4148;
-	--color-text: #dfe3e8;
-	--color-text-muted: #8a939d;
-	--color-text-soft: #c3c9cf;
+	--color-background: #1f1f1f;
+	--color-sidebar: #161616;
+	--color-surface: #262626;
+	--color-surface-deep: #0e0e0e;
+	--color-row-alternate: #2d2d2d;
+	--color-title-bar: #383838;
+	--color-row-line: #3a3a3a;
+	--color-icon-border: #000000;
+	--color-attribute-strength: #f08573;
+	--color-attribute-agility: #7fd16f;
+	--color-attribute-intelligence: #7db4f7;
+	--color-hover: #353535;
+	--color-border: #484848;
+	--color-border-strong: #6a6a6a;
+	--color-text: #e2e2e2;
+	--color-text-muted: #a6a6a6;
 	--color-text-on-accent: #111111;
-	--color-accent: #ffcc00;
-	--color-accent-glow: #ffcc0066;
-	--color-link: #8ab4f8;
-	--color-focus: #ffcc00;
+	--color-accent: #ffd100;
+	--color-link: #ffd100;
+	--color-focus: #ffd100;
 	--color-tooltip-background: #000000;
 	--color-tooltip-text: #e6e6e6;
 	--color-tooltip-title: #ffcc00;
@@ -27,12 +32,12 @@
 	--color-icon-fallback-text: #99aaaa;
 	--color-gold: #ffd75e;
 
-	--font-body: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+	--font-body: Verdana, Tahoma, Geneva, sans-serif;
 	--font-size-tiny: 0.75rem;
 	--font-size-small: 0.8125rem;
-	--font-size-body: 0.875rem;
+	--font-size-body: 0.8125rem;
 	--font-size-title: 1.625rem;
-	--font-size-section: 0.9375rem;
+	--font-size-section: 1rem;
 
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
@@ -41,9 +46,9 @@
 	--space-6: 1.5rem;
 	--space-8: 2rem;
 
-	--radius-small: 4px;
-	--radius: 6px;
-	--radius-large: 10px;
+	--radius-small: 0;
+	--radius: 0;
+	--radius-large: 0;
 	--sidebar-width: 240px;
 	--content-width: 1100px;
 	--board-icon: 64px;

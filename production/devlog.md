@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-21 (Colours and depth across the site)
+
+- What: Add square, bordered panels, alternating rows, gold title bars and visible control states across the database.
+- Why: Make dense game data easier to scan in the classic fan database style selected for the site.
+- Next: Review the desktop and phone screenshots with the user.
+
 ## SCDB-11 (Name Warcraft III in titles, descriptions and page text)
 
 - What: Give every page distinct search metadata and identify Sunken City as a Warcraft III custom map on the home page and in the footer.
