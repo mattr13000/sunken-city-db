@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-25 (No outdated entry count)
+
+- What: Empty the announced entry count when Back, Forward or a link changes the filters.
+- Why: Screen reader users could still read the count of the previous table.
+- Next: Reuse the table and filters on the glyph page (SCDB-27).
+
 ## SCDB-25 (Fix hero table filter review findings)
 
 - What: Keep filtered results below the sticky bar, restore filters on browser navigation, fit whole labels on phones, and improve unavailable talent contrast, result announcements and Reset focus.

@@ -8,6 +8,7 @@ export function enhanceReferenceFilters(form) {
 	const groups = radioOptions(radios);
 	const sections = readSections(table);
 	const reset = form.querySelector('button[type="reset"]');
+	const announcement = root.querySelector('[data-reference-announcement]');
 
 	function apply() {
 		const filters = Object.fromEntries(new FormData(form));
@@ -16,6 +17,8 @@ export function enhanceReferenceFilters(form) {
 		table.hidden = count === 0;
 		root.querySelector('[data-reference-status]').textContent = count ? '' : 'Nothing matches these filters.';
 		reset.disabled = !Object.values(filters).some(Boolean);
+		// Only a change made by the user is announced: never keep an outdated count.
+		announcement.textContent = '';
 		return { filters, count };
 	}
 
@@ -29,8 +32,7 @@ export function enhanceReferenceFilters(form) {
 		const top = stickyScrollTarget(form, root);
 		const { filters, count } = apply();
 		updateAddress(filters, rowHidden(hashRow(table)));
-		root.querySelector('[data-reference-announcement]').textContent =
-			count === 1 ? '1 entry shown.' : count + ' entries shown.';
+		announcement.textContent = count === 1 ? '1 entry shown.' : count + ' entries shown.';
 		if (top !== null) {
 			window.scrollTo(0, top);
 		}
