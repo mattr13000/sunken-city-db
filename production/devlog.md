@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-23 (Group abilities by specialization)
+
+- What: Derive common and specialization abilities, replacement notes, and talent requirements from each hero's records.
+- Why: The hero page can show each specialization's abilities with its Mastery and flag talents that need a missing ability.
+- Next: Render the groups in SCDB-24 and use them for filtering in SCDB-25.
+
 ## SCDB-26 (Extract the missing hero abilities)
 
 - What: Extract ten abilities named in specialization replacement effects and include them on hero pages and in search.
