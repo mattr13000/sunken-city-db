@@ -1,30 +1,31 @@
-# Release sheet
+﻿# Release sheet
 
-The project-specific half of the web-release procedure. Fill in every "not set" line with the user before the first release. web-release reads this file at each step.
+Use the web-release procedure on dev. Update main by fast-forward only after release checks pass.
 
 ## Version
 
-- Version source: not set (for example `package.json`, or the Git tag alone)
-- Bump command: not set (for example `npm version X.Y.Z --no-git-tag-version`)
-- Version check after the build: not set (for example the version shown in the footer, or a `/version` route)
+- Version source: package.json and package-lock.json.
+- Bump command: `npm version X.Y.Z --no-git-tag-version`.
+- Version check after the build: `node tools/check-pages.mjs` compares dist/version.txt with package.json.
 
 ## Changelog
 
-- File: not set (for example `CHANGELOG.md`, or one file per version under `src/changelog/`)
-- Audience: not set (for example users of the app, or other developers)
+- File: CHANGELOG.md at the repository root, created with the first approved entry.
+- Audience: Sunken City players.
 - Format: one `## X.Y.Z — YYYY-MM-DD` heading per release, newest first, one short line per change the audience notices.
 
 ## Checks before a release
 
-- Commands: not set (for example `node .harness/run.mjs check lint test build`)
+- Run `node .harness/run.mjs check lint test build` then `node tools/check-pages.mjs`.
+- Run `npm run preview` and check /sunken-city-db/, a class portrait and shop filters.
 
 ## Delivery
 
-- Channel: not set (for example a host that deploys on each push to `main`, a package registry, or none)
-- What a release interrupts: not set (for example open sessions, background jobs)
-- How to check the delivered version: not set
+- Channel: GitHub Pages with GitHub Actions as the source. Push dev, main and the annotated release tag after approval. Only main deploys.
+- What a release interrupts: no server sessions. An open page may need a refresh if asset names change.
+- Check the successful deployment SHA against the tag. Verify https://mattr13000.github.io/sunken-city-db/version.txt matches the release and repeat the preview checks on the live site.
 
 ## Rollback
 
-- Fastest rollback and who does it: not set (for example redeploy the previous build from the host dashboard, done by the user)
-- In Git: ship the fix as a new patch release through the same procedure. Never move or delete a pushed tag.
+- The maintainer can re-run all jobs of the previous successful main workflow in GitHub Actions while the run is eligible. Confirm the restored version and check the site.
+- If unavailable, ship a corrective patch through the same release procedure. Never move or delete a pushed tag.

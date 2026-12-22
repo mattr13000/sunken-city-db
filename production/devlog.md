@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-10 (Prepare GitHub Pages deployment)
+
+- What: Build under the repository path and check links, assets and version before publishing from main.
+- Why: Keep navigation and hero media working under the GitHub Pages project URL.
+- Next: Verify the first deployment on GitHub Pages.
+
 ## SCDB-9 (Batch render approved hero previews)
 
 - What: Render embedded heroes offline and show a loop only when the matching still exists. Label the Exosuit and Ice Shaman variants.
