@@ -1,0 +1,104 @@
+---
+// Render the radio groups and text search for one reference table.
+import { tooltipToHtml } from '../lib/tooltip.js';
+
+interface Props {
+	groups: {
+		name: string;
+		label: string;
+		options: { value: string; label: string; roles?: string; position?: number }[];
+	}[];
+}
+
+const { groups } = Astro.props;
+---
+
+<form class="reference-filters" data-reference-filters aria-label="Filter table">
+	{groups.map(group => (
+		<fieldset>
+			<legend>{group.label}</legend>
+			{group.options.map(option => (
+				<label>
+					<input type="radio" name={group.name} value={option.value} checked={!option.value} data-position={option.position} />
+					<span>{option.label}{option.roles && <small>{' '}<Fragment set:html={tooltipToHtml(option.roles)} /></small>}</span>
+				</label>
+			))}
+		</fieldset>
+	))}
+	<label class="text">Text <input type="search" name="q" placeholder="Search name or effect" /></label>
+	<button type="reset" disabled>Reset</button>
+</form>
+<span class="visually-hidden" data-reference-announcement role="status"></span>
+
+<script>
+	import { enhanceReferenceFilters } from '../scripts/reference-filters.js';
+
+	for (const form of document.querySelectorAll('form[data-reference-filters]')) {
+		enhanceReferenceFilters(form);
+	}
+</script>
+
+<style>
+	:global(html.js:has([data-reference-filters])) { scrollbar-gutter: stable; }
+	.reference-filters {
+		display: none;
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 22px;
+		padding: 7px var(--space-2);
+		border: 1px solid var(--color-border);
+		border-bottom: 0;
+		background: var(--color-surface);
+		font-size: var(--font-size-small);
+	}
+	:global(.js) .reference-filters { display: flex; }
+	fieldset { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; margin: 0; padding: 0; border: 0; }
+	legend { float: left; padding: 0; margin-right: var(--space-2); color: var(--color-text-muted); }
+	fieldset label { position: relative; margin-left: -1px; cursor: pointer; }
+	fieldset input { position: absolute; opacity: 0; }
+	fieldset label > span, .text input, button {
+		display: block;
+		border: 1px solid var(--color-border-strong);
+		background: var(--color-surface-deep);
+		color: var(--color-text);
+		font: inherit;
+		padding: var(--space-1) var(--space-2);
+	}
+	fieldset small { margin-left: var(--space-1); }
+	fieldset label:hover > span { background: var(--color-hover); }
+	fieldset input:checked + span {
+		position: relative;
+		z-index: 1;
+		border-color: var(--color-accent);
+		background: var(--color-reference-black);
+		color: var(--color-accent);
+	}
+	fieldset input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 1px; z-index: 2; }
+	.text { color: var(--color-text-muted); flex: 1 1 200px; display: flex; align-items: center; gap: var(--space-2); }
+	.text input { flex: 1; min-width: 0; max-width: 260px; }
+	button { cursor: pointer; }
+	button:disabled { opacity: .5; cursor: default; }
+	@media (min-width: 721px) {
+		/* Keep the sticky bar in place when filtering from deep in a long table. */
+		:global(.js [data-filtered-reference]) { min-block-size: 100vh; overflow-anchor: none; }
+	}
+	@media (max-width: 1000px) {
+		fieldset { width: 100%; row-gap: var(--space-1); }
+		fieldset label { flex: 1 0 max-content; }
+		fieldset label > span { padding: 7px var(--space-1); text-align: center; white-space: nowrap; }
+		fieldset small, legend {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.text input { max-width: none; }
+	}
+	@media (max-width: 720px) {
+		.reference-filters { position: static; }
+	}
+</style>
