@@ -1,0 +1,31 @@
+---
+// Every glyph on one page, one board per type. The sidebar links to a glyph with its id as the URL hash.
+import Board from '../../components/Board.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { groupGlyphsByType, listGlyphs } from '../../lib/shop.js';
+
+const GLYPH_COLUMNS = 4;
+const groups = groupGlyphsByType().map(group => ({
+	type: group.type,
+	entries: group.glyphs.map(glyph => ({
+		key: glyph.id,
+		name: glyph.name,
+		icon: glyph.icon,
+		tooltip: glyph.tooltip,
+		note: `${group.type} glyph`,
+	})),
+}));
+---
+
+<BaseLayout title="Glyphs" description={`The ${listGlyphs().length} glyphs of Sunken City by type, with their in-game effects.`}>
+	<h1>Glyphs</h1>
+	<p class="muted">{listGlyphs().length} glyphs in four types. Click an icon to read its effect.</p>
+	{
+		groups.map(group => (
+			<section>
+				<h2>{group.type}</h2>
+				<Board entries={group.entries} columns={GLYPH_COLUMNS} />
+			</section>
+		))
+	}
+</BaseLayout>

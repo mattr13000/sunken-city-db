@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-5 (Glyph pages)
+
+- What: /glyphs/ shows the 32 glyphs on one board per type with the detail panel; sidebar glyphs link to their detail.
+- Why: glyphs are one of the three browse sections of the validated mockup.
+- Next: user review.
+
 ## SCDB-1 (Art direction for the site)
 
 - What: the validated mockup is in the site: dark game-UI tokens, foldable sidebar (Classes, Glyphs, Items), talent and ability boards with a detail panel, Page 1/2 and Talents/Abilities tabs, specializations with Mastery always visible, "Browse" menu on phones.
