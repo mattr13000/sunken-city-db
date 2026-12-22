@@ -1,6 +1,7 @@
 ---
 // One page per class: stats, talents (two shop pages) and abilities on icon boards, then every specialization
 // with its Mastery effect, always visible.
+import { classAccentStyle } from '../../lib/contrast.js';
 import { existsSync, readdirSync } from 'node:fs';
 import { hasPortrait } from '../../lib/portraits.js';
 import Board from '../../components/Board.astro';
@@ -54,7 +55,7 @@ const statLine = [
 ---
 
 <BaseLayout {...classSeo(heroClass)}>
-	<div style={`--accent:${heroClass.color}`}>
+	<div style={classAccentStyle(heroClass.color)}>
 		{showPortrait && <HeroPortrait id={heroClass.id} hero={heroClass.hero} />}
 		<div class="page-head">
 			<Icon name={heroClass.icon} size={HEADER_ICON} label={heroClass.name} />
