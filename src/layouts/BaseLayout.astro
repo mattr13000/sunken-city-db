@@ -10,9 +10,10 @@ interface Props {
 	title: string;
 	description: string;
 	breadcrumbName?: string;
+	wide?: boolean;
 }
 
-const { title, description, breadcrumbName } = Astro.props;
+const { title, description, breadcrumbName, wide } = Astro.props;
 if (!title?.trim() || !description?.trim()) {
 	throw new Error('Every page requires a title and description.');
 }
@@ -41,7 +42,7 @@ const breadcrumbs = breadcrumbJson(home, canonical, breadcrumbName);
 		</div>
 		<div class="app">
 			<Sidebar />
-			<div class="content">
+			<div class:list={["content", { wide }]}>
 				<main>
 					<slot />
 				</main>
@@ -51,10 +52,10 @@ const breadcrumbs = breadcrumbJson(home, canonical, breadcrumbName);
 			</div>
 		</div>
 		<script>
-			import { enhanceBoards, enhanceMenu, enhanceTabs } from '../scripts/enhance.js';
+			import { enhanceBoards, enhanceMenu } from '../scripts/enhance.js';
 
 			enhanceMenu(document);
-			enhanceTabs(document);
+
 			enhanceBoards(document);
 		</script>
 	</body>
@@ -69,8 +70,12 @@ const breadcrumbs = breadcrumbJson(home, canonical, breadcrumbName);
 
 	.content {
 		padding: var(--space-6) clamp(var(--space-4), 3vw, var(--space-8));
+		width: 100%;
+		margin-inline: auto;
 		max-width: var(--content-width);
 	}
+
+	.content.wide { max-width: var(--content-width-wide); }
 
 	.site-footer {
 		margin-top: var(--space-8);

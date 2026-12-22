@@ -1,17 +1,18 @@
 ---
-// One page per class: stats, talents (two shop pages) and abilities on icon boards, then every specialization
-// with its Mastery effect, always visible.
+// Show a hero's stats and every ability, specialization and talent in reading order.
 import { classAccentStyle } from '../../lib/contrast.js';
 import { existsSync, readdirSync } from 'node:fs';
 import { hasPortrait } from '../../lib/portraits.js';
-import Board from '../../components/Board.astro';
 import HeroPortrait from '../../components/HeroPortrait.astro';
 import Icon from '../../components/Icon.astro';
-import Tooltip from '../../components/Tooltip.astro';
+import ReferenceTable from '../../components/ReferenceTable.astro';
+import { tooltipToHtml } from '../../lib/tooltip.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { listClasses, talentsOnPage } from '../../lib/classes.js';
+import { listClasses } from '../../lib/classes.js';
+import { descriptionParts, tooltipParts } from '../../lib/hero-text.js';
 import { specializationAnchor } from '../../lib/search.js';
 import { classSeo } from '../../lib/seo.js';
+import { groupAbilities, talentRequirements } from '../../lib/specializations.js';
 
 export function getStaticPaths() {
 	const directory = 'public/portraits';
@@ -22,158 +23,99 @@ export function getStaticPaths() {
 	}));
 }
 
-const HEADER_ICON = 48;
-const ABILITY_COLUMNS = 4;
 const { heroClass, showPortrait } = Astro.props;
 const { stats } = heroClass;
-const talentPages = [1, 2].map(pageNumber => ({
-	pageNumber,
-	entries: talentsOnPage(heroClass, pageNumber).map(talent => ({
-		key: `talent-${talent.id}`,
-		name: talent.name,
-		icon: talent.icon,
-		tooltip: talent.tooltip,
-		note: `Talent · page ${pageNumber}`,
+const description = descriptionParts(heroClass.description, heroClass.specializations.map(spec => spec.name));
+const { common, specializations } = groupAbilities(heroClass);
+const talents = talentRequirements(heroClass);
+
+function entryRow(entry, section) {
+	const { type, values, paragraphs } = tooltipParts(entry.tooltip);
+	return { id: section + '-' + entry.id, name: entry.name, icon: entry.icon, type, values, effect: paragraphs };
+}
+
+function abilityRow({ ability, positions, replaces, missingFrom }, commonList = false) {
+	const note = replaces ? 'Replaces ' + replaces : commonList && missingFrom.length ? 'Not in ' + missingFrom.join(', ') : undefined;
+	return { ...entryRow(ability, 'ability'), key: ability.hotkey, owners: positions, note };
+}
+
+const sections = [
+	{ section: 'abilities', title: 'Abilities', rows: common.map(entry => abilityRow(entry, true)) },
+	...specializations.map(({ name, position, effects, abilities }) => ({
+		id: specializationAnchor(position),
+		section: 'specs',
+		title: name,
+		...description.specializations[name],
+		owners: [position],
+		rows: [
+			{ name: 'Mastery', effect: heroClass.specializations[position].mastery, label: true },
+			...effects.map(effect => ({ name: 'Effect', effect: [effect], label: true })),
+			...abilities.map(entry => abilityRow(entry)),
+		],
 	})),
-}));
-const abilities = heroClass.abilities.map(ability => ({
-	key: `ability-${ability.id}`,
-	name: ability.name,
-	icon: ability.icon,
-	hotkey: ability.hotkey,
-	tooltip: ability.tooltip,
-}));
+	...[1, 2].map(page => ({
+		section: 'talents',
+		title: 'Talents',
+		description: 'Page ' + page,
+		rows: talents.filter(({ talent }) => talent.page === page).map(({ talent, needsAny, unusableIn }) => ({
+			...entryRow(talent, 'talent'),
+			unusableIn,
+			needs: unusableIn.length ? 'Needs ' + needsAny.join(' or ') : undefined,
+		})),
+	})),
+];
+
 const statLine = [
-	['Str', stats.strength, stats.strengthPerLevel],
-	['Agi', stats.agility, stats.agilityPerLevel],
-	['Int', stats.intelligence, stats.intelligencePerLevel],
-	['HP', stats.health],
+	['Strength', stats.strength, stats.strengthPerLevel],
+	['Agility', stats.agility, stats.agilityPerLevel],
+	['Intelligence', stats.intelligence, stats.intelligencePerLevel],
+	['Health', stats.health],
 	['Mana', stats.mana],
-	['Armor', stats.armor],
+	['Armor', stats.armor, undefined, description.armorType],
+	['Attack', stats.attackCooldown && stats.attackCooldown + 's', undefined, description.attackType],
 	['Range', stats.range],
-	['Attack', stats.attackCooldown && `${stats.attackCooldown}s`],
 ];
 ---
 
-<BaseLayout {...classSeo(heroClass)}>
+<BaseLayout {...classSeo(heroClass)} wide>
 	<div style={classAccentStyle(heroClass.color)}>
-		{showPortrait && <HeroPortrait id={heroClass.id} hero={heroClass.hero} />}
-		<div class="page-head">
-			<Icon name={heroClass.icon} size={HEADER_ICON} label={heroClass.name} />
-			<div>
-				<h1>{heroClass.name}</h1>
-				<div class="muted">{heroClass.hero} · {heroClass.attribute}</div>
-			</div>
-		</div>
-		<p class="stats">
-			{
-				statLine.map(([label, value, perLevel]) => (
-					<span>
-						{label} <b>{value ?? '–'}</b>
-						{perLevel !== undefined && ` +${perLevel}`}
-					</span>
-				))
-			}
-		</p>
-
-		<div class="tablist" role="tablist" aria-label="Talents and abilities">
-			<button type="button" class="tab" role="tab" aria-controls="talents" aria-selected="true">Talents</button>
-			<button type="button" class="tab" role="tab" aria-controls="abilities" aria-selected="false">Abilities</button>
-		</div>
-
-		<section id="talents" class="is-active" data-tab-panel>
-			<h2 class="tab-heading">Talents</h2>
-			<div class="tablist small" role="tablist" aria-label="Talent shop page">
-				{
-					talentPages.map(({ pageNumber }) => (
-						<button
-							type="button"
-							class="tab"
-							role="tab"
-							aria-controls={`talent-page-${pageNumber}`}
-							aria-selected={String(pageNumber === 1)}
-						>
-							Page {pageNumber}
-						</button>
-					))
-				}
-			</div>
-			{
-				talentPages.map(({ pageNumber, entries }) => (
-					<div id={`talent-page-${pageNumber}`} class:list={{ 'is-active': pageNumber === 1 }} data-tab-panel>
-						<h3 class="tab-heading muted">Page {pageNumber}</h3>
-						<Board entries={entries} />
+		<header class="hero-header">
+			{showPortrait && <HeroPortrait id={heroClass.id} hero={heroClass.hero} />}
+			<div class="hero-summary">
+				<div class="page-head">
+					<Icon name={heroClass.icon} size={48} />
+					<div>
+						<h1>{heroClass.name}</h1>
+						<div class="muted">{heroClass.hero} · {heroClass.attribute}</div>
 					</div>
-				))
-			}
-		</section>
-
-		<section id="abilities" data-tab-panel>
-			<h2 class="tab-heading">Abilities</h2>
-			<Board entries={abilities} columns={ABILITY_COLUMNS} />
-		</section>
-
-		<h2>Specializations &amp; Mastery</h2>
-		<ul class="cards">
-			{
-				heroClass.specializations.map((spec, position) => (
-					<li class="card" id={specializationAnchor(position)}>
-						<h3>{spec.name}</h3>
-						{spec.mastery.map(line => (
-							<div class="mastery">
-								<span class="mastery-label">Mastery</span>
-								<Tooltip text={line} />
-							</div>
-						))}
-						{spec.effects.length > 0 && (
-							<div class="effects">
-								<Tooltip text={spec.effects.join('\n')} />
-							</div>
-						)}
-					</li>
-				))
-			}
-		</ul>
-
-		{
-			heroClass.description && (
-				<>
-					<h2>About the hero</h2>
-					<Tooltip text={heroClass.description} />
-				</>
-			)
-		}
+				</div>
+				<dl class="stats">
+					{statLine.map(([label, value, perLevel, note]) => (
+						<div class:list={{ primary: label === heroClass.attribute }}>
+							<dt>{label}</dt>
+							<dd><b>{value ?? '–'}</b>{perLevel !== undefined && ' +' + perLevel}{note && ' ' + note}</dd>
+						</div>
+					))}
+				</dl>
+				{description.offBuilds.length > 0 && (
+					<p class="off-builds"><b>Off-builds</b>
+						{description.offBuilds.map(text => <span><Fragment set:html={tooltipToHtml(text)} /></span>)}
+					</p>
+				)}
+				{description.extra.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
+			</div>
+		</header>
+		<ReferenceTable label={heroClass.name + ' abilities, specializations and talents'} sections={sections} details />
 	</div>
 </BaseLayout>
 
 <style>
-	h2, .tablist {
-		clear: right;
-	}
-
-	@media (min-width: 1200px) {
-		.tablist, .tab-heading {
-			clear: none;
-		}
-	}
-
-	.stats {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-4);
-		color: var(--color-text-muted);
-		font-size: var(--font-size-small);
-		margin: var(--space-2) 0 var(--space-1);
-	}
-
-	.stats b {
-		color: var(--color-text);
-		font-weight: 600;
-	}
-
-	.mastery,
-	.effects {
-		font-size: var(--font-size-small);
-		margin-top: var(--space-1);
-	}
+	.hero-header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
+	.hero-summary { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }
+	.hero-summary :is(.page-head, p, dl, dd) { margin: 0; }
+	.stats { display: flex; flex-wrap: wrap; gap: 2px var(--space-4); color: var(--color-text-muted); }
+	.stats div { display: flex; gap: var(--space-1); }
+	.stats b { color: var(--color-text); }
+	.stats .primary :is(dt, b), .off-builds b { color: var(--color-accent); }
+	.off-builds { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 </style>

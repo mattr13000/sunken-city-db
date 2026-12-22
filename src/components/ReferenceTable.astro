@@ -1,0 +1,131 @@
+---
+// Render grouped reference entries with optional hero-specific columns.
+import Icon from './Icon.astro';
+import { tooltipToHtml } from '../lib/tooltip.js';
+
+interface Row {
+	id?: string;
+	name: string;
+	icon?: string;
+	note?: string;
+	key?: string;
+	type?: string;
+	effect: string[];
+	values?: string[];
+	owners?: number[];
+	unusableIn?: number[];
+	needs?: string;
+	label?: boolean;
+}
+
+interface Props {
+	label: string;
+	details?: boolean;
+	sections: {
+		id?: string;
+		section: string;
+		title: string;
+		roles?: string;
+		description?: string;
+		owners?: number[];
+		rows: Row[];
+	}[];
+}
+
+const { label, sections, details = false } = Astro.props;
+---
+
+<table aria-label={label} class:list={['reference-table', { "has-details": details }]}>
+	<thead>
+		<tr>
+			<th scope="col" aria-label="Icon"></th>
+			<th scope="col">Name</th>
+			{details && <th scope="col">Key</th>}
+			{details && <th scope="col">Type</th>}
+			<th scope="col">Effect</th>
+			{details && <th scope="col">Values</th>}
+		</tr>
+	</thead>
+	{sections.map(section => (
+		<tbody data-section={section.section} data-in={section.owners?.join(' ')}>
+			<tr class="group" id={section.id} data-section={section.section} data-in={section.owners?.join(' ')}>
+				<th scope="rowgroup" colspan={details ? 6 : 3}>
+					{section.title}
+					{section.roles && <span class="roles"><Fragment set:html={tooltipToHtml(section.roles)} /></span>}
+					{section.description && <span class="description"><Fragment set:html={tooltipToHtml(section.description)} /></span>}
+				</th>
+			</tr>
+			{section.rows.map(row => (
+				<tr id={row.id} class:list={{ label: row.label }} data-section={section.section}
+					data-in={(row.owners ?? section.owners)?.join(' ')}
+					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
+					<td class="entry-icon">{row.icon && <Icon name={row.icon} size={28} />}</td>
+					<th scope="row" class="name">{row.name}{row.note && <small>{row.note}</small>}</th>
+					{details && <td class="key">{row.key}</td>}
+					{details && <td class="type">{row.type && <Fragment set:html={tooltipToHtml(row.type)} />}</td>}
+					<td class="effect" colspan={details && row.label ? 2 : undefined}>
+						{row.effect.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
+					</td>
+					{details && !row.label && <td class="values">{row.values?.map(text => <div><Fragment set:html={tooltipToHtml(text)} /></div>)}</td>}
+				</tr>
+			))}
+		</tbody>
+	))}
+</table>
+
+<style>
+	.reference-table {
+		table-layout: fixed;
+		font-size: var(--font-size-small);
+		overflow-wrap: anywhere;
+	}
+
+	th, td { padding: 5px var(--space-2); }
+	thead { background: var(--color-surface-deep); color: var(--color-text-muted); }
+	thead th { font-weight: 400; }
+	thead th:first-child { width: 46px; }
+	thead th:nth-child(2) { width: 170px; }
+	.has-details thead th:nth-child(3) { width: 40px; }
+	.has-details thead th:nth-child(4) { width: 120px; }
+	.has-details thead th:last-child { width: 180px; }
+	tbody tr[data-section] { background: var(--color-reference-black); }
+	tbody tr:nth-child(odd of :not([hidden])) { background: var(--color-reference-stripe); }
+	tbody tr:not(.group):hover { background: var(--color-reference-hover); }
+	.group th {
+		background: var(--color-title-bar);
+		color: var(--color-accent);
+		font-size: var(--font-size-body);
+	}
+	.roles, .description { margin-inline-start: var(--space-2); font-size: var(--font-size-small); font-weight: 400; }
+	.description { color: var(--color-text-muted); font-style: italic; }
+	.name { color: var(--color-tooltip-title); }
+	.name small, .label .name { color: var(--color-mastery-label); }
+	.name small { display: block; font-weight: 400; }
+	.key { text-align: center; }
+	.effect p { margin: 0; }
+	.effect p + p { margin-top: var(--space-1); }
+	tr[id] { scroll-margin-block-start: var(--space-1); }
+	tr:target > :is(th, td) { background: var(--color-hover); }
+	tr:target > :first-child { box-shadow: inset 3px 0 var(--color-accent); }
+
+	@media (max-width: 1000px) {
+		table, tbody { display: block; }
+		thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+		tbody tr {
+			display: grid;
+			grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, auto);
+			border-bottom: 1px solid var(--color-row-line);
+		}
+		tbody tr[hidden] { display: none; }
+		th, td { border: 0; }
+		tbody tr.group, .group th { display: block; }
+		.entry-icon { grid-area: 1 / 1 / span 3; }
+		.name { grid-column: 2; }
+		.key, .type { grid-row: 1; }
+		.key { grid-column: 3; }
+		.type { grid-column: 4; max-width: 12ch; }
+		td:empty { display: none; }
+		.effect, .values { grid-column: 2 / -1; }
+		.label .name, .label .effect { grid-column: 1 / -1; }
+	}
+</style>

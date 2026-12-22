@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-24 (Rebuild the hero page as one table)
+
+- What: Show abilities, specializations, and both talent pages in a responsive table below the framed hero portrait and stats.
+- Why: Players can read effects and follow search links directly to the relevant row.
+- Next: Add hero table filters in SCDB-25.
+
 ## SCDB-23 (Corrections after the review)
 
 - What: Keep Lava Spawn and Blazing Strikes available to every specialization, and test the owners of every swapped ability.

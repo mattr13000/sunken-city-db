@@ -31,6 +31,11 @@
 	--color-icon-fallback: #000000;
 	--color-icon-fallback-text: #99aaaa;
 	--color-gold: #ffd75e;
+	--color-frame-gold: #a8842c;
+	--color-frame-inner: #6b5420;
+	--color-reference-black: #000000;
+	--color-reference-stripe: #121212;
+	--color-reference-hover: #1c1c1c;
 
 	--font-body: Verdana, Tahoma, Geneva, sans-serif;
 	--font-size-tiny: 0.75rem;
@@ -51,5 +56,6 @@
 	--radius-large: 0;
 	--sidebar-width: 240px;
 	--content-width: 1100px;
+	--content-width-wide: 1500px;
 	--board-icon: 64px;
 }

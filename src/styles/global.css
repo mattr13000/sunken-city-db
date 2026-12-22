@@ -1,5 +1,5 @@
 /* Base layout and shared element styles. Values come from tokens.css. */
-/* html.js is set before first paint when scripts run: tabs and boards then show one panel at a time. */
+/* html.js is set before first paint when scripts run: boards then show one detail at a time. */
 
 *,
 *::before,
@@ -80,63 +80,6 @@ h2 {
 .page-head h1 {
 	margin: 0;
 	color: var(--accent-text, var(--color-accent));
-}
-
-/* Tabs, also used as the talent page switcher. */
-.tablist {
-	display: none;
-	flex-wrap: wrap;
-	gap: var(--space-2);
-	margin: var(--space-4) 0 var(--space-3);
-}
-
-.js .tablist {
-	display: flex;
-}
-
-.tab {
-	padding: var(--space-1) var(--space-4);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius);
-	background: var(--color-surface);
-	cursor: pointer;
-}
-
-.tab[aria-selected='true'] {
-	background: var(--color-accent);
-	color: var(--color-text-on-accent);
-	font-weight: 700;
-}
-
-.tablist.small .tab {
-	padding: 0 var(--space-3);
-	background: none;
-	color: var(--color-text-muted);
-	border-radius: var(--radius-small);
-}
-
-.tablist.small .tab[aria-selected='true'] {
-	background: var(--color-title-bar);
-	border-color: var(--color-accent);
-	color: var(--color-accent);
-	font-weight: 400;
-}
-
-.tab:not([aria-selected='true']):hover {
-	background: var(--color-hover);
-}
-
-/* Keeps the title bar beside a floated portrait. */
-.tab-heading {
-	display: flow-root;
-}
-
-.js .tab-heading {
-	display: none;
-}
-
-.js [data-tab-panel]:not(.is-active) {
-	display: none;
 }
 
 /* Icon board with its detail panel. */
@@ -253,13 +196,6 @@ kbd {
 	margin: 0 0 var(--space-1);
 }
 
-.mastery-label {
-	display: block;
-	color: var(--color-mastery-label);
-	font-size: var(--font-size-small);
-	font-weight: 700;
-}
-
 .class-dot {
 	display: inline-block;
 	width: 0.7em;
@@ -338,10 +274,6 @@ input:is([type='checkbox'], [type='radio']) {
 }
 
 /* Entry opened by a link, such as a specialization found by the search. */
-.card:target {
-	border-color: var(--color-accent);
-}
-
 .database-search {
 	min-width: 0;
 }

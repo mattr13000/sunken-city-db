@@ -75,3 +75,20 @@ for (const entry of search) {
 	if (entry.icon) assert(files.has(entry.icon), `Missing search icon: ${entry.icon}`);
 }
 console.log(`Checked all ${search.length} search destinations and icons.`);
+
+const { classes } = JSON.parse(readFileSync('src/data/classes.json', 'utf8'));
+for (const hero of classes) {
+	const html = readFileSync('dist/classes/' + hero.id + '/index.html', 'utf8');
+	const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)];
+	assert.equal(tables.length, 1, hero.id + ': expected one table');
+	const rows = findAll(tables[0][1], /<tr\b[^>]*\sid="([^"]+)"/g);
+	const expected = [
+		...hero.abilities.map(ability => 'ability-' + ability.id),
+		...hero.talents.map(talent => 'talent-' + talent.id),
+		...hero.specializations.map((_, position) => 'specialization-' + (position + 1)),
+	];
+	assert.deepEqual(rows.sort(), expected.sort(), hero.id + ': wrong table anchors');
+	const groups = findAll(tables[0][1], /<tbody\b[^>]*\sdata-section="([^"]+)"/g);
+	assert.deepEqual(groups, ['abilities', ...hero.specializations.map(() => 'specs'), 'talents', 'talents']);
+}
+console.log('Checked table groups and row anchors for all ' + classes.length + ' heroes.');

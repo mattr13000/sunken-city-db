@@ -1,5 +1,4 @@
-// Progressive enhancement shared by every page. Without scripts every panel stays visible; html.js (set in the head)
-// lets the CSS show one tab panel and one board detail at a time, and these handlers switch them.
+// Enhance the site menu and icon boards. Without scripts every board detail stays visible.
 
 function activate(elements, chosen, attribute) {
 	for (const element of elements) {
@@ -22,33 +21,6 @@ export function enhanceMenu(root) {
 	});
 }
 
-export function enhanceTabs(root) {
-	for (const tablist of root.querySelectorAll('[role="tablist"]')) {
-		const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-		tablist.addEventListener('click', event => {
-			const tab = event.target.closest('[role="tab"]');
-			if (tab) {
-				activate(tabs, tab, 'aria-selected');
-			}
-		});
-	}
-}
-
-// Opens the tab panels holding an element, so a board detail reached by a link is visible.
-function revealTabsAround(element) {
-	for (
-		let panel = element.closest('[data-tab-panel]');
-		panel;
-		panel = panel.parentElement.closest('[data-tab-panel]')
-	) {
-		const tab = document.querySelector(`[role="tab"][aria-controls="${panel.id}"]`);
-		const tabs = tab ? [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')] : [];
-		if (tab) {
-			activate(tabs, tab, 'aria-selected');
-		}
-	}
-}
-
 function pickFromHash(root) {
 	const id = decodeURIComponent(window.location.hash.slice(1));
 	const button = id && root.querySelector(`[data-board] [aria-controls="${CSS.escape(id)}"]`);
@@ -56,7 +28,7 @@ function pickFromHash(root) {
 		return;
 	}
 	activate([...button.closest('[data-board]').querySelectorAll('[aria-controls]')], button, 'aria-pressed');
-	revealTabsAround(button);
+
 	button.closest('[data-board]').scrollIntoView({ block: 'nearest' });
 }
 
