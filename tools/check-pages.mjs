@@ -12,6 +12,14 @@ assert(files.has('index.html'), 'Missing home page');
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(readFileSync('dist/version.txt', 'utf8').trim(), version, 'Unexpected site version');
 
+// Google Search Console reads this file to confirm the site owner. It is not a page and must stay online.
+const googleVerificationFile = 'googledd12d8b7bd3988b7.html';
+assert.equal(
+	readFileSync(`dist/${googleVerificationFile}`, 'utf8').trim(),
+	`google-site-verification: ${googleVerificationFile}`,
+	'Unexpected Google verification file',
+);
+
 const mapVersion = JSON.parse(readFileSync('src/data/classes.json', 'utf8')).map.replace('Sunken City ', '');
 
 const findAll = (text, pattern) => Array.from(text.matchAll(pattern), match => match[1]);
@@ -52,7 +60,7 @@ function checkMetadata(file, address, html) {
 }
 
 for (const file of files) {
-	if (!file.endsWith('.html')) continue;
+	if (!file.endsWith('.html') || file === googleVerificationFile) continue;
 	const page = new URL(file.replace(/index\.html$/, ''), root);
 	const html = readFileSync(`dist/${file}`, 'utf8');
 	pages.push(page.href);
