@@ -15,7 +15,7 @@
 			"name": "Bloodthirst",
 			"type": "Defensive",
 			"tooltip": "Causes your hero to restore health equal to |cffffcc0010%|r of any damage dealt.",
-			"icon": null
+			"icon": "btnvampiricaura"
 		},
 		{
 			"id": "dampening",
@@ -55,7 +55,7 @@
 			"name": "Recovery",
 			"type": "Defensive",
 			"tooltip": "Grants you |cffffcc002|r Health per second |c00cd7004(+0,75% of maximum Health)|r. Also causes Health Regeneration to become a |cff00cc33Healing|r Type effect.",
-			"icon": null
+			"icon": "btnregenerate"
 		},
 		{
 			"id": "siphoning",
@@ -111,7 +111,7 @@
 			"name": "Hellfire",
 			"type": "Offensive",
 			"tooltip": "Deals |cffffcc003|r damage |c00cd7004(+3 per Hero Level)|r to all enemy units within |cffffcc00400|r range every |cffffcc001,25|r seconds. Damage dealt is modified based on the amount of targets hit:\n\n• |cffffcc001|r enemy: |cffffcc00200%|r damage\n• |cffffcc002-3|r enemies: |cffffcc00100%|r damage\n• |cffffcc004+|r enemies: |cffffcc0050%|r damage",
-			"icon": null
+			"icon": "btnincinerate"
 		},
 		{
 			"id": "thunder",
@@ -135,7 +135,7 @@
 			"name": "Crippling",
 			"type": "Support",
 			"tooltip": "Your attacks apply |cff9482c9Cripple|r on the target for |cffffcc004|r seconds, which reduces the damage dealt by attacks by |cffffcc0020%|r and Movement Speed by |cffffcc0025%|r.",
-			"icon": null
+			"icon": "btncripple"
 		},
 		{
 			"id": "deep-healing",
@@ -167,7 +167,7 @@
 			"name": "Protecting",
 			"type": "Support",
 			"tooltip": "Reduces the damage taken by allied heroes by |cffffcc0012%|r, but increases the damage your hero takes by |cffffcc0010%|r. Damage reduction does not stack across multiple Glyphs of Protecting.",
-			"icon": null
+			"icon": "btnhumanarmorupthree"
 		},
 		{
 			"id": "provoking",
@@ -183,7 +183,7 @@
 			"name": "Renewal",
 			"type": "Support",
 			"tooltip": "Your spellcasts have |cff33937f40%|r chance to restore |cffffcc0040|r health |c00cd7004(+130% of Primary Attribute)|r to all friendly units within |cffffcc00700|r range. This is a |cff00cc33Healing|r Type effect.",
-			"icon": null
+			"icon": "btnrejuvenation"
 		},
 		{
 			"id": "trepidation",

@@ -2,6 +2,7 @@
 
 Text fields of Reforged maps live in the war3mapSkin.* files, so both halves are merged.
 Strings that reference the table (TRIGSTR_123) are resolved to their text.
+Object data only stores what the map changes: an icon the map keeps comes from the game's profile files.
 """
 import re
 import struct
@@ -13,6 +14,11 @@ OBJECT_FILES = {
 }
 TYPE_INT, TYPE_REAL, TYPE_UNREAL, TYPE_STRING = 0, 1, 2, 3
 NO_ID = '\0\0\0\0'
+GAME_ICON_PROFILES = {
+    'units': ('uico', 'Units\\UnitSkin.txt'),
+    'items': ('iico', 'Units\\ItemFunc.txt'),
+    'abilities': ('aart', 'Units\\AbilitySkin.txt'),
+}
 
 
 def parse_strings(text):
@@ -126,3 +132,25 @@ def field(game_object, field_id, level=0):
     if level in levels:
         return levels[level]
     return levels.get(1)
+
+
+def fill_default_icons(objects, game):
+    """Give objects whose icon the map keeps the icon of their base object in the game."""
+    for kind, (field_id, profile_path) in GAME_ICON_PROFILES.items():
+        default_icons = _read_profile_values(game.read(profile_path) or b'', 'Art')
+        for game_object in objects[kind].values():
+            default_icon = default_icons.get(game_object['base'])
+            if default_icon and not field(game_object, field_id):
+                game_object['fields'][field_id] = {0: default_icon}
+
+
+def _read_profile_values(buffer, key):
+    """{object id: first value of key} from a game profile file ('[gcel]' sections of 'Key=value' lines)."""
+    values, section = {}, None
+    for line in _decode(buffer).splitlines():
+        line = line.strip()
+        if line.startswith('[') and line.endswith(']'):
+            section = line[1:-1]
+        elif section and line.startswith(key + '='):
+            values.setdefault(section, line[len(key) + 1:].split(',')[0].strip('"'))
+    return values

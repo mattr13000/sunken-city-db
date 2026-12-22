@@ -1,9 +1,11 @@
 """Extract the Sunken City database (classes, glyphs, shop items) from a .w3x map file.
 
     python -I -B tools/extract/extract.py MAP.w3x [--data-dir src/data] [--icons-dir public/icons] [--csv-dir exports/]
+                                          [--game-dir "C:/Program Files (x86)/Warcraft III" | --no-game]
 
 Writes the site data (tooltips keep their WC3 colour codes), one WebP file per icon,
 and optionally CSV exports with plain text. Needs Pillow for the icons.
+Icons from the base game are not in the map: they are read from a local Warcraft III installation when one is found.
 """
 import argparse
 import csv
@@ -17,27 +19,32 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from casc import GameStorage  # noqa: E402
 from classes import build_class, find_hero_branches, icon_paths, plain  # noqa: E402
 from mpq import MapArchive  # noqa: E402
-from objects import load_objects, parse_strings  # noqa: E402
+from objects import fill_default_icons, load_objects, parse_strings  # noqa: E402
 from shop import build_glyphs, build_shop, shop_icon_paths  # noqa: E402
 
 ICON_SIZE_IN_PIXELS = 64
 ICON_WEBP_QUALITY = 82
 INFO_VERSION_WITH_GAME_VERSION = 28
+DEFAULT_GAME_FOLDERS = ['C:/Program Files (x86)/Warcraft III', 'C:/Program Files/Warcraft III']
 
 
 def main():
     arguments = parse_arguments()
     archive = MapArchive(arguments.map)
     objects = load_objects(archive)
+    game = open_game(arguments)
+    if game:
+        fill_default_icons(objects, game)
     script = archive.read('scripts\\war3map.j') or archive.read('war3map.j')
     if not script:
         sys.exit('No JASS script found in the map (Lua maps are not supported).')
     script = script.decode('latin1')
     branches = list(find_hero_branches(script))
     paths = icon_paths(branches, objects) + shop_icon_paths(script, objects['items'])
-    icons = write_icons(archive, list(dict.fromkeys(paths)), arguments.icons_dir)
+    icons = write_icons([archive, game], list(dict.fromkeys(paths)), arguments.icons_dir)
     map_name = read_map_name(archive)
     database = {
         'classes': {'map': map_name, 'classes': [build_class(branch, objects, icons['names']) for branch in branches]},
@@ -56,6 +63,8 @@ def parse_arguments():
     parser.add_argument('map', help='path to the .w3x map file')
     parser.add_argument('--data-dir', default='src/data')
     parser.add_argument('--icons-dir', default='public/icons')
+    parser.add_argument('--game-dir', help='Warcraft III installation for the base-game icons (default: standard folder)')
+    parser.add_argument('--no-game', action='store_true', help='leave base-game icons missing')
     parser.add_argument('--csv-dir', help='also write plain-text CSV exports to this folder')
     return parser.parse_args()
 
@@ -81,23 +90,38 @@ def icon_file_name(path, taken):
     return name
 
 
-def write_icons(archive, paths, folder):
-    """Write one WebP per icon found in the map; icons from the base game are not in it and stay missing."""
+def open_game(arguments):
+    """The local game installation, or None: base-game icons then stay missing."""
+    if arguments.no_game:
+        return None
+    if arguments.game_dir:
+        return GameStorage(arguments.game_dir)
+    folder = next((f for f in DEFAULT_GAME_FOLDERS if os.path.isfile(os.path.join(f, '.build.info'))), None)
+    if folder is None:
+        print('No Warcraft III installation found: base-game icons stay missing (see --game-dir).')
+        return None
+    return GameStorage(folder)
+
+
+def write_icons(sources, paths, folder):
+    """Write one WebP per icon, read from the first source holding it (the map, then the game)."""
     from PIL import Image
 
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(folder)
-    names = {}
+    names, from_game = {}, 0
     for path in paths:
-        if not archive.contains(path):
+        source = next((s for s in sources if s is not None and s.contains(path)), None)
+        if source is None:
             continue
+        from_game += source is not sources[0]
         name = icon_file_name(path, set(names.values()))
-        image = Image.open(io.BytesIO(archive.read(path))).convert('RGB')
+        image = Image.open(io.BytesIO(source.read(path))).convert('RGB')
         if image.size != (ICON_SIZE_IN_PIXELS, ICON_SIZE_IN_PIXELS):
             image = image.resize((ICON_SIZE_IN_PIXELS, ICON_SIZE_IN_PIXELS), Image.LANCZOS)
         image.save(os.path.join(folder, name + '.webp'), quality=ICON_WEBP_QUALITY, method=6)
         names[path] = name
-    return {'names': names, 'missing': len(paths) - len(names)}
+    return {'names': names, 'fromGame': from_game, 'missing': len(paths) - len(names)}
 
 
 def write_json(database, destination):
@@ -143,11 +167,11 @@ def report(map_name, database, icons):
     classes = database['classes']['classes']
     shop = database['items']
     print('%s: %d classes, %d specializations, %d talents, %d glyphs, %d shop items in %d categories '
-          '(%d recipes), %d icons (%d missing from the map)' % (
+          '(%d recipes), %d icons (%d from the game, %d missing)' % (
               map_name, len(classes), sum(len(c['specializations']) for c in classes),
               sum(len(c['talents']) for c in classes), len(database['glyphs']['glyphs']), len(shop['items']),
               len(shop['categories']), sum(1 for i in shop['items'] if i['components']), len(icons['names']),
-              icons['missing']))
+              icons['fromGame'], icons['missing']))
 
 
 if __name__ == '__main__':

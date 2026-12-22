@@ -20,20 +20,22 @@ Project checks run through the harness: `node .harness/run.mjs check` (lint on c
 
 ## Regenerate the data from a map
 
-The map file is not stored in the repository. Needs Python 3 and Pillow (`pip install Pillow`).
+The map file is not stored in the repository. Needs Python 3 and Pillow (`pip install Pillow`), and a local Warcraft III (Reforged) installation for the icons of the base game.
 
 ```sh
 npm run extract -- "path/to/Sunken City v2.5.2e.w3x"
 npm run extract -- "path/to/map.w3x" --csv-dir exports   # also write plain-text CSV files
+npm run extract -- "path/to/map.w3x" --game-dir "D:/Games/Warcraft III"   # game installed elsewhere
 ```
 
-This writes `src/data/classes.json`, `glyphs.json` and `items.json` (tooltips keep their WC3 colour codes) and one 64 px WebP per icon in `public/icons/`, named after its BLP file (`btnplatebar.webp`). Icons from the base game are not in the map: the data holds `null` and the site shows a letter instead.
+This writes `src/data/classes.json`, `glyphs.json` and `items.json` (tooltips keep their WC3 colour codes) and one 64 px WebP per icon in `public/icons/`, named after its BLP file (`btnplatebar.webp`). Icons from the base game are not in the map: they are read from the game installation (`C:/Program Files (x86)/Warcraft III` by default, `--game-dir` otherwise, `--no-game` to skip). An icon found in neither holds `null` in the data and the site shows a letter instead; in v2.5.2e that is 8 Tidewarrior icons, missing from the game too.
 
 How the extractor reads the map (`tools/extract/`):
 
 - `mpq.py` opens the MPQ archive, including protected maps with encrypted files.
 - `objects.py` parses units, items and abilities, merging the Reforged `war3mapSkin.*` text files and resolving the string table.
 - `classes.py` reads the hero selection triggers of the JASS script (`Trig_Select_<Str|Agi|Int>_Hero_Actions`), which name each hero, its talent shop items, abilities and specialization ability.
+- `casc.py` reads files from the local game's CASC storage (classic textures, which Reforged keeps as `.dds`, and the `Units\*` profile files).
 - `shop.py` reads the item shop triggers (`Trig_ItemshopGUI_Init_Categories/Items_1/Items_2/Recipes_Actions`) and finds the glyphs.
 
 Rules worth knowing when the map changes:
@@ -43,6 +45,7 @@ Rules worth knowing when the map changes:
 - A specialization line that mentions Mastery is shown as its Mastery effect.
 - Ability tooltips end with an empty "Cooldown:" line that the game fills at runtime; it is dropped.
 - Shop items register the sum of their `udg_ShopCategory_*` variables: those are the item's filter categories. In game the filter keeps items with all selected categories, or with any of them once its mode button is toggled. Category names lose their "Stat: " prefix and keep it as the "Stats" group.
+- Object data only stores what the map changes. An object that keeps its base icon (Gloves of Haste, the Tinker hero) takes it from the game's `Units\UnitSkin.txt`, `ItemFunc.txt` or `AbilitySkin.txt`.
 - Glyphs are the items described as "A generic Glyph.", except "Reset Glyphs". Their type is the coloured first line of the tooltip.
 
 ## Project layout

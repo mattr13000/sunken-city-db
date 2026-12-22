@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-7 (Base-game icons from the local Warcraft III install)
+
+- What: the extractor reads the icons the map does not embed from the local Warcraft III installation (minimal CASC reader, classic look), including objects that keep their base icon; 60 icons added, 8 Tidewarrior icons stay missing because the game lacks them too.
+- Why: the user saw letters in place of native WC3 icons.
+- Next: user review of the icons on the site.
+
 ## SCDB-6 (Items page with combinable filters)
 
 - What: /items/ lists the 169 shop items; 28 category chips combine as "All selected" (game default) or "Any selected", with text search, sort and the filter kept in the URL; each item opens its tooltip, "Built from" and "Used in".

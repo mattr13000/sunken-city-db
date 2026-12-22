@@ -128,7 +128,7 @@
 					"id": "I07I",
 					"name": "Brutality",
 					"tooltip": "The Warrior deals |cffffcc0025%|r more damage to enemies that are below |cffffcc0040%|r of maximum health.",
-					"icon": null,
+					"icon": "btncleavingattack",
 					"page": 2
 				},
 				{
@@ -201,7 +201,7 @@
 					"name": "Whirlwind",
 					"hotkey": "W",
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r The Warrior's attacks have chance to cleave for |cffffcc0040%|r of the damage dealt to enemies in a frontal cone. The cleave damage is increased by additional |cffffcc0010%|r while |cffe74d3eWhirlwind|r is on cooldown.\n\n|cffffcc00Active:|r The Warrior swings his weapon around him, dealing damage |c00cd7004(+75% of Damage)|r to nearby enemies.\n\nDamage: |cffffcc0055|r\nCleave Chance: |cff33937f35%|r",
-					"icon": null
+					"icon": "btnwhirlwind"
 				},
 				{
 					"id": "A0CS",
@@ -290,7 +290,7 @@
 					"id": "I09R",
 					"name": "Divine Knowledge",
 					"tooltip": "Regenerates mana equal to |cffffcc003%|r of Intelligence each second and grants an additional bonus based on current |cfff6b687Specialization|r:\n\n|cfff6b687Retribution|r: Increases the damage of |cff0099ffMagical|r Type effects by |cffffcc000,3%|r per point of Intelligence.\n\n|cfff6b687Protection|r & |cfff6b687Holy|r: Every |cffffcc003|r points of Intelligence grant you |cffffcc001%|r Healing Power.",
-					"icon": null,
+					"icon": "btnsorceressmaster",
 					"page": 1
 				},
 				{
@@ -304,7 +304,7 @@
 					"id": "I064",
 					"name": "Divine Hammer",
 					"tooltip": "|cffe74d3eBlessed Hammer|r now lasts for |cffffcc003|r additional seconds and has |cffffcc0050%|r increased range for its damage.",
-					"icon": null,
+					"icon": "btndivineintervention",
 					"page": 1
 				},
 				{
@@ -426,7 +426,7 @@
 					"name": "Holy Light",
 					"hotkey": "E",
 					"tooltip": "Type: |c0000cc33Healing|r\nInstantly restores health |c00cd7004(+260% of Intelligence) (+4% of target maximum Health)|r to a targeted ally.\n\nHealing: |cffffcc00100|r",
-					"icon": null
+					"icon": "btnholybolt"
 				},
 				{
 					"id": "A03U",
@@ -585,7 +585,7 @@
 					"id": "I0IY",
 					"name": "Pestilence",
 					"tooltip": "Increases the proc chance of |cffe74d3ePlaguebearer|r by |cffffcc0025%|r. This is a multiplicative increase.",
-					"icon": null,
+					"icon": "btndeathcoil",
 					"page": 2
 				},
 				{
@@ -977,14 +977,14 @@
 					"id": "I0LM",
 					"name": "Magic Trident",
 					"tooltip": "Each attack causes |c00eccf1115|r plus |c00eccf1120%|r of Strength and |c00eccf115%|r of maximum mana |c000099ffMagical|r damage.",
-					"icon": null,
+					"icon": "btnnagaweaponup3",
 					"page": 1
 				},
 				{
 					"id": "I05G",
 					"name": "Coral Trident",
 					"tooltip": "Each attack restores |c00eccf1110|r health plus additional |c00eccf111,5%|r of maximum Health and |c00eccf112,5%|r of maximum mana. This is a |c0000cc33Healing|r Type effect.",
-					"icon": null,
+					"icon": "btnnagaweaponup2",
 					"page": 1
 				},
 				{
@@ -1307,8 +1307,8 @@
 				"attackCooldown": null
 			},
 			"description": "Attack Type: |c00ff1717Massive|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(3)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Engineering|r (|cffd56262Summoner|r): Construct deadly bots and sentries directly onto the battlefield to do the dirty work.\n- |cfff6b687Demolitions|r (|cffff8000Physical Caster|r): Blast any threat to smithereens with an array of explosives, flammable oil and homing rockets.\n- |cfff6b687Nanotech|r (|cff0099ffMagical Caster|r): Wield futuristic tech and an exosuit, throwing ion charged grenades and rockets at your enemies.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00eccf11Tank|r: Bolster your defenses, allowing you to protect your allies from harm.\n- |cffff3366Battlecaster|r: Create a synergetic fusion between fast attacks and magic.",
-			"icon": null,
-			"specIcon": null,
+			"icon": "btnherotinker",
+			"specIcon": "btnengineeringupgrade",
 			"specializations": [
 				{
 					"name": "Engineering",
@@ -1392,7 +1392,7 @@
 					"id": "I0N2",
 					"name": "Repeater Cannon",
 					"tooltip": "|cffabd473Minigun Sentries|r deal |cffffcc0010%|r more damage, increased to |cffffcc0050%|r against units with |cffffcc00Heavy|r, |cffffcc00Hero|r or |cffffcc00Divine|r Armor.",
-					"icon": null,
+					"icon": "btnflakcannons",
 					"page": 1
 				},
 				{
@@ -1420,7 +1420,7 @@
 					"id": "I0EF",
 					"name": "Cluster Rockets",
 					"tooltip": "|cffe74d3eHoming Missiles|r fires |cffffcc002|r additional missiles when cast.",
-					"icon": null,
+					"icon": "btnclusterrockets",
 					"page": 2
 				},
 				{
@@ -1472,7 +1472,7 @@
 					"name": "Pocket Factory",
 					"hotkey": "D",
 					"tooltip": "Type: |cffd56262Summoning|r\nAssembles a |cffabd473Pocket Factory|r at a targeted location that spawns a |cffabd473Mechanical Goblin|r every |cffffcc000,5|r seconds and lasts for |cffffcc002,5|r seconds. |cffabd473Mechanical Goblins|r last for |cffffcc0021|r seconds, have |cffffcc003|r |c00b07d00Normal|r damage |c00cd7004(+18% of Attack Damage)|r, |cffffcc00100|r health |c00cd7004(+25% of maximum Health)|r, |cffffcc00Heavy|r Armor and are spawned in different models based on current |cfff6b687Specialization|r:\n\n- |cfff6b687Engineering|r: Spawns |cffabd473Clockwerk Goblins|r that have the |cffe74d3eZap|r ability, which deals |cffffcc0010|r damage |c00cd7004(+10% of maximum Mana)|r and has |cff33937f25%|r chance to |cff9482c9Stun|r for |cffffcc000,5|r seconds.\n\n- |cfff6b687Demolitions|r: Spawns |cffabd473Suicide Goblins|r that explode upon contacting an enemy, dealing |cffffcc0020|r |cffff8000Physical|r damage |c00cd7004(+100% of Attack Damage)|r to nearby enemies.\n\n- |cfff6b687Nanotech|r: Spawns ranged |cffabd473Nanobots|r which don’t deal damage, but restore mana to themselves equal to |cffffcc0045%|r of the damage they would otherwise deal. |cffe74d3eIon Grenade|r depletes the mana of all |cffabd473Nanobots|r, dealing increased damage equal to the consumed amount.",
-					"icon": null
+					"icon": "btnpocketfactory"
 				},
 				{
 					"id": "A0QQ",
@@ -1819,14 +1819,14 @@
 					"id": "I0K9",
 					"name": "Trueshot Aura",
 					"tooltip": "Grants the Hunter |cff9482c9Trueshot Aura|r which provides |cffffcc0010%|r Critical Strike to the Hunter and all allies within |cffffcc00800|r range. Auras with the same name do not stack.",
-					"icon": null,
+					"icon": "btntrueshot",
 					"page": 1
 				},
 				{
 					"id": "I0KB",
 					"name": "Wild Power",
 					"tooltip": "Reduces the cooldown of |cffe74d3eBestial Wrath|r by |cffffcc003|r seconds and it now grants additional |cffffcc0015%|r bonus damage.",
-					"icon": null,
+					"icon": "btnenchantedbears",
 					"page": 1
 				},
 				{
@@ -1934,7 +1934,7 @@
 					"name": "Multi-Shot",
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r Each Hunter |cffff3535Basic Attack|r has |cff33937f30%|r chance to cause the next |cffff3535Basic Attack|r to be a split-shot that fires |cffffcc002|r arrows with the second arrow dealing less damage. The proc chance is increased by |cffffcc0050%|r, multiplicatively, for Critical Strikes.\n\n|cffffcc00Active:|r Fires up to |cffffcc003|r arrows at the nearest enemies, each dealing damage |c00cd7004(+70% of Damage) (+30% of Agility)|r to its target.\n\nDamage: |cffffcc0070|r\nSplit-Shot Damage: |cffffcc0050%|r",
-					"icon": null
+					"icon": "btnupgrademoonglaive"
 				},
 				{
 					"id": "A00N",
@@ -1974,7 +1974,7 @@
 			},
 			"description": "Attack Type: |c00ff1717Massive|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Unarmored|r |c00a7a7a4(4)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Upheaval|r (|cff9482c9Attrition|r): Become a force of wind and blade, shredding enemies apart with a thousand cuts.\n- |cfff6b687Storm|r (|cffff8000Physical Caster|r): Thunder and lightning follow in your wake, crushing those unlucky to stand in the way.\n- |cfff6b687Combat|r (|cffe74d3eCrit|r): Master your weapon and guide it like the wind to slice your foes with unmatched grace and precision.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00eccf11Tank|r: Bolster your defenses, allowing you to protect your allies from harm.",
 			"icon": "btnherowindmaster",
-			"specIcon": null,
+			"specIcon": "btnwindwalkon",
 			"specializations": [
 				{
 					"name": "Upheaval",
@@ -2016,14 +2016,14 @@
 					"id": "I0L5",
 					"name": "Raging Storm",
 					"tooltip": "Increases the damage of |c00e74d3eWindstorm|r by |cffffcc0012%|r and its damage now has |cff33937f15%|r chance to strike an additional time.",
-					"icon": null,
+					"icon": "btncloudoffog",
 					"page": 1
 				},
 				{
 					"id": "I09N",
 					"name": "Wind Shift",
 					"tooltip": "Casting a spell other than |c00e74d3eStorm Cloud|r or evading an attack causes the next |cffffcc002|r |cffff3535Basic Attacks|r to gain |cffffcc0040%|r increased Attack Speed and to deal additional damage equal to |cffffcc0040%|r of Agility.",
-					"icon": null,
+					"icon": "btnwindwalkoff",
 					"page": 1
 				},
 				{
@@ -2152,28 +2152,28 @@
 					"name": "Tornado",
 					"hotkey": null,
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r Whenever Tornado deals damage, it grants bonus Attack Damage. This effect stacks up to |cffffcc0012|r times and resets upon leaving combat.\n\n|cffffcc00Active:|r Conjures a Tornado at a targeted location for |cffffcc007|r seconds |c00cd7004(+20% of Potency)|r that shoots missiles at nearby enemies once every |cffffcc000,75|r seconds each dealing damage |c00cd7004(+10% of Attack Damage) (+30% of Agility)|r. Casting |cffe74d3eLightning Rush|r will prompt all Tornadoes to follow the Windmaster.\n\nAttack Damage: |cffffcc002|r\nTornado Damage: |cffffcc0025|r",
-					"icon": null
+					"icon": "btntornado"
 				},
 				{
 					"id": "A01T",
 					"name": "Lightning Rush",
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r\nTransforms the Windmaster into an untargetable ball of lightning that charges towards a targeted enemy unit. Upon reaching the target, the sphere bursts, dealing damage |c00cd7004(+120% of Attack Damage)|r to nearby enemy units and the Windmaster will gain the |cff9482c9Lightning Rush|r buff, which grants bonus Attack Speed and |cffffcc0010%|r Movement Speed for |cffffcc004|r seconds.\n\nDamage: |cffffcc0075|r\nAttack Speed: |cffffcc0015%|r",
-					"icon": null
+					"icon": "btnorboflightning"
 				},
 				{
 					"id": "A0QE",
 					"name": "Windstorm",
 					"hotkey": "R",
 					"tooltip": "Type: |c00999999N/A|r\nThe Windmaster turns into a spinning storm of wind that deals |cffffcc003|r damage |c00cd7004(+7 per Hero Level) (+60% of Agility)|r each second, over |cffffcc004|r seconds. Ticks |cffffcc002|r times per second. Deals |cffffcc00100%|r more damage when damaging a single enemy. During |c00e74d3eWindstorm|r, the Windmaster cannot attack or cast most other abilities.\n\nTick rate and duration benefit from Haste and the ability deals |cffff8000Physical|r Type damage while in |cfff6b687Storm Specialization|r.",
-					"icon": null
+					"icon": "btnwhirlwind"
 				},
 				{
 					"id": "A08D",
 					"name": "Wind Walk",
 					"hotkey": null,
 					"tooltip": "Type: |c00999999N/A|r\nWind currents uplift the Windmaster for |cffffcc0010|r seconds, causing his attacks to deal |cffffcc0030|r |c00cd7004(+4 per Hero Level)|r increased damage. |c00e74d3eWind Walk|r also grants |cffffcc0020%|r Critical Strike and |cffffcc0020%|r Movement Speed. While above |cffffcc00100%|r Critical Strike, the damage dealt by Critical Strikes is increased by the surplus amount. Critical Strikes reduce the remaining cooldown of this ability by |cffffcc000,5|r seconds.",
-					"icon": null
+					"icon": "btnwindwalkon"
 				}
 			]
 		},
@@ -2241,7 +2241,7 @@
 					"id": "I0KJ",
 					"name": "Primal Fury",
 					"tooltip": "Increases your maximum |cffeee0aaFerocity|r by |cffffcc0025|r and the damage dealt by |c00ff8000Physical|r Type effects by |cffffcc0010%|r.",
-					"icon": null,
+					"icon": "btnreincarnation",
 					"page": 1
 				},
 				{
@@ -2370,7 +2370,7 @@
 					"name": "Swipe",
 					"hotkey": "F",
 					"tooltip": "Type: |c00ff8000Physical|r\nThe Feral Druid shreds nearby enemies, dealing |cffffcc0030|r damage |c00cd7004(+115% of Damage)|r. Deals |cffffcc0015%|r more damage to enemies whose health percentage is lower than your Critical Strike chance. |cffe74d3eSwipe|r's damage gains additional scaling, based on the Feral Druid's current |cffc79c6eShapeshift Form|r:\n\n|cffc79c6eBear Form:|r |c00cd7004(+3% of maximum Health)|r\n|cffc79c6eCat Form:|r |c00cd7004(+40% of Agility)|r\n|cffc79c6eTauren Form:|r |c00cd7004(+55% of Agility) (+20% of Attack Damage)|r",
-					"icon": null
+					"icon": "btnimprovedstrengthofthewild"
 				},
 				{
 					"id": "A0C4",
@@ -2459,7 +2459,7 @@
 					"id": "I0A2",
 					"name": "Berserk",
 					"tooltip": "Taking damage grants you |cff9482c9Berserk|r for |cffffcc006|r seconds, which grants you |cffffcc0012%|r Attack Speed and increases all damage you take by |cffffcc0015%|r. Each consecutive damage instance taken empowers the buff, granting it additional |cffffcc003%|r Attack Speed. The buff must expire before it can occur again.\n\nWhile in |cfff6b687Fury Specialization|r, the Attack Speed bonus is reduced to |cffffcc002%|r per stack but it no longer increases damage taken.",
-					"icon": null,
+					"icon": "btnberserkfortrolls",
 					"page": 1
 				},
 				{
@@ -2951,7 +2951,7 @@
 					"id": "I0MZ",
 					"name": "Empowered Shot",
 					"tooltip": "|cffe74d3eTidal Shot|r does additional damage equal to |cffffcc0040%|r of current mana.",
-					"icon": null,
+					"icon": "btncoldarrows",
 					"page": 2
 				},
 				{
@@ -3064,7 +3064,7 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Restoration|r (|cff00cc33Healer|r): Call upon your spiritual power and use the elements of Earth and Water to aid and mend your allies in battle.\n- |cfff6b687Enhancement|r (|cffff3366Battlecaster|r): Enhance your attacks and get your totems to unleash chain lightnings upon your enemies.\n- |cfff6b687Elemental|r (|cff0099ffMagical Caster|r): Gain mastery over the elements of Air and Fire, fusing them to rain devastation over your enemies.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff9482c9Attrition|r: Use damage instances to enhance your Main builds.",
 			"icon": "btnheroshaman",
-			"specIcon": null,
+			"specIcon": "btnresistmagic",
 			"specializations": [
 				{
 					"name": "Restoration",
@@ -3242,14 +3242,14 @@
 					"name": "Chain Lightning",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Attacks have |cff33937f8%|r chance |c00cd7004(+15% of Agility)|r to release a |cffe74d3eLesser Chain Lightning|r that deals |cffffcc0050%|r of the active effect damage and jumps on half the targets.\n\n|cffffcc00Active:|r Causes the next attack within |cffffcc004|r seconds to unleash lightning that jumps between |cffffcc006|r enemy units, dealing damage |c00cd7004(+160% of Intelligence)|r to each.\n\nDamage: |cffffcc0070|r",
-					"icon": null
+					"icon": "btnchainlightning"
 				},
 				{
 					"id": "A0AW",
 					"name": "Lightning Shield",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\nSurrounds an ally with |cff9482c9Lightning Shield|r which grants |cffffcc005|r Armor and has |cffffcc008|r charges, which is also the maximum possible amount. Whenever the affected unit is attacked or attacks, a charge will be consumed to cause damage |c00cd7004(+30% of Intelligence)|r. Damage is dealt by the affected unit and will not be |cff0099ffMagical|r for non-hero units. Cannot occur more than once every |cffffcc000,75|r seconds for enemy attacks. Lasts for |cffffcc0020|r seconds or until all charges are lost.\n\nDamage: |cffffcc0020|r",
-					"icon": null
+					"icon": "btnlightningshield"
 				},
 				{
 					"id": "A08K",
@@ -3511,7 +3511,7 @@
 				"attackCooldown": 2.0
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Medium|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Discipline|r (|cff00cc33Healer|r / |cff0099ffMagical Caster|r): Walk the line between Holy and Shadow, bringing remedy to your allies and harm to your foes.\n- |cfff6b687Holy|r (|cff00cc33Healer|r): Devoted to the Light, act as the hand of salvation and pure healing for your team.\n- |cfff6b687Shadow|r (|cff0099ffMagical Caster|r): Devoted to the Shadow, inflict torment as well as devastating mental and physical pain onto your foes.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
-			"icon": null,
+			"icon": "btnpriest",
 			"specIcon": "btnpowerwordshield",
 			"specializations": [
 				{
@@ -3814,7 +3814,7 @@
 					"id": "I0KS",
 					"name": "Firestarter",
 					"tooltip": "Allows |cffe74d3eFire Bomb|r to trigger on enemies unaffected by |cff9482c9Living Bomb|r and it deals |c00eccf1125%|r more damage.",
-					"icon": null,
+					"icon": "btnfire",
 					"page": 1
 				},
 				{
@@ -3856,7 +3856,7 @@
 					"id": "I0KT",
 					"name": "Frostbite",
 					"tooltip": "|cff9482c9Chilled|r enemies take |cffffcc008%|r more damage, increased to |cffffcc0012%|r for |cff9482c9Frozen|r enemies.\n\nApplying |cff9482c9Chill|r on unaffected enemies |cff9482c9Freezes|r them for |cffffcc001,5|r seconds.",
-					"icon": null,
+					"icon": "btnfrostarmor",
 					"page": 2
 				},
 				{
@@ -3943,7 +3943,7 @@
 					"name": "Evocation",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Increases the damage of |cff0099ffMagical|r Type effects by |cffffcc008%|r, increased by |cffffcc001%|r for every |cffffcc0075|r points of current mana.\n\n|cffffcc00Active:|r Restores |cffffcc0010%|r of missing mana each second over |cffffcc003|r seconds.",
-					"icon": null
+					"icon": "btnpurge"
 				},
 				{
 					"id": "A0B5",
@@ -4194,7 +4194,7 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Demonology|r (|cffd56262Summoner|r): A master of hellish demons who compels demonic powers to aid them.\n- |cfff6b687Destruction|r (|cffe74d3eCrit|r): A master of chaos whose attacks demolish enemies.\n- |cfff6b687Affliction|r (|cff9482c9Attrition|r): A master of shadow magic who specializes in drains and damage-over-time spells.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff0099ffMagical Caster|r: Double down on the arts of magic, empowering your spellcasts.\n- |cff00cc33Healer|r: Recover allies from damage and keep them alive.",
 			"icon": "btnherowarlock",
-			"specIcon": null,
+			"specIcon": "btnmetamorphosis",
 			"specializations": [
 				{
 					"name": "Demonology",
@@ -4278,7 +4278,7 @@
 					"id": "I0M1",
 					"name": "Inner Darkness",
 					"tooltip": "Increases the Attack Speed granted by |cffe74d3eDemonwrath|r by additional |cffffcc0020%|r.",
-					"icon": null,
+					"icon": "btndoom",
 					"page": 1
 				},
 				{
@@ -4313,7 +4313,7 @@
 					"id": "I0M0",
 					"name": "Grimoire of Summoning",
 					"tooltip": "Every |cffffcc008|r spellcasts will summon a |cffabd473Felguard|r at the Warlock's location.\n\n|c00a7a7a4Summon Felguard has to be learned for this effect to work.|r",
-					"icon": null,
+					"icon": "btnnecromancermaster",
 					"page": 2
 				},
 				{
@@ -4426,7 +4426,7 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Unarmored|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Voodoo|r (|cff00cc33Healer|r): Ancient and vengeful spirits guide the Witch Doctor and his allies in combat, cursing enemies and stealing their souls while voodoo magic keeps them alive.\n- |cfff6b687Poison|r (|cffd56262Summoner|r / |cff9482c9Attrition|r): Call upon the deadliest jungle creatures to weaken and poison your foes.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
 			"icon": "btnherowitchdoctor",
-			"specIcon": null,
+			"specIcon": "btnbigbadvoodoospell",
 			"specializations": [
 				{
 					"name": "Voodoo",
@@ -4473,7 +4473,7 @@
 					"id": "I0M8",
 					"name": "Hex",
 					"tooltip": "Enemy units take |cffffcc004%|r more damage from all sources, increased by additional |cffffcc002%|r for each buff or debuff on them.",
-					"icon": null,
+					"icon": "btnshadowpact",
 					"page": 1
 				},
 				{

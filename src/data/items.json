@@ -47,7 +47,7 @@
 			"id": "health-regen",
 			"name": "Health Regen",
 			"group": "Stats",
-			"icon": null
+			"icon": "btnresistmagic"
 		},
 		{
 			"id": "mana",
@@ -113,7 +113,7 @@
 			"id": "damage-instances",
 			"name": "Damage Instances",
 			"group": "Traits",
-			"icon": null
+			"icon": "btnimmolationon"
 		},
 		{
 			"id": "magical-type",
@@ -155,13 +155,13 @@
 			"id": "taunting",
 			"name": "Taunting",
 			"group": "Traits",
-			"icon": null
+			"icon": "btnreincarnation"
 		},
 		{
 			"id": "shadow-crystal",
 			"name": "Shadow Crystal",
 			"group": "Traits",
-			"icon": null
+			"icon": "btnthunderlizardegg"
 		},
 		{
 			"id": "other",
@@ -220,7 +220,7 @@
 				"attack-speed"
 			],
 			"tooltip": "+8% Attack Speed",
-			"icon": null,
+			"icon": "btnglove",
 			"components": []
 		},
 		{
@@ -259,7 +259,7 @@
 				"armor"
 			],
 			"tooltip": "+4 Armor",
-			"icon": null,
+			"icon": "btnhumanarmoruptwo",
 			"components": []
 		},
 		{
@@ -272,7 +272,7 @@
 				"spell-damage-reduction"
 			],
 			"tooltip": "+10% Spell Damage Reduction",
-			"icon": null,
+			"icon": "btnsobimask",
 			"components": []
 		},
 		{
@@ -285,7 +285,7 @@
 				"health"
 			],
 			"tooltip": "+100 Health",
-			"icon": null,
+			"icon": "btnperiapt",
 			"components": []
 		},
 		{
@@ -402,7 +402,7 @@
 				"primary-attribute"
 			],
 			"tooltip": "+6 to Primary Attribute",
-			"icon": null,
+			"icon": "btn3m3",
 			"components": []
 		},
 		{
@@ -415,7 +415,7 @@
 				"primary-attribute"
 			],
 			"tooltip": "+10 to Primary Attribute",
-			"icon": null,
+			"icon": "btnpendantofenergy",
 			"components": []
 		},
 		{
@@ -428,7 +428,7 @@
 				"primary-attribute"
 			],
 			"tooltip": "+6 Intelligence",
-			"icon": null,
+			"icon": "btnrobeofthemagi",
 			"components": []
 		},
 		{
@@ -441,7 +441,7 @@
 				"primary-attribute"
 			],
 			"tooltip": "+6 Agility",
-			"icon": null,
+			"icon": "btnboots",
 			"components": []
 		},
 		{
@@ -454,7 +454,7 @@
 				"primary-attribute"
 			],
 			"tooltip": "+6 Strength",
-			"icon": null,
+			"icon": "btnbelt",
 			"components": []
 		},
 		{
@@ -480,7 +480,7 @@
 				"all-stats"
 			],
 			"tooltip": "+6 All Stats",
-			"icon": null,
+			"icon": "btnenchantedgemstone",
 			"components": []
 		},
 		{
@@ -519,7 +519,7 @@
 				"mastery"
 			],
 			"tooltip": "+6 Mastery",
-			"icon": null,
+			"icon": "btnsorceressadept",
 			"components": []
 		},
 		{
@@ -532,7 +532,7 @@
 				"mastery"
 			],
 			"tooltip": "+10 Mastery",
-			"icon": null,
+			"icon": "btnsorceressmaster",
 			"components": []
 		},
 		{
@@ -723,7 +723,7 @@
 				"mana-regen"
 			],
 			"tooltip": "+120 Health\n+80 Mana\n|c005ddf26Equip: Your spellcasts refund 10% of their mana cost.|r",
-			"icon": null,
+			"icon": "btnnecromanceradept",
 			"components": []
 		},
 		{
@@ -779,7 +779,7 @@
 				"primary-attribute"
 			],
 			"tooltip": "+5 to Primary Attribute\n+4% Haste",
-			"icon": null,
+			"icon": "btnspellshieldamulet",
 			"components": []
 		},
 		{
@@ -3139,7 +3139,7 @@
 				"taunting"
 			],
 			"tooltip": "+30% Attack Speed\n+6 Armor\n|c005ddf26Equip: Your attacks restore 3% of your maximum health. This is a Healing Type effect.|r\n|c005ddf26Equip: Your Basic Attacks have 15% chance to Stun your opponent for 1 second.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 25%.|r\n|c005ddf26Equip: Brushes off Stun, Curse, Sleep and Root effects 2 times per second.|r",
-			"icon": null,
+			"icon": "btndocmastertraining",
 			"components": [
 				"I011",
 				"I06A",

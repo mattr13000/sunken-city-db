@@ -76,7 +76,14 @@ describe('icons', () => {
 		expect(names.filter(iconName => !iconFileExists(iconName))).toEqual([]);
 	});
 
-	it('returns no URL for an icon missing from the map', () => {
+	it('gives every glyph, item and category an icon, base-game ones included', () => {
+		const entriesWithoutIcon = [...listGlyphs(), ...listShopItems(), ...listCategories()].filter(
+			entry => !entry.icon,
+		);
+		expect(entriesWithoutIcon.map(entry => entry.name)).toEqual([]);
+	});
+
+	it('returns no URL for an icon missing from the map and the game', () => {
 		expect(iconUrl(null)).toBeNull();
 		expect(iconUrl('btnplatebar', '/base/')).toBe('/base/icons/btnplatebar.webp');
 	});

@@ -66,6 +66,11 @@ describe('class database', () => {
 		expect(missingFiles).toEqual([]);
 	});
 
+	it('gives every class its hero and specialization icon, base-game ones included', () => {
+		const classesWithoutIcon = listClasses().filter(heroClass => !heroClass.icon || !heroClass.specIcon);
+		expect(classesWithoutIcon.map(heroClass => heroClass.name)).toEqual([]);
+	});
+
 	it('drops the empty cooldown line the game fills at runtime', () => {
 		const tooltips = listClasses().flatMap(heroClass => heroClass.abilities.map(ability => ability.tooltip));
 		expect(tooltips.filter(tooltip => /Cooldown: ?(\|r)?\s*$/.test(tooltip))).toEqual([]);
