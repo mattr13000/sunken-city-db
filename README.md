@@ -2,7 +2,7 @@
 
 A static website listing the 21 playable classes of the Warcraft III map **Sunken City** (v2.5.2e): specializations, what Mastery does in each one, the 18 talents of each class and their abilities, plus the 32 glyphs and the 169 shop items with their filter categories and recipes. All data is extracted from the map file itself.
 
-Built with [Astro](https://astro.build) as plain static HTML: one page per class (`/classes/rogue/`), a Mastery overview (`/mastery/`), the glyphs (`/glyphs/`) and the shop items with the in-game combinable filters (`/items/?categories=armor,health&match=any`). Hero pages list abilities, specializations and talents in one table. The glyph page lists every effect in one table with type and text filters. Drops & rewards (`/drops/`) lists 296 items with their full effects and sources, with type, class, stat and text filters.
+Built with [Astro](https://astro.build) as plain static HTML: one page per class (`/classes/rogue/`), a Mastery overview (`/mastery/`), the glyphs (`/glyphs/`) and the shop items with the in-game combinable filters (`/items/?categories=armor,health&match=any`). Hero pages list abilities, specializations and talents in one table. The shop table shows full effects, prices and recipe links, with type and text filters and sorting within each section. The glyph page lists every effect in one table with type and text filters. Drops & rewards (`/drops/`) lists 296 items with their full effects and sources, with type, class, stat and text filters.
 
 Site search includes every drop and reward by name and opens the matching row. The home Items panel also links to the full list.
 

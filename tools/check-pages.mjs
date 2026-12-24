@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { descriptionParts } from '../src/lib/hero-text.js';
 import { groupAbilities, talentRequirements } from '../src/lib/specializations.js';
+import { countComponents, groupShopItems, listCategories, listRecipesUsing } from '../src/lib/shop.js';
 import { tooltipToPlainText } from '../src/lib/tooltip.js';
 
 const root = new URL('https://mattr13000.github.io/sunken-city-db/');
@@ -266,3 +267,58 @@ for (const [, group, body] of dropGroups) {
 assert(dropsTables[0][1].includes('Each player must own Pot of Greed to add their own class'));
 assert(dropsTables[0][1].includes('Random drops from creatures, bosses and chests'));
 console.log('Checked one drops table, all 296 anchors, names, icons, effects and source notes.');
+
+const shopHtml = readFileSync('dist/items/index.html', 'utf8');
+const shopTables = [...shopHtml.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)];
+assert.equal(shopTables.length, 1, 'Expected one shop table');
+const shopGroups = [...shopTables[0][1].matchAll(/<tbody\b[^>]*data-section="([^"]+)"[^>]*>([\s\S]*?)<\/tbody>/g)];
+const expectedGroups = groupShopItems();
+const shopCategories = new Map(listCategories().map(({ id, name }) => [id, name]));
+assert.deepEqual(
+	shopGroups.map(([, type]) => type),
+	expectedGroups.map(({ type }) => type),
+);
+for (const [index, [, type, body]] of shopGroups.entries()) {
+	const { label, items } = expectedGroups[index];
+	const [heading, ...rows] = rowsIn(body);
+	assert.equal(visibleText(heading[2]), `${label} ${items.length} items`);
+	assert.equal(rows.length, items.length, type);
+	for (const [position, shopItem] of items.entries()) {
+		const [, attributes, row] = rows[position];
+		assert(attributes.includes(`id="item-${shopItem.id}"`), shopItem.id);
+		assert.match(cell(row, 'entry-icon'), /<img\b/, shopItem.id);
+		assert.equal(visibleText(entryPart(row, 'span', 'entry-name')), shopItem.name);
+		assert.equal(visibleText(entryPart(row, 'div', 'price')), `${shopItem.cost} g`);
+		assert.equal(visibleText(entryPart(row, 'div', 'effect')), mapText(shopItem.tooltip), shopItem.id);
+		assert.equal(
+			visibleText(entryPart(row, 'div', 'shop-categories')),
+			shopItem.categories.map(id => shopCategories.get(id)).join(' · '),
+		);
+		if (type === 'relic') {
+			assert.equal(visibleText(entryPart(row, 'span', 'type')), shopItem.kind);
+		}
+		const components = countComponents(shopItem);
+		const recipes = listRecipesUsing(shopItem.id);
+		assert.deepEqual(
+			findAll(row, /href="#item-([^"]+)"/g),
+			[...components.map(component => component.shopItem.id), ...recipes.map(recipe => recipe.id)],
+			shopItem.id,
+		);
+		const recipeLines = [...row.matchAll(/<p class="recipe"[^>]*>([\s\S]*?)<\/p>/g)].map(([, line]) =>
+			visibleText(line),
+		);
+		assert.deepEqual(
+			recipeLines,
+			[
+				components.length &&
+					'Built from ' +
+						components
+							.map(({ shopItem: component, count }) => (count > 1 ? `${count} × ` : '') + component.name)
+							.join(' + '),
+				recipes.length && 'Used in ' + recipes.map(recipe => recipe.name).join(', '),
+			].filter(Boolean),
+			shopItem.id,
+		);
+	}
+}
+console.log('Checked one shop table, all 169 rows and their effect, price, category and recipe details.');

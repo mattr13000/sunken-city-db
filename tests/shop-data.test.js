@@ -9,6 +9,7 @@ import {
 	countComponents,
 	findShopItem,
 	groupGlyphsByType,
+	groupShopItems,
 	listCategories,
 	listGlyphs,
 	listShopItems,
@@ -97,4 +98,25 @@ describe('countComponents', () => {
 			['I08W', 1],
 		]);
 	});
+});
+
+const RELIC_COUNT = 13;
+const EPIC_COUNT = 108;
+const RARE_COUNT = 24;
+const UNCOMMON_COUNT = 22;
+
+it('groups the shop in reference order', () => {
+	expect(groupShopItems().map(({ type, items }) => [type, items.length])).toEqual([
+		['relic', RELIC_COUNT],
+		['epic', EPIC_COUNT],
+		['rare', RARE_COUNT],
+		['uncommon', UNCOMMON_COUNT],
+		['other', 2],
+	]);
+	expect(
+		groupShopItems()
+			.at(-1)
+			.items.map(item => item.name)
+			.sort(),
+	).toEqual(['Endless Treasure Chest', 'Sapphire']);
 });

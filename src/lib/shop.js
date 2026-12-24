@@ -1,7 +1,7 @@
 // Read-only access to the extracted glyphs and item shop (src/data/glyphs.json and items.json, from tools/extract).
 
-import glyphData from '../data/glyphs.json';
-import itemData from '../data/items.json';
+import glyphData from '../data/glyphs.json' with { type: 'json' };
+import itemData from '../data/items.json' with { type: 'json' };
 
 export const GLYPH_TYPE_ORDER = ['Offensive', 'Defensive', 'Support', 'Utility'];
 
@@ -53,4 +53,24 @@ export function countComponents(shopItem) {
 		counts.set(componentId, (counts.get(componentId) ?? 0) + 1);
 	}
 	return [...counts].map(([componentId, count]) => ({ shopItem: findShopItem(componentId), count }));
+}
+
+const SHOP_TYPES = [
+	{ type: 'relic', label: 'Relics' },
+	{ type: 'epic', label: 'Epic', color: '#7c2abb' }, // color-literal-ok -- extracted item classification
+	{ type: 'rare', label: 'Rare', color: '#1e53c9' }, // color-literal-ok -- extracted item classification
+	{ type: 'uncommon', label: 'Uncommon', color: '#40da00' }, // color-literal-ok -- extracted item classification
+	{ type: 'other', label: 'Other' },
+];
+
+export function groupShopItems() {
+	const groups = SHOP_TYPES.map(({ type, label }) => ({ type, label, items: [] }));
+	for (const [position, shopItem] of listShopItems().entries()) {
+		const index =
+			shopItem.kind !== 'Shop Item'
+				? 0
+				: SHOP_TYPES.findIndex(group => group.color && group.color === shopItem.color);
+		(groups[index] ?? groups.at(-1)).items.push({ ...shopItem, position });
+	}
+	return groups;
 }

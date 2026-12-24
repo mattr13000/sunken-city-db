@@ -3,7 +3,17 @@
 import Icon from './Icon.astro';
 import { tooltipToHtml } from '../lib/tooltip.js';
 
+interface ShopDetails {
+	cost: number;
+	position: number;
+	categories: string[];
+	categoryNames: string[];
+	search: string;
+	recipes: { label: string; separator: string; links: { id: string; name: string; count?: number }[] }[];
+}
+
 interface Row {
+	shop?: ShopDetails;
 	id?: string;
 	name: string;
 	icon?: string;
@@ -57,10 +67,14 @@ const { label, sections } = Astro.props;
 				<tr id={row.id} class:list={{ label: row.label }} data-section={section.section}
 					data-in={(row.owners ?? section.owners)?.join(' ')}
 					data-class={row.classId} data-stats={row.stats?.join(' ')}
+					data-cost={row.shop?.cost} data-position={row.shop?.position}
+					data-categories={row.shop?.categories.join(' ')} data-search={row.shop?.search}
+					data-name={row.shop ? row.name : undefined}
 					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
 					<td class="entry-icon">{!row.label && <Icon name={row.icon} size={28} fallbackLabel={row.name} />}</td>
 					<th scope="row" class="name">
 						<span class="entry-name">{row.name}</span>
+						{row.shop && <div class="price">{row.shop.cost} g</div>}
 						{(row.key || row.type) && (
 							<div class="ability-meta">
 								{row.key && <Fragment><span class="visually-hidden">Key </span><span class="key">{row.key}</span></Fragment>}
@@ -68,6 +82,7 @@ const { label, sections } = Astro.props;
 								{row.type && <span class="type"><Fragment set:html={tooltipToHtml(row.type)} /></span>}
 							</div>
 						)}
+						{row.shop && <div class="shop-categories">{row.shop.categoryNames.join(' \u00b7 ')}</div>}
 						{row.note && <small>{row.note}</small>}
 						{row.needs && <span class="requirement" hidden>{row.needs}</span>}
 					</th>
@@ -75,6 +90,18 @@ const { label, sections } = Astro.props;
 						<div class="effect">
 							{row.effect.map(text => <p><Fragment set:html={tooltipToHtml(text)} /></p>)}
 						</div>
+						{row.shop?.recipes.filter(recipe => recipe.links.length).map(recipe => (
+							<p class="recipe">
+								{recipe.label}{' '}
+								{recipe.links.map(({ id, name, count }, index) => (
+									<Fragment>
+										{index > 0 && recipe.separator}
+										{count && count > 1 ? `${count} × ` : ''}
+										<a href={`#item-${id}`}>{name}</a>
+									</Fragment>
+								))}
+							</p>
+						))}
 						{!!row.values?.length && (
 							<div class="values">
 								{row.values.map(text => <span><Fragment set:html={tooltipToHtml(text)} /></span>)}
@@ -123,6 +150,10 @@ const { label, sections } = Astro.props;
 	.ability-meta { font-weight: 400; }
 	.ability-meta .key { white-space: nowrap; }
 	.values { display: flex; flex-wrap: wrap; column-gap: var(--space-3); margin-top: var(--space-1); }
+	.price, .shop-categories { font-weight: 400; font-size: var(--font-size-tiny); }
+	.price { color: var(--color-gold); }
+	.shop-categories, .recipe { color: var(--color-text-muted); }
+	.recipe { margin: var(--space-1) 0 0; }
 	.effect p { margin: 0; }
 	.effect p + p { margin-top: var(--space-1); }
 	tr[id] { scroll-margin-block-start: calc(var(--reference-filter-height, 0px) + var(--space-1)); }

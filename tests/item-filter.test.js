@@ -66,3 +66,10 @@ describe('filter query', () => {
 		expect(writeFilterQuery({ categories: [], mode: MATCH_ALL, query: '' })).toBe('');
 	});
 });
+
+it('round trips a known shop type and drops unknown types', () => {
+	const filter = readFilterQuery('?type=epic&q=ring', knownIds);
+	expect(filter.type).toBe('epic');
+	expect(writeFilterQuery(filter)).toBe('?type=epic&q=ring');
+	expect(readFilterQuery('?type=invalid', knownIds).type).toBeUndefined();
+});
