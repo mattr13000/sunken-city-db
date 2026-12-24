@@ -20,10 +20,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from casc import GameStorage  # noqa: E402
-from classes import append_specialization_abilities, build_class, find_hero_branches, icon_paths, plain  # noqa: E402
+from classes import (append_priest_inner_faith, append_specialization_abilities, append_unit_abilities, build_class,  # noqa: E402
+                     find_hero_branches, icon_paths, plain, specialization_icon_paths)
 from drops import build_drops  # noqa: E402
 from mpq import MapArchive  # noqa: E402
-from objects import fill_default_icons, load_objects, parse_strings  # noqa: E402
+from objects import ability_defaults, fill_default_icons, load_objects, parse_strings  # noqa: E402
 from shop import build_glyphs, build_shop, shop_icon_paths  # noqa: E402
 
 ICON_SIZE_IN_PIXELS = 64
@@ -51,15 +52,28 @@ def main():
     except ValueError as error:
         sys.exit(str(error))
     paths.extend(item['icon'] for item in drops if item['icon'])
+    append_unit_abilities(branches, objects)
+    append_priest_inner_faith(branches, script, objects['abilities'])
+    spec_icons = specialization_icon_paths(script)
+    specialization_paths = list(dict.fromkeys(path for levels in spec_icons.values() for path in levels.values()))
+    paths.extend(icon_paths(branches, objects))
+    paths.extend(specialization_paths)
     icons = write_icons([archive, game], list(dict.fromkeys(paths)), arguments.icons_dir)
+    for path in specialization_paths:
+        if path not in icons['names']:
+            print(f'Missing specialization icon: {path}')
     for item in drops:
         icon = icons['names'].get(item['icon'])
-        if icon is None:
+        if icon is None and not arguments.no_game:
             sys.exit(f"Missing drop icon for {item['id']}: {item['icon']}")
         item['icon'] = icon
     map_name = read_map_name(archive)
+    defaults = ability_defaults(game)
     database = {
-        'classes': {'map': map_name, 'classes': [build_class(branch, objects, icons['names']) for branch in branches]},
+        'classes': {
+            'map': map_name,
+            'classes': [build_class(branch, objects, icons['names'], spec_icons, defaults) for branch in branches],
+        },
         'glyphs': {'map': map_name, 'glyphs': build_glyphs(objects['items'], icons['names'])},
         'drops': {'map': map_name, 'items': drops},
         'items': dict({'map': map_name}, **build_shop(script, objects['items'], icons['names'])),

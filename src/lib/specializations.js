@@ -2,6 +2,12 @@
 import { tooltipToPlainText } from './tooltip.js';
 
 const abilityAliases = { Backdraft: 'Backdraft (Fire)', 'Tree of Life': 'Tree of Life Form' };
+// Inner Faith swaps in the map trigger without a matching specialization effect line.
+const innerFaithPositions = new Map([
+	['A0CP', 0],
+	['A0KI', 1],
+	['A0GS', 2],
+]);
 
 const partialTalents = new Set([
 	'I0OD', // Illusions still trigger from other abilities.
@@ -49,6 +55,8 @@ function abilityOwnership(hero, replacements) {
 		let owners = positions.filter(position => !replacedBy.some(swap => swap.position === position));
 		if (broughtBy.length) {
 			owners = broughtBy.map(swap => swap.position);
+		} else if (hero.id === 'priest' && innerFaithPositions.has(ability.id)) {
+			owners = [innerFaithPositions.get(ability.id)];
 		} else if (hero.abilities.filter(record => record.name === ability.name).length === positions.length) {
 			owners = [variant];
 		}

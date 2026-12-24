@@ -11,6 +11,27 @@ const CLASSES_PER_ATTRIBUTE = 7;
 const MINIMUM_TALENTS = 15;
 const MAXIMUM_TALENTS = 18;
 const SPECIALIZATION_REPLACEMENT_COUNT = 21;
+const SPECIALIZATION_COUNT = 59;
+const EXTRA_ABILITY_COUNT = 24;
+const EXTRA_ABILITIES = {
+	warrior: ['A0KS'],
+	paladin: ['A08S', 'A0JL'],
+	'death-knight': ['A0I9'],
+	monk: ['A0FE', 'A0QV'],
+	tidewarrior: ['A0HI'],
+	'dragon-sentinel': ['A0HW', 'A0B4'],
+	rogue: ['A0JP'],
+	hunter: ['A0HC'],
+	windmaster: ['A021'],
+	'feral-druid': ['A0MN'],
+	berserker: ['A0L0', 'A016', 'A004'],
+	'demon-hunter': ['A0CK'],
+	siren: ['A0D2'],
+	priest: ['A0CP', 'A0KI', 'A0GS'],
+	mage: ['A04Z'],
+	necromancer: ['A0BS'],
+	'witch-doctor': ['A0QN'],
+};
 
 describe('class database', () => {
 	it('lists the 21 playable classes, 7 per attribute', () => {
@@ -81,7 +102,7 @@ describe('class database', () => {
 		const names = listClasses()
 			.flatMap(heroClass => [
 				heroClass.icon,
-				heroClass.specIcon,
+				...heroClass.specializations.map(spec => spec.icon),
 				...heroClass.talents.map(talent => talent.icon),
 				...heroClass.abilities.map(ability => ability.icon),
 			])
@@ -93,9 +114,44 @@ describe('class database', () => {
 		expect(missingFiles).toEqual([]);
 	});
 
-	it('gives every class its hero and specialization icon, base-game ones included', () => {
-		const classesWithoutIcon = listClasses().filter(heroClass => !heroClass.icon || !heroClass.specIcon);
-		expect(classesWithoutIcon.map(heroClass => heroClass.name)).toEqual([]);
+	it('gives each hero and specialization an icon except the Tidewarrior Guardian', () => {
+		expect(listClasses().every(heroClass => heroClass.icon)).toBe(true);
+		const specs = listClasses().flatMap(heroClass => heroClass.specializations);
+		expect(specs).toHaveLength(SPECIALIZATION_COUNT);
+		expect(specs.filter(spec => !spec.icon)).toEqual([expect.objectContaining({ name: 'Guardian', icon: null })]);
+		expect(findClass('tidewarrior').specializations).toEqual([
+			expect.objectContaining({ name: 'Myrmidon', icon: 'btnguardianspec' }),
+			expect.objectContaining({ name: 'Guardian', icon: null }),
+		]);
+	});
+
+	it('appends the additional unit abilities and filters stale and generic abilities', () => {
+		expect(Object.values(EXTRA_ABILITIES).flat()).toHaveLength(EXTRA_ABILITY_COUNT);
+		for (const [id, abilityIds] of Object.entries(EXTRA_ABILITIES)) {
+			const added = findClass(id).abilities.slice(-abilityIds.length);
+			expect(added.map(ability => ability.id)).toEqual(abilityIds);
+			expect(added.every(ability => ability.icon)).toBe(true);
+		}
+		for (const ability of listClasses().flatMap(heroClass => heroClass.abilities)) {
+			expect(['A06A', 'A0BU', 'A0H2']).not.toContain(ability.id);
+			expect(['Attribute Bonus', 'Inspect']).not.toContain(ability.name);
+			for (const value of [ability.mana, ability.cooldown]) {
+				expect(value === null || (Number.isFinite(value) && value > 0)).toBe(true);
+			}
+		}
+	});
+
+	it('records rank one Hunter costs and cooldowns, including each Call Pet variant', () => {
+		expect(findClass('hunter').abilities.map(({ name, mana, cooldown }) => ({ name, mana, cooldown }))).toEqual([
+			{ name: 'Call Pet', mana: 30, cooldown: 30 },
+			{ name: 'Steel Trap', mana: 20, cooldown: 7 },
+			{ name: 'Serpent Sting', mana: 15, cooldown: 8 },
+			{ name: 'Bestial Wrath', mana: 20, cooldown: 15 },
+			{ name: 'Multi-Shot', mana: 10, cooldown: 7 },
+			{ name: 'Call Pet', mana: 30, cooldown: 30 },
+			{ name: 'Call Pet', mana: 30, cooldown: 30 },
+			{ name: 'Aspect of the Eagle', mana: null, cooldown: null },
+		]);
 	});
 
 	it('drops the empty cooldown line the game fills at runtime', () => {

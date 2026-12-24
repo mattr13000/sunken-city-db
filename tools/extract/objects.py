@@ -144,6 +144,31 @@ def fill_default_icons(objects, game):
                 game_object['fields'][field_id] = {0: default_icon}
 
 
+def ability_defaults(game):
+    """Read rank 1 mana and cooldown by base ability alias from AbilityData.slk."""
+    if game is None:
+        return {}
+    rows = {}
+    row = 1
+    for line in _decode(game.read('units\\abilitydata.slk') or b'').splitlines():
+        match = re.match(r'C;X(\d+)(?:;Y(\d+))?;K(.*)', line)
+        if match:
+            column, new_row, value = match.groups()
+            row = int(new_row) if new_row else row
+            rows.setdefault(row, {})[column] = value.strip('"').strip()
+    columns = {name: column for column, name in rows.pop(1, {}).items()}
+    if not columns:
+        return {}
+    return {
+        cells[columns['alias']]: {
+            field_id: float(cells[columns[name]])
+            for field_id, name in (('amcs', 'Cost1'), ('acdn', 'Cool1'))
+            if cells.get(columns[name], '-') not in ('', '-')
+        }
+        for cells in rows.values() if columns['alias'] in cells
+    }
+
+
 def _read_profile_values(buffer, key):
     """{object id: first value of key} from a game profile file ('[gcel]' sections of 'Key=value' lines)."""
     values, section = {}, None

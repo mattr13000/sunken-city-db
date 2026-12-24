@@ -1,10 +1,27 @@
 // Verify specialization ownership and talent requirements against the extracted heroes.
 import { describe, expect, it } from 'vitest';
 
-import { listClasses } from '../src/lib/classes.js';
+import { findClass, listClasses } from '../src/lib/classes.js';
 import { groupAbilities, talentRequirements } from '../src/lib/specializations.js';
 
 const PLAYABLE_CLASS_COUNT = 21;
+
+it('gives each Priest specialization exactly its own Inner Faith variant', () => {
+	const { common, specializations } = groupAbilities(findClass('priest'));
+	const innerFaith = entries => entries.filter(({ ability }) => ability.name.startsWith('Inner Faith: '));
+	expect(innerFaith(common)).toEqual([]);
+	expect(
+		specializations.map(({ name, abilities }) => [
+			name,
+			innerFaith(abilities).map(({ ability }) => [ability.id, ability.name]),
+		]),
+	).toEqual([
+		['Discipline', [['A0CP', 'Inner Faith: Atonement']]],
+		['Holy', [['A0KI', 'Inner Faith: Apotheosis']]],
+		['Shadow', [['A0GS', 'Inner Faith: Shadow Form']]],
+	]);
+});
+
 const exceptionIds = [
 	'I0OD',
 	'I0PB',
@@ -88,8 +105,11 @@ const swappedAbilities = [
 	['Druid', 'Starfall', [1], 'Tree of Life Form', ['Restoration']],
 	['Priest', 'Radiance', [0, 1], null, ['Shadow']],
 	['Priest', 'Shadow Word: Pain', [0, 2], null, ['Holy']],
+	['Priest', 'Inner Faith: Atonement', [0], null, ['Holy', 'Shadow']],
 	['Priest', 'Lightwell', [1], 'Shadow Word: Pain', ['Discipline', 'Shadow']],
+	['Priest', 'Inner Faith: Apotheosis', [1], null, ['Discipline', 'Shadow']],
 	['Priest', 'Void Rift', [2], 'Radiance', ['Discipline', 'Holy']],
+	['Priest', 'Inner Faith: Shadow Form', [2], null, ['Discipline', 'Holy']],
 	['Mage', 'Blizzard', [0], null, ['Arcane', 'Fire']],
 	['Mage', 'Evocation', [1], 'Blizzard', ['Frost', 'Fire']],
 	['Mage', 'Hydra', [2], 'Blizzard', ['Frost', 'Arcane']],
