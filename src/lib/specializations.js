@@ -132,3 +132,19 @@ export function talentRequirements(hero) {
 		return { talent, needsAny, unusableIn };
 	});
 }
+
+const hotkeyOrder = ['D', 'F', 'Q', 'W', 'E', 'R'];
+
+function abilityOrder({ ability }) {
+	if (!ability.hotkey) return hotkeyOrder.length + 1;
+	const index = hotkeyOrder.indexOf(ability.hotkey);
+	return index < 0 ? hotkeyOrder.length : index;
+}
+
+export function specializationAbilities(hero, groups = groupAbilities(hero)) {
+	return groups.specializations.map(({ abilities, position }) =>
+		[...groups.common.filter(entry => entry.positions.includes(position)), ...abilities].sort(
+			(left, right) => abilityOrder(left) - abilityOrder(right),
+		),
+	);
+}

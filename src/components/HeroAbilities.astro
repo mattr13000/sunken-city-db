@@ -1,0 +1,73 @@
+---
+// Render every ability once and render a separate tile row for each specialization.
+import Icon from './Icon.astro';
+import { tooltipToHtml, tooltipToPlainText } from '../lib/tooltip.js';
+import { tooltipParts } from '../lib/hero-text.js';
+
+const { lists } = Astro.props;
+const entries = [...new Map(lists.flat().map(entry => [entry.ability.id, entry])).values()];
+---
+
+<section class="ability-box" aria-labelledby="abilities-heading">
+	<header><h2 id="abilities-heading">Abilities</h2><span data-current-spec></span></header>
+	<div class="ability-set">
+		<div class="hero-stack">
+			{lists.map((list, position) => (
+				<div class="hero-tiles" data-ability-tiles aria-label="Abilities">
+					{list.map(({ ability }) => (
+						<button type="button" class="hero-tile" id={`ability-tile-${position}-${ability.id}`} aria-controls={'ability-' + ability.id}>
+							{ability.hotkey && <kbd><span class="visually-hidden">Key </span>{ability.hotkey}</kbd>}
+							<Icon name={ability.icon} size={48} fallbackLabel={ability.name} />
+							<span>{ability.name}</span>
+						</button>
+					))}
+				</div>
+			))}
+		</div>
+		<div class="hero-stack ability-stack">
+			{entries.map(({ ability, replaces }) => {
+				const { type, values, paragraphs } = tooltipParts(ability.tooltip);
+				const visibleType = tooltipToPlainText(type) !== 'N/A' && type;
+				return (
+					<section id={'ability-' + ability.id} data-ability-panel data-family={ability.name.startsWith('Inner Faith:') ? 'Inner Faith' : ability.name} data-replaces={replaces ?? undefined}>
+						<div class="ability-head">
+							<Icon name={ability.icon} size={40} fallbackLabel={ability.name} />
+							<div>
+								<h3>{ability.name}</h3>
+								<div class="meta">
+									{ability.hotkey && <span>Key <b>{ability.hotkey}</b></span>}
+									{!ability.hotkey ? <span>Passive</span> : visibleType && <span class="type" set:html={tooltipToHtml(visibleType)} />}
+									{ability.mana != null && <span>Mana <b class="mana">{ability.mana}</b></span>}
+									{ability.cooldown != null && <span>Cooldown <b>{ability.cooldown}s</b></span>}
+									{replaces && <span>Replaces {replaces}</span>}
+								</div>
+							</div>
+						</div>
+						<div class="ability-text">{paragraphs.map(text => <p set:html={tooltipToHtml(text)} />)}</div>
+						{values.length > 0 && <ul class="ability-values">{values.map(text => <li set:html={tooltipToHtml(text)} />)}</ul>}
+					</section>
+				);
+			})}
+		</div>
+	</div>
+</section>
+
+<style>
+	.ability-box { margin-bottom: var(--space-3); border: 1px solid var(--color-border); background: var(--color-surface); }
+	header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding: 5px var(--space-2); background: var(--color-title-bar); border-bottom: 1px solid var(--color-border); }
+	header h2 { margin: 0; padding: 0; border: 0; background: none; font-size: var(--font-size-band); }
+	header span { color: var(--color-mastery-label); }
+	.ability-set { padding: var(--space-2); }
+	.ability-stack { margin-top: 4px; background: var(--color-reference-black); border: 1px solid var(--color-border); }
+	.ability-stack section { padding: var(--space-3); min-width: 0; }
+	.ability-head { display: flex; gap: var(--space-3); align-items: center; margin-bottom: var(--space-2); }
+	h3 { margin: 0 0 2px; font-size: var(--font-size-section); color: var(--color-tooltip-title); }
+	.meta { display: flex; flex-wrap: wrap; column-gap: var(--space-4); color: var(--color-text-muted); }
+	.meta b { color: var(--color-text); }
+	.meta .mana { color: var(--color-attribute-intelligence); }
+	.ability-text { max-width: 110ch; }
+	.ability-text p { margin: 0; }
+	.ability-text p + p { margin-top: var(--space-2); }
+	.ability-values { display: flex; flex-wrap: wrap; gap: 2px var(--space-6); margin: var(--space-3) 0 0; padding: var(--space-2) 0 0; border-top: 1px solid var(--color-row-line); list-style: none; color: var(--color-text-muted); }
+	@media (max-width: 480px) { .ability-stack section { padding: var(--space-2); } }
+</style>

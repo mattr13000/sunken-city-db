@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { findClass, listClasses } from '../src/lib/classes.js';
-import { groupAbilities, talentRequirements } from '../src/lib/specializations.js';
+import { groupAbilities, specializationAbilities, talentRequirements } from '../src/lib/specializations.js';
 
 const PLAYABLE_CLASS_COUNT = 21;
 
@@ -219,4 +219,25 @@ describe('talentRequirements', () => {
 		expect([...result.needsAny].sort()).toEqual([...needsAny].sort());
 		expect(result.unusableIn).toEqual(unusableIn);
 	});
+});
+
+it('orders Hunter abilities by key with one Call Pet variant and its passive last', () => {
+	const lists = specializationAbilities(findClass('hunter'));
+	expect(lists.map(list => list[0].ability.id)).toEqual(['A0ME', 'A00N', 'A0MF']);
+	for (const list of lists) {
+		expect(list.map(({ ability }) => ability.hotkey)).toEqual(['D', 'F', 'Q', 'W', 'E', null]);
+		expect(list.at(-1).ability.id).toBe('A0HC');
+	}
+});
+
+it('lists a replaced ability only for the specializations that can use it', () => {
+	const lists = specializationAbilities(findClass('feral-druid'));
+	const forms = lists.map(list =>
+		list.filter(({ ability }) => ['Ferocity', 'Bear Form', 'Cat Form'].includes(ability.name)),
+	);
+	expect(forms.map(list => list.map(({ ability, replaces }) => [ability.name, replaces]))).toEqual([
+		[['Ferocity', null]],
+		[['Bear Form', 'Ferocity']],
+		[['Cat Form', 'Ferocity']],
+	]);
 });

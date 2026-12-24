@@ -1,13 +1,12 @@
 ---
 // Render the filter groups and text search for one reference table.
-import { tooltipToHtml } from '../lib/tooltip.js';
 
 interface Props {
 	groups: {
 		name: string;
 		label: string;
 		kind?: 'select';
-		options: { value: string; label: string; roles?: string; position?: number }[];
+		options: { value: string; label: string }[];
 	}[];
 }
 
@@ -27,8 +26,8 @@ const { groups } = Astro.props;
 			<legend>{group.label}</legend>
 			{group.options.map(option => (
 				<label>
-					<input type="radio" name={group.name} value={option.value} checked={!option.value} data-position={option.position} />
-					<span>{option.label}{option.roles && <small>{' '}<Fragment set:html={tooltipToHtml(option.roles)} /></small>}</span>
+					<input type="radio" name={group.name} value={option.value} checked={!option.value} />
+					<span>{option.label}</span>
 				</label>
 			))}
 		</fieldset>

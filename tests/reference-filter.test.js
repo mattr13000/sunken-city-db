@@ -2,13 +2,13 @@
 import { expect, test } from 'vitest';
 import { matchesRow, readReferenceQuery, writeReferenceQuery } from '../src/lib/reference-filter.js';
 
-test('combines section, specialization and case-insensitive text', () => {
-	const row = { show: 'specs', spec: ['0', '2'], text: 'Fire Stuns' };
-	expect(matchesRow(row, { show: 'specs', spec: 'emerald', q: ' STUN ' }, '2')).toBe(true);
-	expect(matchesRow(row, { show: 'specs', spec: 'ruby', q: '' }, '1')).toBe(false);
+test('combines section and case-insensitive text', () => {
+	const row = { show: 'specs', text: 'Fire Stuns' };
+	expect(matchesRow(row, { show: 'specs', q: ' STUN ' })).toBe(true);
+	expect(matchesRow(row, { show: 'talents', q: '' })).toBe(false);
 	expect(matchesRow(row, { show: 'abilities', q: '' })).toBe(false);
 	expect(matchesRow(row, { q: 'heal' })).toBe(false);
-	expect(matchesRow({ show: 'talents', text: 'Fire' }, { q: 'fire' }, '2')).toBe(true);
+	expect(matchesRow({ show: 'talents', text: 'Fire' }, { q: 'fire' })).toBe(true);
 });
 
 test('combines type and class with any stat in a row', () => {

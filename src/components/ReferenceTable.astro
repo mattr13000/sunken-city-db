@@ -24,10 +24,8 @@ interface Row {
 	type?: string;
 	effect: string[];
 	values?: string[];
-	owners?: number[];
 	unusableIn?: number[];
 	needs?: string;
-	label?: boolean;
 }
 
 interface Props {
@@ -36,9 +34,7 @@ interface Props {
 		id?: string;
 		section: string;
 		title: string;
-		roles?: string;
 		description?: string;
-		owners?: number[];
 		rows: Row[];
 	}[];
 }
@@ -55,23 +51,21 @@ const { label, sections } = Astro.props;
 		</tr>
 	</thead>
 	{sections.map(section => (
-		<tbody data-section={section.section} data-in={section.owners?.join(' ')}>
-			<tr class="group" id={section.id} data-section={section.section} data-in={section.owners?.join(' ')}>
+		<tbody data-section={section.section}>
+			<tr class="group" id={section.id} data-section={section.section}>
 				<th scope="rowgroup" colspan="3">
 					<h2>{section.title}</h2>
-					{section.roles && <Fragment>{' '}<span class="roles"><Fragment set:html={tooltipToHtml(section.roles)} /></span></Fragment>}
 					{section.description && <Fragment>{' '}<span class="description"><Fragment set:html={tooltipToHtml(section.description)} /></span></Fragment>}
 				</th>
 			</tr>
 			{section.rows.map(row => (
-				<tr id={row.id} class:list={{ label: row.label }} data-section={section.section}
-					data-in={(row.owners ?? section.owners)?.join(' ')}
+				<tr id={row.id} data-section={section.section}
 					data-class={row.classId} data-stats={row.stats?.join(' ')}
 					data-cost={row.shop?.cost} data-position={row.shop?.position}
 					data-categories={row.shop?.categories.join(' ')} data-search={row.shop?.search}
 					data-name={row.shop ? row.name : undefined}
 					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
-					<td class="entry-icon">{!row.label && <Icon name={row.icon} size={28} fallbackLabel={row.name} />}</td>
+					<td class="entry-icon"><Icon name={row.icon} size={28} fallbackLabel={row.name} /></td>
 					<th scope="row" class="name">
 						<span class="entry-name">{row.name}</span>
 						{row.shop && <div class="price">{row.shop.cost} g</div>}
@@ -136,11 +130,9 @@ const { label, sections } = Astro.props;
 		font-size: var(--font-size-band);
 	}
 	.group h2 { display: inline; margin: 0; padding: 0; border: 0; font-size: inherit; }
-	.roles, .description { font-size: var(--font-size-small); font-weight: 400; }
-	.roles { background: var(--color-reference-black); padding-inline: var(--space-1); }
-	.description { color: var(--color-text-muted); }
+	.description { font-size: var(--font-size-small); font-weight: 400; color: var(--color-text-muted); }
 	.name { color: var(--color-tooltip-title); }
-	.name small, .label .name { color: var(--color-mastery-label); }
+	.name small { color: var(--color-mastery-label); }
 	.name small { display: block; font-weight: 400; }
 	.requirement { display: block; font-weight: 400; color: var(--color-mastery-label); }
 	.unavailable .name, .unavailable .effect { color: var(--color-text-muted); }
@@ -174,6 +166,5 @@ const { label, sections } = Astro.props;
 		.name { grid-column: 2; }
 		td:empty { display: none; }
 		td:not(.entry-icon) { grid-column: 2; }
-		.label .name, .label td:not(.entry-icon) { grid-column: 1 / -1; }
 	}
 </style>

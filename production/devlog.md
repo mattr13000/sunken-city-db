@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-36 (Hero page with specialization and ability tiles)
+
+- What: Add specialization and ability tiles, rank-one ability details and a compact stats table to hero pages.
+- Why: Players can see which abilities and talents their specialization can use and share links to specific entries.
+- Next: None.
+
 ## SCDB-35 (Complete the Priest Inner Faith variants)
 
 - What: Extract Apotheosis and Shadow Form from the Priest specialization trigger and list each Inner Faith variant in its own specialization.

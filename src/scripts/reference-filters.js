@@ -12,8 +12,7 @@ export function enhanceReferenceFilters(form) {
 
 	function apply() {
 		const filters = Object.fromEntries(new FormData(form));
-		const position = radios.find(radio => radio.checked && radio.name === 'spec')?.dataset.position;
-		const count = filterSections(sections, filters, position);
+		const count = filterSections(sections, filters);
 		table.hidden = count === 0;
 		root.querySelector('[data-reference-status]').textContent = count ? '' : 'Nothing matches these filters.';
 		reset.disabled = !Object.values(filters).some(Boolean);
@@ -116,26 +115,18 @@ function readSections(table) {
 				type: element.dataset.section,
 				class: element.dataset.class,
 				stat: element.dataset.stats?.split(' '),
-				spec: element.dataset.in?.split(' '),
 				text:
 					element.querySelector('.entry-name').textContent + ' ' + element.querySelector('.effect').innerText,
 			},
-			unusableIn: element.dataset.not?.split(' ') ?? [],
-			requirement: element.querySelector('.requirement'),
 		})),
 	}));
 }
 
-function filterSections(sections, filters, position) {
+function filterSections(sections, filters) {
 	let count = 0;
 	for (const { body, rows } of sections) {
-		for (const { element, match, unusableIn, requirement } of rows) {
-			element.hidden = !matchesRow(match, filters, position);
-			const unavailable = unusableIn.includes(position);
-			element.classList.toggle('unavailable', unavailable);
-			if (requirement) {
-				requirement.hidden = !unavailable;
-			}
+		for (const { element, match } of rows) {
+			element.hidden = !matchesRow(match, filters);
 		}
 		const visible = rows.filter(({ element }) => !element.hidden).length;
 		body.hidden = visible === 0;
