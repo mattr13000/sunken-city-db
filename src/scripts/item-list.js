@@ -1,4 +1,4 @@
-// Items page: applies the combinable category filter, the text search and the sort to the server-rendered list,
+// Items page: applies the combinable category filter, the text search and the sort to the server-rendered table,
 // and keeps them in the page URL so filters can be shared and the sidebar can link to one category.
 import { matchesCategories, matchesSearch, readFilterQuery, writeFilterQuery } from '../lib/item-filter.js';
 
@@ -16,6 +16,7 @@ function readForm(form) {
 		mode: fields.get('match'),
 		query: fields.get('q') ?? '',
 		sort: fields.get('sort'),
+		type: fields.get('type'),
 	};
 }
 
@@ -25,55 +26,79 @@ function fillForm(form, filter) {
 	}
 	form.elements.namedItem('match').value = filter.mode;
 	form.elements.namedItem('q').value = filter.query;
+	form.elements.namedItem('type').value = filter.type ?? '';
 }
 
-function applyFilter(root, rows, filter) {
+function applyFilter(root, sections, filter) {
 	let visibleCount = 0;
-	for (const row of rows) {
-		const isVisible =
-			matchesCategories(row.dataset.categories.split(' '), filter.categories, filter.mode) &&
-			matchesSearch(row.dataset.search, filter.query);
-		row.hidden = !isVisible;
-		visibleCount += Number(isVisible);
+	let total = 0;
+	for (const { body, rows } of sections) {
+		let sectionCount = 0;
+		for (const row of rows) {
+			const isVisible =
+				(!filter.type || row.dataset.section === filter.type) &&
+				matchesCategories(row.dataset.categories.split(' '), filter.categories, filter.mode) &&
+				matchesSearch(row.dataset.search, filter.query);
+			row.hidden = !isVisible;
+			sectionCount += Number(isVisible);
+		}
+		body.hidden = sectionCount === 0;
+		visibleCount += sectionCount;
+		total += rows.length;
 	}
-	const list = root.querySelector('[data-item-list]');
-	list.append(...[...rows].sort(SORTS[filter.sort] ?? SORTS.shop));
-	root.querySelector('[data-result-count]').textContent = `${visibleCount} of ${rows.length} items`;
+	root.querySelector('[data-result-count]').textContent = `${visibleCount} of ${total} items`;
 	root.querySelector('[data-no-result]').hidden = visibleCount > 0;
+	root.querySelector('[data-item-list] table').hidden = visibleCount === 0;
 }
 
-// A "Built from" or "Used in" link opens its item, clearing the filter first if the item is hidden by it.
-function openLinkedItem(form, rows, update) {
-	const details = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-	if (!details?.matches('[data-item-list] details')) {
+// Reveal a linked row before scrolling, including when its section was filtered out.
+function revealLinkedItem(root, form, update) {
+	const row = root.getElementById(window.location.hash.slice(1));
+	if (!row?.matches('[data-item-list] tr[data-position]')) {
 		return;
 	}
-	if (details.closest('li').hidden) {
+	if (row.hidden) {
 		form.reset();
 		update();
 	}
-	details.open = true;
-	details.scrollIntoView({ block: 'start' });
+	row.scrollIntoView({ block: 'start' });
 }
 
 export function enhanceItemFilter(root) {
 	const form = root.querySelector('[data-item-filter]');
-	const rows = root.querySelectorAll('[data-item-list] > li');
 	if (!form) {
 		return;
 	}
+	const sections = [...root.querySelectorAll('[data-item-list] tbody')].map(body => ({
+		body,
+		rows: [...body.querySelectorAll('tr[data-position]')],
+	}));
 	const categoryIds = [...form.elements.namedItem('categories')].map(checkbox => checkbox.value);
+	let activeSort = 'shop';
 	const update = () => {
 		const filter = readForm(form);
-		applyFilter(root, rows, filter);
+		if (filter.sort !== activeSort) {
+			for (const { body, rows } of sections) {
+				body.append(...[...rows].sort(SORTS[filter.sort]));
+			}
+			activeSort = filter.sort;
+		}
+		applyFilter(root, sections, filter);
 		const url = `${window.location.pathname}${writeFilterQuery(filter)}${window.location.hash}`;
 		window.history.replaceState(null, '', url);
 	};
+	const reveal = () => revealLinkedItem(root, form, update);
 	fillForm(form, readFilterQuery(window.location.search, categoryIds));
 	form.addEventListener('input', update);
 	form.addEventListener('reset', () => setTimeout(update));
 	form.addEventListener('submit', event => event.preventDefault());
-	window.addEventListener('hashchange', () => openLinkedItem(form, rows, update));
+	window.addEventListener('hashchange', reveal);
+	root.addEventListener('click', event => {
+		const link = event.target.closest('[data-item-list] a');
+		if (link && link.hash === window.location.hash) {
+			reveal();
+		}
+	});
 	update();
-	openLinkedItem(form, rows, update);
+	reveal();
 }
