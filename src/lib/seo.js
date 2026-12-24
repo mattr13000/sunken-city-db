@@ -28,7 +28,7 @@ export const glyphsSeo = {
 
 export const dropsSeo = {
 	breadcrumbName: 'Drops & rewards',
-	title: 'Sunken City Drops & Rewards ? Warcraft 3',
+	title: 'Sunken City Drops & Rewards – Warcraft 3',
 	description: `Find the effects and sources of ${listDrops().length} drops and quest rewards in ${mapLabel}.`,
 };
 

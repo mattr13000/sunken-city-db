@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-32 (Restore the drops page title separator)
+
+- What: Restore the en dash in the drops page title.
+- Why: Match other page titles in browser tabs and search previews.
+- Next: None.
+
 ## SCDB-32 (Drops and rewards page with type, class and stat filters)
 
 - What: List all 296 drops and quest rewards with their effects and sources in one filterable table.
