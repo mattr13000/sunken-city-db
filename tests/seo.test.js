@@ -26,6 +26,7 @@ describe('page metadata', () => {
 		});
 		expect(itemsSeo.title).toBe('Sunken City Items & Recipes – Warcraft 3');
 		expect(glyphsSeo.title).toBe('Sunken City Glyphs & Effects – Warcraft 3');
+		expect(dropsSeo.title).toBe('Sunken City Drops & Rewards – Warcraft 3');
 		expect(masterySeo.title).toBe('Sunken City Mastery by Specialization – Warcraft 3');
 	});
 
