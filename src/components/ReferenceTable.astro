@@ -8,6 +8,8 @@ interface Row {
 	name: string;
 	icon?: string;
 	note?: string;
+	classId?: string;
+	stats?: readonly string[];
 	key?: string;
 	type?: string;
 	effect: string[];
@@ -54,6 +56,7 @@ const { label, sections } = Astro.props;
 			{section.rows.map(row => (
 				<tr id={row.id} class:list={{ label: row.label }} data-section={section.section}
 					data-in={(row.owners ?? section.owners)?.join(' ')}
+					data-class={row.classId} data-stats={row.stats?.join(' ')}
 					data-not={row.unusableIn?.join(' ')} data-needs={row.needs}>
 					<td class="entry-icon">{!row.label && <Icon name={row.icon} size={28} fallbackLabel={row.name} />}</td>
 					<th scope="row" class="name">

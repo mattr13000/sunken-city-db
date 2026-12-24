@@ -1,0 +1,60 @@
+---
+// List equipment drops and quest rewards with their sources and full effects.
+import FilteredReference from '../../components/FilteredReference.astro';
+import ReferenceTable from '../../components/ReferenceTable.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { listClasses } from '../../lib/classes.js';
+import { groupDrops, listDropStats } from '../../lib/drops.js';
+import { tooltipParts } from '../../lib/hero-text.js';
+import { dropsSeo } from '../../lib/seo.js';
+
+const groups = groupDrops();
+const epicOwners = new Set(groups.find(({ group }) => group === 'class').items.map(item => item.classId));
+const classOptions = listClasses()
+	.filter(heroClass => epicOwners.has(heroClass.id))
+	.map(({ id, name }) => ({ value: id, label: name }))
+	.sort((left, right) => left.label.localeCompare(right.label));
+const classNames = new Map(classOptions.map(({ value, label }) => [value, label]));
+const all = { value: '', label: 'All' };
+const filters = [
+	{ name: 'type', label: 'Type', options: [all, ...groups.map(({ group, label }) => ({ value: group, label }))] },
+	{ name: 'class', label: 'Class', kind: 'select', options: [all, ...classOptions] },
+	{ name: 'stat', label: 'Stat', kind: 'select', options: [all, ...listDropStats()] },
+];
+const sources = {
+	class: "Each player must own Pot of Greed to add their own class's items to the epic drops.",
+	epic: 'Random drops from creatures, bosses and chests',
+};
+const sections = groups.map(({ group, label, items }) => ({
+	section: group,
+	title: label,
+	description: [`${items.length} items`, sources[group]].filter(Boolean).join('. '),
+	rows: items.map(item => ({
+		id: `item-${item.id}`,
+		name: item.name,
+		icon: item.icon,
+		note: classNames.get(item.classId) ?? item.source ?? undefined,
+		type: group === 'quest' ? item.rarity[0].toUpperCase() + item.rarity.slice(1) : undefined,
+		classId: item.classId ?? undefined,
+		stats: item.stats,
+		effect: tooltipParts(item.tooltip).paragraphs,
+	})),
+}));
+---
+
+<BaseLayout {...dropsSeo} wide>
+	<h1>Drops &amp; rewards</h1>
+	<div class="drops">
+		<FilteredReference groups={filters}>
+			<ReferenceTable label="Equipment drops and quest rewards" sections={sections} />
+		</FilteredReference>
+	</div>
+</BaseLayout>
+
+<style>
+	.drops :global(tr:target > :first-child) {
+		box-shadow: none;
+		outline: 1px solid var(--color-accent);
+		outline-offset: -1px;
+	}
+</style>

@@ -2,5 +2,12 @@
 import { listClasses } from './classes.js';
 
 export function listRoutes() {
-	return ['', 'items/', 'glyphs/', 'mastery/', ...listClasses().map(heroClass => `classes/${heroClass.id}/`)];
+	return [
+		'',
+		'items/',
+		'glyphs/',
+		'drops/',
+		'mastery/',
+		...listClasses().map(heroClass => `classes/${heroClass.id}/`),
+	];
 }

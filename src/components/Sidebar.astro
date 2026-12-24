@@ -1,6 +1,7 @@
 ---
-// Site browser: foldable Classes, Glyphs and Items sections. The section holding the current page starts open.
+// Site browser: foldable Classes, Glyphs, Items and Drops & rewards sections. The section holding the current page starts open.
 import { classAccentStyle } from '../lib/contrast.js';
+import { groupDrops, listDrops } from '../lib/drops.js';
 import DatabaseSearch from './DatabaseSearch.astro';
 import Icon from './Icon.astro';
 import { groupClassesByAttribute, listClasses } from '../lib/classes.js';
@@ -9,7 +10,7 @@ import { groupCategories, groupGlyphsByType, listGlyphs, listShopItems } from '.
 const SIDEBAR_ICON = 22;
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
-const section = ['classes', 'glyphs', 'items'].find(name => path.startsWith(`${base}${name}/`)) ?? 'classes';
+const section = ['classes', 'glyphs', 'items', 'drops'].find(name => path.startsWith(`${base}${name}/`)) ?? 'classes';
 const isCurrent = href => path === href;
 ---
 
@@ -73,6 +74,15 @@ const isCurrent = href => path === href;
 			))
 		}
 	</details>
+	<details class="section drops" open={section === 'drops'}>
+		<summary>Drops &amp; rewards<span class="count">{listDrops().length}</span></summary>
+		<a class="row extra" href={`${base}drops/`} aria-current={isCurrent(`${base}drops/`) ? 'page' : undefined}>All drops &amp; rewards</a>
+		{groupDrops().map(({ group, label, items }) => (
+			<a class="row" href={`${base}drops/?type=${group}`}>
+				{label}<span class="count">{items.length}</span>
+			</a>
+		))}
+	</details>
 </nav>
 
 <style>
@@ -110,6 +120,8 @@ const isCurrent = href => path === href;
 		font-weight: 600;
 		color: var(--color-accent);
 	}
+
+	.drops :is(summary, .row) { border-radius: 0; }
 
 	summary::-webkit-details-marker {
 		display: none;

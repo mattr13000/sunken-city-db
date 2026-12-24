@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 
 import { listClasses, mapVersion } from '../src/lib/classes.js';
 import { listRoutes } from '../src/lib/routes.js';
-import { breadcrumbJson, classSeo, glyphsSeo, homeSeo, itemsSeo, masterySeo } from '../src/lib/seo.js';
+import { breadcrumbJson, classSeo, dropsSeo, glyphsSeo, homeSeo, itemsSeo, masterySeo } from '../src/lib/seo.js';
 import { listGlyphs, listShopItems } from '../src/lib/shop.js';
 
 const home = new URL('https://example.com/sunken-city-db/');
-const PAGE_COUNT = 25;
+const PAGE_COUNT = 26;
 const MAX_TITLE_LENGTH = 60;
 const MAX_DESCRIPTION_LENGTH = 160;
 
@@ -39,8 +39,8 @@ describe('page metadata', () => {
 		}
 	});
 
-	it('gives the 25 known pages unique titles and descriptions within the limits', () => {
-		const pages = [homeSeo, itemsSeo, glyphsSeo, masterySeo, ...listClasses().map(classSeo)];
+	it('gives the 26 known pages unique titles and descriptions within the limits', () => {
+		const pages = [homeSeo, itemsSeo, glyphsSeo, dropsSeo, masterySeo, ...listClasses().map(classSeo)];
 		expect(pages).toHaveLength(PAGE_COUNT);
 		expect(new Set(pages.map(page => page.title)).size).toBe(pages.length);
 		expect(new Set(pages.map(page => page.description)).size).toBe(pages.length);

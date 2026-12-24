@@ -11,6 +11,14 @@ test('combines section, specialization and case-insensitive text', () => {
 	expect(matchesRow({ show: 'talents', text: 'Fire' }, { q: 'fire' }, '2')).toBe(true);
 });
 
+test('combines type and class with any stat in a row', () => {
+	const row = { type: 'class', class: 'rogue', stat: ['haste', 'armor'], text: 'Blade' };
+	expect(matchesRow(row, { type: 'class', class: 'rogue', stat: 'armor', q: 'blade' })).toBe(true);
+	expect(matchesRow(row, { class: 'mage', stat: 'armor' })).toBe(false);
+	expect(matchesRow(row, { class: 'rogue', stat: 'health' })).toBe(false);
+	expect(matchesRow({ type: 'epic', text: 'Blade' }, { class: 'rogue' })).toBe(false);
+});
+
 test('reads only known group options and keeps the text', () => {
 	const groups = { spec: ['', 'emerald'], show: ['', 'talents'] };
 	expect(readReferenceQuery('?spec=emerald&show=unknown&q=fire+stun', groups)).toEqual({
