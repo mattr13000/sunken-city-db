@@ -23,7 +23,6 @@
 			},
 			"description": "Attack Type: |c00b07d00Normal|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(4)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Protection|r (|c00eccf11Tank|r): A stalwart protector with unmatched resilience and combat prowess capable of drawing all harm to himself.\n- |cfff6b687Arms|r (|cffff8000Physical Caster|r): A battle-hardened master of weapons, using mobility and tactical moves that outmatch his opponents.\n- |cfff6b687Fury|r (|cffe74d3eCrit|r): A furious berserker capable of unleashing overpowering attacks to take down any foe.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
 			"icon": "btnherowarrior",
-			"specIcon": "btnprotectionspec",
 			"specializations": [
 				{
 					"name": "Protection",
@@ -32,7 +31,8 @@
 					],
 					"effects": [
 						"Reduces the cooldowns of |cffe74d3eBattle Shout|r and |cffe74d3eDemoralizing Shout|r by |cffffcc002|r seconds."
-					]
+					],
+					"icon": "btnprotectionspec"
 				},
 				{
 					"name": "Arms",
@@ -41,7 +41,8 @@
 					],
 					"effects": [
 						"|cffe74d3eDemoralizing Shout|r deals |cffffcc0020|r |cffff8000Physical|r damage |c00cd7004(+25% of Attack Damage) (+5% of maximum Health)|r."
-					]
+					],
+					"icon": "btnarmsspec"
 				},
 				{
 					"name": "Fury",
@@ -50,7 +51,8 @@
 					],
 					"effects": [
 						"|cff9482c9Enraged Regeneration|r now also grants |cffffcc0010%|r Critical Strike and |cffffcc0015%|r Attack Speed."
-					]
+					],
+					"icon": "btnfuryspec"
 				}
 			],
 			"talents": [
@@ -187,35 +189,54 @@
 					"name": "Ignore Pain",
 					"hotkey": "D",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Reduces damage taken from attacks by |cffffcc003|r |c00cd7004(+12% of Strength) (+12% of Agility)|r.\n\n|cffffcc00Active:|r The Warrior gains |cff9482c9Ignore Pain|r, absorbing the next |cffffcc0060|r damage |c00cd7004(+8% of maximum Health)|r. Lasts for |cffffcc004|r seconds and does not stack.",
-					"icon": "btnignorepain"
+					"icon": "btnignorepain",
+					"mana": 15,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0E9",
 					"name": "Battle Shout",
 					"hotkey": "Q",
 					"tooltip": "Type: |c00999999N/A|r\nThe Warrior lets out a warcry, granting him |cff9482c9Battle Shout|r for |cffffcc004|r seconds which increases Attack Damage and Armor.\n\nAttack Damage: |cffffcc0025|r\nArmor: |cffffcc004|r",
-					"icon": "btnbattleshout"
+					"icon": "btnbattleshout",
+					"mana": 10,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0LL",
 					"name": "Whirlwind",
 					"hotkey": "W",
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r The Warrior's attacks have chance to cleave for |cffffcc0040%|r of the damage dealt to enemies in a frontal cone. The cleave damage is increased by additional |cffffcc0010%|r while |cffe74d3eWhirlwind|r is on cooldown.\n\n|cffffcc00Active:|r The Warrior swings his weapon around him, dealing damage |c00cd7004(+75% of Damage)|r to nearby enemies.\n\nDamage: |cffffcc0055|r\nCleave Chance: |cff33937f35%|r",
-					"icon": "btnwhirlwind"
+					"icon": "btnwhirlwind",
+					"mana": 15,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0CS",
 					"name": "Bloodthirst",
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r, |c0000cc33Healing|r\nThe Warrior deals damage |c00cd7004(+50% of Damage) (+5% of maximum Health)|r to a targeted enemy and restores health |c00cd7004(+50% of Damage) (+8% of missing Health)|r. If the target is further than |cffffcc00150|r range away, the Warrior will charge at it. The target will also get |cfff6a002Taunted|r for |cffffcc003|r seconds. In addition, the Warrior’s next attack will strike an additional time as |c00b07d00Normal|r Attack that causes damage |c00cd7004(+75% of Damage)|r.\n\nDamage: |cffffcc0075|r\nHealing: |cffffcc0040|r\nExtra Attack Damage: |cffffcc0040|r",
-					"icon": "btnshamanbloodlust"
+					"icon": "btnshamanbloodlust",
+					"mana": 10,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0LU",
 					"name": "Demoralizing Shout",
 					"hotkey": "R",
 					"tooltip": "Type: |c00999999N/A|r\nAffects nearby enemies with |cff9482c9Demoralizing Shout|r which causes them to deal |cffffcc0012%|r less damage from all sources for |cffffcc005|r seconds. Affected enemies will also get |cfff6a002Taunted|r for |cffffcc005|r seconds.",
-					"icon": "btndemoshout"
+					"icon": "btndemoshout",
+					"mana": 10,
+					"cooldown": 10.0
+				},
+				{
+					"id": "A0KS",
+					"name": "Enraged Regeneration",
+					"hotkey": null,
+					"tooltip": "Taking damage has |cff33937f6%|r chance and attacking has |cff33937f10%|r chance to grant you |cff9482c9Enraged Regeneration|r for |cffffcc004|r seconds, increasing damage dealt from all sources by |cffffcc0010%|r and Health Regeneration by amount equal to |cffffcc000,75%|r of maximum Health. These effects are |cffffcc0050%|r stronger while below |cffffcc0040%|r health. The damage increase is multiplicative.",
+					"icon": "pasenragedregeneration",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -241,7 +262,6 @@
 			},
 			"description": "Attack Type: |c00ffcc33Hero|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(5)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Retribution|r (|cffff3366Battlecaster|r): A righteous crusader who judges and punishes opponents with his weapon and Holy magic.\n- |cfff6b687Protection|r (|c00eccf11Tank|r): A selfless defender who shields himself and his allies from harm with the grace of the Light.\n- |cfff6b687Holy|r (|cff00cc33Healer|r): Wield the Light to mend the wounds of your allies and to restore their mana.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffabd473Attacker|r: Generate more attacks to enhance your main builds.\n- |cff0099ffMagical Caster|r: Double down on the arts of magic, empowering your spellcasts.",
 			"icon": "btnheroelfpaladin",
-			"specIcon": "btnretribution",
 			"specializations": [
 				{
 					"name": "Retribution",
@@ -250,7 +270,8 @@
 					],
 					"effects": [
 						"The Paladin's base attack cooldown is reduced by |cffffcc003%|r for each currently active |cffe74d3eBlessed Hammer|r."
-					]
+					],
+					"icon": "btnretribution"
 				},
 				{
 					"name": "Protection",
@@ -259,7 +280,8 @@
 					],
 					"effects": [
 						"Reduces the cooldown of |cffe74d3eArdent Defender|r by |cffffcc0030|r seconds."
-					]
+					],
+					"icon": "btnpalaprotection"
 				},
 				{
 					"name": "Holy",
@@ -268,7 +290,8 @@
 					],
 					"effects": [
 						"|cffe74d3eHoly Light|r also restores |cffffcc0015%|r of the target's missing mana."
-					]
+					],
+					"icon": "btnholybolt"
 				}
 			],
 			"talents": [
@@ -405,35 +428,63 @@
 					"name": "Divine Protection",
 					"hotkey": "D",
 					"tooltip": "Type: |c00999999N/A|r\nSurrounds a targeted friendly unit with a protective holy shield that reduces any incoming damage by |cffffcc0015%|r and increases Attack Speed by |cffffcc0015%|r for |cffffcc0010|r seconds.",
-					"icon": "btndivineprotection"
+					"icon": "btndivineprotection",
+					"mana": 20,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0GE",
 					"name": "Crusader Strike",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r, |c0000cc33Healing|r\nCauses the next attack of the Paladin to cause damage |c00cd7004(+275% of Strength)|r and to restore health |c00cd7004(+4% of maximum Health)|r. The target will also get |cfff6a002Taunted|r for |cffffcc003|r seconds.\n\nDamage: |cffffcc00120|r\nHealing: |cffffcc0060|r",
-					"icon": "btncrusaderstrikepala"
+					"icon": "btncrusaderstrikepala",
+					"mana": 15,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A07L",
 					"name": "Blessed Hammer",
 					"hotkey": null,
 					"tooltip": "Type: |c000099ffMagical|r\nThrows a hammer in front of the Paladin that spirals outward for |cffffcc009|r seconds, dealing damage |c00cd7004(+45% of Strength)|r to enemies hit and causes their next attack to deal less damage. Enemies within |cffffcc00350|r range will also get |cfff6a002Taunted|r for |cffffcc002|r seconds.\n\nDamage: |cffffcc0015|r\nAttack Damage Reduction: |cffffcc006|r",
-					"icon": "btnblessedhammer"
+					"icon": "btnblessedhammer",
+					"mana": 5,
+					"cooldown": 4.5
 				},
 				{
 					"id": "A01G",
 					"name": "Holy Light",
 					"hotkey": "E",
 					"tooltip": "Type: |c0000cc33Healing|r\nInstantly restores health |c00cd7004(+260% of Intelligence) (+4% of target maximum Health)|r to a targeted ally.\n\nHealing: |cffffcc00100|r",
-					"icon": "btnholybolt"
+					"icon": "btnholybolt",
+					"mana": 20,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A03U",
 					"name": "Hammer of Justice",
 					"hotkey": "F",
 					"tooltip": "Type: |c000099ffMagical|r\nHurls a hammer at a targeted enemy that deals |cffffcc0060|r damage |c00cd7004(+175% of Strength)|r and |cff9482c9Stuns|r the target for |cffffcc005|r seconds. The damage dealt will be increased by |cffffcc001%|r per point of Intelligence. Whenever |cffe74d3eBlessed Hammer|r deals damage, the remaining cooldown of this ability will get reduced by |cffffcc000,1|r seconds.",
-					"icon": "btnhammerofjusticepala"
+					"icon": "btnhammerofjusticepala",
+					"mana": null,
+					"cooldown": 18.0
+				},
+				{
+					"id": "A08S",
+					"name": "Righteous Fury",
+					"hotkey": null,
+					"tooltip": "Each attack applies |cff9482c9Righteous Fury|r on the target for |cffffcc005|r seconds which reduces Attack Speed by |cffffcc0018%|r. Every |cffffcc003rd|r attack causes |cffffcc005|r |c000099ffMagical|r damage |c00cd7004(+200% of Strength)|r. Each level of |cffe74d3eCrusader Strike|r increases the damage of this effect by additional |cffffcc0025|r.",
+					"icon": "pasrighteousfury",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A0JL",
+					"name": "Ardent Defender",
+					"hotkey": null,
+					"tooltip": "Reduces all damage taken by the Paladin by |cffffcc008%|r.\n\nIf an allied Hero takes lethal damage, they will restore |cffffcc0050%|r of the Paladin's maximum health instead. This is a |c0000cc33Healing|r Type effect. Cannot occur more than once every |cffffcc00120|r seconds. This effect's cooldown benefits from Haste.",
+					"icon": "pasardentdefender",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -459,7 +510,6 @@
 			},
 			"description": "Attack Type: |c00b07d00Normal|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Hero|r |c00a7a7a4(4)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Frost|r (|cff0099ffMagical Caster|r): An icy harbinger of doom, channeling runic power and delivering cold weapon strikes.\n- |cfff6b687Blood|r (|c00eccf11Tank|r): A dark guardian who manipulates and corrupts life energy to sustain themselves in the face of an enemy onslaught.\n- |cfff6b687Unholy|r (|cff9482c9Attrition|r): A master of death and decay, spreading infection to wither enemies away.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffd56262Summoner|r: Call forth summons to aid you in battle.\n- |cffabd473Attacker|r: Generate more attacks to enhance your main builds.",
 			"icon": "btnorcdeathknight",
-			"specIcon": "btnfrostpresence",
 			"specializations": [
 				{
 					"name": "Frost",
@@ -468,7 +518,8 @@
 					],
 					"effects": [
 						"|cffe74d3eFrost Strike|r gains an additional |cffffcc0010%|r maximum Mana scaling."
-					]
+					],
+					"icon": "btnfrostpresence"
 				},
 				{
 					"name": "Blood",
@@ -477,7 +528,8 @@
 					],
 					"effects": [
 						"Spellcasts restore |cffffcc0020|r health |c00cd7004(+3% of maximum Health)|r and Health Regeneration is increased by |cffffcc0015%|r. This is a |c0000cc33Healing|r Type effect."
-					]
+					],
+					"icon": "btnbloodpresence"
 				},
 				{
 					"name": "Unholy",
@@ -486,7 +538,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eEmpower Rune Weapon|r with |cffe74d3ePlaguebearer|r."
-					]
+					],
+					"icon": "btnunholypresence"
 				}
 			],
 			"talents": [
@@ -623,42 +676,63 @@
 					"name": "Death Grip",
 					"hotkey": "D",
 					"tooltip": "Type: |c000099ffMagical|r\nThe Death Knight reaches out with a shadow arm of death grasping the soul of a targeted enemy unit and drags it towards him, dealing |cffffcc0020|r damage |c00cd7004(+10 per Hero Level) (+10% of maximum Health)|r and draining |cffffcc0010%|r of the target's maximum mana. The Death Knight restores |cffffcc005%|r of his own mana in the process or triple that amount if the target has mana. The target will aslo get |cfff6a002Taunted|r for |cffffcc005|r seconds.\n\nHealth Cost: |cffc41e3b10% of Current Health|r",
-					"icon": "btndeathgrip"
+					"icon": "btndeathgrip",
+					"mana": null,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A085",
 					"name": "Empower Rune Weapon",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\nResets the cooldown of the last ability cast by the Death Knight. |cffe74d3eBlood Strike|r will not grant permanent health after being reset by this effect.",
-					"icon": "btnempoweredruneweapon"
+					"icon": "btnempoweredruneweapon",
+					"mana": null,
+					"cooldown": 14.0
 				},
 				{
 					"id": "A0G1",
 					"name": "Blood Strike",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r, |c0000cc33Healing|r\nPerforms a powerful strike of blood and gore that deals damage |c00cd7004(+10% of maximum Health)|r, restores health |c00cd7004(+10% of maximum Health)|r and applies |cff9482c9Blood Plague|r on the target for |cffffcc004|r seconds which increases the damage it takes from all of your sources. Casting this ability also permanently increases the Death Knight's maximum health by |cffffcc001|r. Total amount of health gained can be seen in the |cffe74d3ePresence|r ability tooltip.\n\nDamage: |cffffcc0060|r\nHealth Restored: |cffffcc0020|r\nBlood Plague Damage: |cffffcc003|r\n\nHealth Cost: |cffc41e3b10% of Current Health|r",
-					"icon": "btnbloodstrike"
+					"icon": "btnbloodstrike",
+					"mana": null,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A03V",
 					"name": "Unholy Fury",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\nUnleashes coils of death that deal damage |c00cd7004(+5% of maximum Health)|r to nearby enemies and apply |cff9482c9Outbreak|r for |cffffcc008|r seconds which deals damage |c00cd7004(+0,8% of maximum Health)|r every |cffffcc001,25|r seconds and reduces Attack Damage. Enemies hit will get |cfff6a002Taunted|r for |cffffcc006|r seconds.\n\nInstant Damage: |cffffcc0050|r\nOutbreak Damage: |cffffcc005|r\nAttack Damage Reduction: |cffffcc0012%|r\n\nHealth Cost: |cffc41e3b15% of Current Health|r",
-					"icon": "btnunholyfury"
+					"icon": "btnunholyfury",
+					"mana": null,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A0IE",
 					"name": "Frost Strike",
 					"hotkey": "E",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Increases all damage dealt against |cff9482c9Chilled|r enemies by |cffffcc008%|r and by |cffffcc0015%|r against |cff9482c9Frozen|r enemies.\n\n|cffffcc00Active:|r Strikes a targeted enemy with chilling cold, dealing damage |c00cd7004(+5% of maximum Health) (+15% of maximum Mana)|r and |cff9482c9Freezes|r the target for |cffffcc001,5|r seconds.\n\nDamage: |cffffcc0070|r\n\nHealth Cost: |cffc41e3b10% of Current Health|r",
-					"icon": "btnfroststrike"
+					"icon": "btnfroststrike",
+					"mana": null,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A038",
 					"name": "Plaguebearer",
 					"hotkey": null,
 					"tooltip": "Dealing damage from any source has |cff33937f5%|r chance to apply |cff8080c0Outbreak|r on the target. The proc chance is halved for already affected units. Applying |cff8080c0Outbreak|r on an already affected target will instantly deal |cffffcc0020|r |cffc9368aAttrition|r damage |c00cd7004(+1,5% of maximum Health)|c00cccc00.\n\n|cffe74d3eUnholy Fury|r does not need to be learned for this effect to function.",
-					"icon": "pasbtnplaguecloud"
+					"icon": "pasbtnplaguecloud",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A0I9",
+					"name": "Presence",
+					"hotkey": null,
+					"tooltip": "The Death Knight gains a different Presence based on his current |cfff6b687Specialization|r that drains |cffffcc001,5|r mana |c00cd7004(+2 per Hero Level)|r each second while in combat and grants a bonus scaling with mana.\n\n- |cfff6b687Frost|r: Every |cffffcc0040|r points of current mana increase the damage dealt by |c000099ffMagical|r Type effects by |cffffcc001%|r.\n\n- |cfff6b687Blood|r: Restores |cffffcc008|r health and additional |cffffcc000,25%|r of maximum health per |cffffcc00100|r points of mana. This is a |c0000cc33Healing|r Type effect. Does not show healing text.\n\n- |cfff6b687Unholy|r: Grants you up to |cffffcc003|r Potency |c00cd7004(+0,4 per Hero Level)|r scaling with current mana.\n\n|cffe74d3eBlood Strike|r total health gain: |cffffcc00",
+					"icon": "pasfrostpresence",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -684,7 +758,6 @@
 			},
 			"description": "Attack Type: |c00ff1717Massive|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(6)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Windwalker|r (|cffff3366Battlecaster|r): A martial artist without peer who pummels foes with fists and powerful bashes.\n- |cfff6b687Brewmaster|r (|c00eccf11Tank|r): A sturdy brawler who drowns in ale to provoke enemies and carry himself with unpredictable movement.\n- |cfff6b687Mistweaver|r (|cff00cc33Healer|r): A healer who masters the mysterious art of manipulating life energies, aided by the wisdom of the Jade Serpent.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffe74d3eCrit|r: Maximise the offensive potential of your attacks.",
 			"icon": "btnheromonk",
-			"specIcon": "btnwindwalkerspec",
 			"specializations": [
 				{
 					"name": "Windwalker",
@@ -693,7 +766,8 @@
 					],
 					"effects": [
 						"|cffe74d3ePower Strike|r has |cff33937f40%|r chance to damage the target again after |cffffcc000,5|r seconds delay for |cffffcc0050%|r damage."
-					]
+					],
+					"icon": "btnwindwalkerspec"
 				},
 				{
 					"name": "Brewmaster",
@@ -702,7 +776,8 @@
 					],
 					"effects": [
 						"|cffe74d3eStagger|r's maximum Health scaling is increased by additional |cffffcc000,2%|r and you now also |cffeee0aaStagger|r the damage taken by other allied Heroes."
-					]
+					],
+					"icon": "btnbrewmasterspec"
 				},
 				{
 					"name": "Mistweaver",
@@ -711,7 +786,8 @@
 					],
 					"effects": [
 						"If |cffe74d3eRenewing Mist|r overheals its target, it will jump to the most wounded allied hero within |cffffcc00600|r range."
-					]
+					],
+					"icon": "btnmistweaverspec"
 				}
 			],
 			"talents": [
@@ -848,42 +924,72 @@
 					"name": "Celestial Wrath",
 					"hotkey": "R",
 					"tooltip": "Type: |cff0099ffMagical|r\nInvokes the wrath of a different Celestial based on current |cfff6b687Specialization|r:\n\n|cfff6b687Windwalker|r: Invokes |cffffcc00Wrath of Xuen|r, causing the next attack to deal |cffffcc0020|r damage |c00cd7004(+100% of Strength)|r to all enemies within |cffffcc00250|r range. The damage dealt is increased by additional amount equal to |cffffcc0050%|r of the damage dealt by the attack.\n\n|cfff6b687Brewmaster|r: Invokes |cffffcc00Wrath of Niuzao|r, clearing |cffffcc0040%|r of all |cffeee0aaStaggered|r damage and grants |cffffcc0010|r bonus Armor. Getting attacked reduces the bonus by |cffffcc001|r, but the reduction cannot occur more than once every |cffffcc000,5|r seconds.\n\n|cfff6b687Mistweaver|r: Invokes |cffffcc00Wrath of Yu’lon|r, causing Yu’lon to emerge at the targeted location, healing allies within |cffffcc00250|r range for |cffffcc0030|r |c00cd7004(+150% of Strength) (+200% of Intelligence)|r.",
-					"icon": "btnwrathxuen"
+					"icon": "btnwrathxuen",
+					"mana": 12,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0R7",
 					"name": "Celestial Wrath",
 					"hotkey": "R",
 					"tooltip": "Type: |c00999999N/A|r\nInvokes the wrath of a different Celestial based on current |cfff6b687Specialization|r:\n\n|cfff6b687Windwalker|r: Invokes |cffffcc00Wrath of Xuen|r, causing the next attack to deal |cffffcc0020|r damage |c00cd7004(+100% of Strength)|r to all enemies within |cffffcc00250|r range. The damage dealt is increased by additional amount equal to |cffffcc0050%|r of the damage dealt by the attack.\n\n|cfff6b687Brewmaster|r: Invokes |cffffcc00Wrath of Niuzao|r, clearing |cffffcc0040%|r of all |cffeee0aaStaggered|r damage and grants |cffffcc0010|r bonus Armor. Getting attacked reduces the bonus by |cffffcc001|r, but the reduction cannot occur more than once every |cffffcc000,5|r seconds.\n\n|cfff6b687Mistweaver|r: Invokes |cffffcc00Wrath of Yu’lon|r, causing Yu’lon to emerge at the targeted location, healing allies within |cffffcc00250|r range for |cffffcc0030|r |c00cd7004(+150% of Strength) (+200% of Intelligence)|r.",
-					"icon": "btnwrathniuzao"
+					"icon": "btnwrathniuzao",
+					"mana": 12,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0JS",
 					"name": "Power Strike",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Celestial Attack (Xuen)|r: While in |cfff6b687Windwalker Specialization|r, each attack causes damage equal to |cffffcc0015%|r of the active effect's damage.\n\n|cffffcc00Active|r: Causes the next attack to slam the target, dealing damage |c00cd7004(+100% of Strength)|r and |cff9482c9Stuns|r the target for |cffffcc001|r second. Each point of Agility increases the damage dealt by |cffffcc000,5%|r. The target will also get |cfff6a002Taunted|r for |cffffcc003|r seconds.\n\nDamage: |cffffcc0060|r",
-					"icon": "btnpowerstrike"
+					"icon": "btnpowerstrike",
+					"mana": 12,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0IL",
 					"name": "Fortifying Brew",
 					"hotkey": "W",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Celestial Attack (Niuzao)|r: While in |cfff6b687Brewmaster Specialization|r, each attack grants |cffffcc0050%|r of this ability’s passive evasion, until the Monk evades.\n\n|cffffcc00Passive:|r Grants chance |c00cd7004(+10% of Agility)|r to evade incoming attacks.\n\n|cffffcc00Active:|r Grants you |cff9482c9Fortifying Brew|r for |cffffcc004|r seconds, which increases the effectiveness of this ability's passive effect by |cffffcc0050%|r multiplicatively. Enemies within |cffffcc00400|r range will also get |cfff6a002Taunted|r for |cffffcc004|r seconds. In addition, the Monk’s next |cffff3535Basic Attack|r will trigger an additional attack that causes damage |c00cd7004(+50% of Damage)|r.\n\nEvasion Chance: |cffffcc006%|r\nExtra Attack Damage: |cffffcc0025|r",
-					"icon": "btnfortifyingbrew"
+					"icon": "btnfortifyingbrew",
+					"mana": 12,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0F7",
 					"name": "Renewing Mist",
 					"hotkey": "E",
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Celestial Attack (Yu'lon)|r: While in |cfff6b687Mistweaver Specialization|r, each attack triggers |cffffcc0040%|r of this ability's healing on all affected targets.\n\n|cffffcc00Active|r: Shrouds a targeted ally in mists that restore health |c00cd7004(+25% of Strength) (+0,5% of target maximum Health)|r each second over |cffffcc006|r seconds. The healing done is increased by |cffffcc000,5%|r per point of Intelligence.\n\nHealing: |cffffcc0020|r",
-					"icon": "btnrenewingmist"
+					"icon": "btnrenewingmist",
+					"mana": 12,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0R6",
 					"name": "Celestial Wrath",
 					"hotkey": "R",
 					"tooltip": "Type: |c0000cc33Healing|r\nInvokes the wrath of a different Celestial based on current |cfff6b687Specialization|r:\n\n|cfff6b687Windwalker|r: Invokes |cffffcc00Wrath of Xuen|r, causing the next attack to deal |cffffcc0020|r damage |c00cd7004(+100% of Strength)|r to all enemies within |cffffcc00250|r range. The damage dealt is increased by additional amount equal to |cffffcc0050%|r of the damage dealt by the attack.\n\n|cfff6b687Brewmaster|r: Invokes |cffffcc00Wrath of Niuzao|r, clearing |cffffcc0040%|r of all |cffeee0aaStaggered|r damage and grants |cffffcc0010|r bonus Armor. Getting attacked reduces the bonus by |cffffcc001|r, but the reduction cannot occur more than once every |cffffcc000,5|r seconds.\n\n|cfff6b687Mistweaver|r: Invokes |cffffcc00Wrath of Yu’lon|r, causing Yu’lon to emerge at the targeted location, healing allies within |cffffcc00250|r range for |cffffcc0030|r |c00cd7004(+150% of Strength) (+200% of Intelligence)|r.",
-					"icon": "btnwrathyulon"
+					"icon": "btnwrathyulon",
+					"mana": 12,
+					"cooldown": 6.0
+				},
+				{
+					"id": "A0FE",
+					"name": "Celestial Stance",
+					"hotkey": null,
+					"tooltip": "Spellcasts incur a global cooldown of |cffffcc001,5|r seconds (affected by Haste) and make the Monk take on a |c0000ff96Stance|r of an August Celestial, which |c0000ff96Empowers|r his next |cffffcc002|r |cffff3535Basic Attacks|r, granting them |cffffcc0040%|r Attack Speed and an additional effect based on the |c0000ff96Stance|r taken. Switching stances resets any remaining |c0000ff96Empowered|r attacks.\n\n|cffe74d3ePower Strike|r: Takes on |c0000ff96Stance of the White Tiger|r. |c0000ff96Empowered|r attacks trigger |cffffcc00Celestial Attack (Xuen)|r for |cffffcc00200%|r of the damage to all enemies within |cffffcc00250|r range of the Monk.\n\n|cffe74d3eFortifying Brew|r: Takes on |c0000ff96Stance of the Drunken Ox|r. |c0000ff96Empowered|r attacks trigger |cffffcc00Celestial Attack (Niuzao)|r at |cffffcc00100%|r effectiveness.\n\n|cffe74d3eRenewing Mist|r: Takes on |c0000ff96Stance of the Wise Serpent|r. |c0000ff96Empowered|r attacks trigger |cffffcc00Celestial Attack (Yu'lon)|r at |cffffcc00100%|r effectiveness.\n\n|cffe74d3eCelestial Wrath|r: Takes on |c0000ff96Stance of the Red Crane|r. |c0000ff96Empowered|r attacks will be critical and will deal increased damage equal to your Critical Strike chance.",
+					"icon": "passtancewhitetiger",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A0QV",
+					"name": "Stagger",
+					"hotkey": null,
+					"tooltip": "You |cffeee0aaStagger|r |cffffcc0025%|r |c00cd7004(+0,3% of maximum Health)|r of any incoming damage, reducing damage taken by that amount and instead taking it over |cffffcc005|r seconds as |cff83d5fcSpell|r damage. Cannot be absorbed and cannot be reduced by flat damage reduction.",
+					"icon": "passtagger",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -909,7 +1015,6 @@
 			},
 			"description": "|c00999999Riplash was once a mighty Night Elven general of the Sunken City. Now, after being transformed into a Naga, he is capable of calling forth horrifying sea creatures to his aid, while also being an incredibly skilled and deadly melee attacker.|r\n\n|c00f1ae6bStats:\n|c00eccf11Primary Attribute [|c00ff0000Strength|c00eccf11]\n|c00eccf11Attack Type: |c00ff1717Massive (Melee)|r\n|c00eccf11Armor Type:|r Hero (|c00eccf115|r)\n|c00eccf11Builds:|r Crit, Summoner\n|c00eccf11Unique Features:|r Swimming, Double Attack, Lord of Murlocs and Tentacles",
 			"icon": "btnherotidewarrior",
-			"specIcon": "btnguardianspec",
 			"specializations": [
 				{
 					"name": "Myrmidon",
@@ -918,7 +1023,8 @@
 					],
 					"effects": [
 						"Reduces base attack cooldown by |c00eccf115%|r and increases the attack speed bonus of Serpentine Fury by an additional |c00eccf1115%|r."
-					]
+					],
+					"icon": "btnguardianspec"
 				},
 				{
 					"name": "Guardian",
@@ -927,7 +1033,8 @@
 					],
 					"effects": [
 						"Increases the duration of The One From Below by |c00eccf112|r seconds and causes the attacks of Tidewarrior's summons against enemies affected by Fear From Below to ignore |c00eccf114|r Armor."
-					]
+					],
+					"icon": null
 				}
 			],
 			"talents": [
@@ -1043,35 +1150,54 @@
 					"name": "The One From Below",
 					"hotkey": "D",
 					"tooltip": "|c00cccc00Type: |cffd56262Summoning|c00cccc00\nAn otherworldly sea creature with |c00ff00004|c00cccc00 tentacles emerges at a targeted location for |c00ff00008|c00cccc00 seconds, each tentacle dealing |c00ff00003|c00cccc00 |c003333ffMagic|c00cccc00 damage |c00cd7004(+15% of Damage)|c00cccc00 each second to a random enemy within |c00ff0000300|c00cccc00 range. In addition, enemies that stay or pass through the creature get affected by |cff8080c0Fear From Below|c00cccc00, reducing movement speed by |c00ff000050%|c00cccc00 and damage dealt with attacks by |c00ff000015%|c00cccc00. |cff8080c0Fear From Below|c00cccc00 lingers for a few seconds after enemies get out of range of the creature. Does not benefit from attack speed and is unaffected by spells.",
-					"icon": "btntheonefrombelow"
+					"icon": "btntheonefrombelow",
+					"mana": 30,
+					"cooldown": 18.0
 				},
 				{
 					"id": "A0D8",
 					"name": "Tail Slam",
 					"hotkey": "F",
 					"tooltip": "|c00cccc00Type: |c000099ffMagical|c00cccc00\nThe Tidewarrior slams the ground with his tail and deals |c00ff000020|c00cccc00 damage |c00cd7004(+140% of Damage) (+60% of Strength)|c00cccc00 to all nearby enemies and stuns them for |c00ff00001,5|c00cccc00 seconds. Enemies hit will also get |c00ff9900Taunted|c00cccc00 for |c00ff00003|c00cccc00 seconds. Has an additional effect based on current Specialization:\n\n|cffff8080Myrmidon:|c00cccc00 Causes your next attack to deal |c00ff000025|c00cccc00 bonus damage |c00cd7004(+10 per Hero Level)|c00cccc00.\n|cffff8080Guardian:|c00cccc00 Grants |c00ff00004|c00cccc00 stacks of Amplify Damage.",
-					"icon": null
+					"icon": null,
+					"mana": 15,
+					"cooldown": 9.0
 				},
 				{
 					"id": "A0BT",
 					"name": "Tidal Strike",
 					"hotkey": "Q",
 					"tooltip": "|c00cccc00Type: |c00999999N/A|c00cccc00\n|c00ff0000Passive:|c00cccc00 Each attack has chance |c00cd7004(+5% of base Agility) (+20% of bonus Agility)|c00cccc00 to strike twice. The chance is increased by an additional |c00ff00005%|c00cccc00 against enemies affected by |cff8080c0Fear From Below|c00cccc00.\n\n|c00ff0000Active:|c00cccc00 Amplifies the next attack of the Tidewarrior within |c00ff00004|c00cccc00 seconds to cause a torrent of water from beneath the target that causes |c000099ffMagical|c00cccc00 damage |c00cd7004(+200% of Strength)|c00cccc00. The damage dealt is increased by |c00ff00001%|c00cccc00 for every |c00ff00005|c00cccc00 points of Agility. If the Tidewarrior has at least |c00ff000025%|c00cccc00 Critical Strike, the damage will be reduced by |c00ff000030%|c00cccc00 but will be added to the attack instead of caused as |c000099ffMagical|c00cccc00.\n\nDamage: |c00ff000090|c00cccc00\nProc Chance: |c00ff00007%|c00cccc00",
-					"icon": "btntidalstrike"
+					"icon": "btntidalstrike",
+					"mana": 10,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0B7",
 					"name": "Deepsea Threat",
 					"hotkey": "E",
 					"tooltip": "|c00cccc00Type: |cffd56262Summoning|c00cccc00\nSpawns |c00ff00002|c00cccc00 Deepsea Murlocs that deal |c00ff00005|c00cccc00 |c00b07d00Normal|c00cccc00 damage |c00cd7004(+30% of Damage)|c00cccc00, have Heavy armor |c00cd7004(+50% of Armor)|c00cccc00 and |c00ff0000125|c00cccc00 health |c00cd7004(+50% of maximum Health)|c00cccc00 to fight for the Tidewarrior. Deepsea Murlocs also have the |cff8080c0Sea Hunter|c00cccc00 ability, which grants them |c00ff000020%|c00cccc00 Critical Strike. Further levels of this ability grant additional stats to the Murlocs. You cannot have more than |c00ff00002|c00cccc00 Murlocs at a time.\n\nLevel 1: |c00ff0000Base stats|c00cccc00",
-					"icon": null
+					"icon": null,
+					"mana": 20,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0MD",
 					"name": "Serpentine Fury",
 					"hotkey": "R",
 					"tooltip": "|c00cccc00Type: |c00999999N/A|c00cccc00\n|c00ff0000Passive:|c00cccc00 Increases Critical Strike chance by |c00ff000012%|c00cccc00.\n\n|c00ff0000Active:|c00cccc00 Incites an oceanic frenzy within a targeted unit that increases attack speed by |c00ff000035%|c00cccc00 for |c00ff00008|c00cccc00 seconds. This ability's effects are halved when targeting other player heroes or units.",
-					"icon": "btnserpentinefury"
+					"icon": "btnserpentinefury",
+					"mana": 15,
+					"cooldown": 12.0
+				},
+				{
+					"id": "A0HI",
+					"name": "Amplify Damage",
+					"hotkey": null,
+					"tooltip": "|c00cccc00Each attack of the Tidewarrior grants a stack of Amplify Damage, up to a maximum of |c00ff00008|c00cccc00 stacks. The attacks of Deepsea Murlocs consume |c00ff00002|c00cccc00 stacks to cause damage |c00cd7004(+25% of Damage) (+20% of Strength)|c00cccc00 to the target. This ability also increases the Tidewarrior's Strength and Agility.\n\nBonus Damage: |c00ff000045|c00cccc00\nBonus Attributes: |c00ff00005|c00cccc00|r",
+					"icon": "pasamplifydamage",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -1097,7 +1223,6 @@
 			},
 			"description": "Attack Type: |c00ffcc33Hero|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Hero|r |c00a7a7a4(5)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Ruby|r (|cff9482c9Attrition|r / |cff0099ffMagical Caster|r): Devotion to the Red Dragonflight allows you to wield fires that take the very life of your foes away.\n- |cfff6b687Obsidian|r (|c00eccf11Tank|r): An ally to the Black Dragonflight becomes as unbreakable as the crust of the earth.\n- |cfff6b687Emerald|r (|cff00cc33Healer|r): An ally to the Green Dragonflight wields the restorative powers of the Emerald Dream and uses them to heal those in need.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffe74d3eCrit|r: Maximise the offensive potential of your attacks.",
 			"icon": "btndragonsentinel",
-			"specIcon": "btnrubyspec",
 			"specializations": [
 				{
 					"name": "Ruby",
@@ -1106,7 +1231,8 @@
 					],
 					"effects": [
 						"Each spellcast increases the proc chance of |cffe74d3eBurnout|r’s passive effect by additional |cffffcc000,5%|r until it procs, at which point the chance returns at its original value."
-					]
+					],
+					"icon": "btnrubyspec"
 				},
 				{
 					"name": "Obsidian",
@@ -1115,7 +1241,8 @@
 					],
 					"effects": [
 						"Dealing damage from any source applies |cff9482c9Branded|r on unaffected enemies for |cffffcc003|r seconds that reduces Armor by |cffffcc001|r |c00cd7004(+8% of Armor)|r, up to a maximum of |cffffcc006|r."
-					]
+					],
+					"icon": "btnobsidianspec"
 				},
 				{
 					"name": "Emerald",
@@ -1124,7 +1251,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eBurnout|r with |cffe74d3eCleansing Fire|r."
-					]
+					],
+					"icon": "btnemeraldspec"
 				}
 			],
 			"talents": [
@@ -1261,35 +1389,63 @@
 					"name": "Burnout",
 					"hotkey": null,
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Dealing damage from any source has |cff33937f1%|r chance to hurl |cffe74d3eBurnout|r at the target that deals |cffffcc0040%|r damage as |cffc9368aAttrition|r damage.\n\n|cffffcc00Active:|r Hurls a pair of flame orbs at a targeted location, each dealing |cffffcc0025|r damage |c00cd7004(+120% of Strength)|r. While in |cfff6b687Obsidian Specialization|r enemies hit will also get |cfff6a002Taunted|r for |cffffcc003|r seconds.\n\n|cffc79c6eDragon Form|r: Cooldown is reduced by |cffffcc002|r seconds.",
-					"icon": "btnburnout"
+					"icon": "btnburnout",
+					"mana": 20,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0OB",
 					"name": "Dragon Strike",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r, |c0000cc33Healing|r\nHurls a fiery slash that deals damage |c00cd7004(+3% of maximum Health)|r to all enemies in a line and applies |cff9482c9Dragonfire|r for |cffffcc005|r seconds. While debuffed, enemy attacks will restore health |c00cd7004(+2% of maximum Mana)|r to their target. Enemies hit will also get |cfff6a002Taunted|r for |cffffcc003,5|r seconds.\n\n|cffc79c6eDragon Form|r: Deals |cffffcc0025%|r more damage and also applies |cff9482c9Dragon Claw|r, an identical copy of |cff9482c9Dragonfire|r that benefits from all effects that |cff9482c9Dragonfire|r benefits from.\n\nDamage: |cffffcc0060|r\nHealing: |cffffcc004|r",
-					"icon": "btndragonstrike"
+					"icon": "btndragonstrike",
+					"mana": 15,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A0O1",
 					"name": "Blazing Shield",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Reflects damage |c00cd7004(+50% of Armor)|r back at attackers. While in |cfff6b687Obsidian Specialization|r, when other unaffected heroes get attacked they will receive |cff9482c9Molten Armor|r.\n\n|cffffcc00Active:|r Shield slams a targeted enemy, dealing damage |c00cd7004(+110% of Strength)|r and |cff9482c9Stunning|r it for |cffffcc001,5|r seconds. Each point of Armor increases the damage dealt by |cffffcc003%|r. The Dragon Sentinel will also gain |cff9482c9Molten Armor|r for |cffffcc005|r seconds which grants Armor and grants the passive effect |cff33937f10%|r chance |c00cd7004(+10% of Strength)|r to deal damage an additional time.\n\n|cffc79c6eDragon Form|r: |cff9482c9Stuns|r for |cffffcc001|r additional second and the passive effect gains |cff33937f15%|r chance to deal damage an additional time.\n\nReflect Damage: |cffffcc005|r\nInstant Damage: |cffffcc0050|r\nMolten Armor Bonus: |cffffcc002|r",
-					"icon": "btnblazingshield"
+					"icon": "btnblazingshield",
+					"mana": 10,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0N5",
 					"name": "Lifebinder",
 					"hotkey": "E",
 					"tooltip": "Type: |c0000cc33Healing|r\nRestores health |c00cd7004(+9% of maximum Health)|r to a targeted ally and applies |cff9482c9Lifebinder|r for |cffffcc006|r seconds. Affected units restore health equal to |cffffcc002%|r of the Dragon Sentinel's current health each second.\n\n|cffc79c6eDragon Form|r: Increases the instant healing by |cffffcc0020%|r and the duration of |cff9482c9Lifebinder|r by |cffffcc006|r seconds.\n\nInstant Healing: |cffffcc00100|r",
-					"icon": "btnlifebinder"
+					"icon": "btnlifebinder",
+					"mana": 15,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A0OO",
 					"name": "Cleansing Fire",
 					"hotkey": "F",
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r\n|cffffcc00•|r Dealing damage from any source has |cff33937f2,5%|r chance to restore |cffffcc0010%|r of the active effect's healing to the most wounded allied Hero. This cannot trigger on-heal effects.\n|cffffcc00•|r Restoring health with a |c0000cc33Healing|r Type effect has |cff33937f10%|r chance to cause |cff9482c9Cleansing Fire|r's total damage as |cffc9368aAttrition|r damage to a random nearby enemy.\n\n|cffffcc00Active:|r Engulf a targeted area of |cffffcc00250|r range with flames of life, restoring |cffffcc0080|r health |c00cd7004(+10% of maximum Health)|r to allies and applies |cff9482c9Cleansing Fire|r on enemies for |cffffcc004|r seconds which causes |cffffcc007|r damage |c00cd7004(+1% of maximum Health)|r each second. Units within |cffffcc00100|r range of the center or targets with |cff9482c9Lifebinder|r will recieve |cffffcc0050%|r more healing from this effect and will have all of their debuffs removed.\n\n|cffc79c6eDragon Form|r: The area of effect is increased by |cffffcc00100|r and units receive bonus healing and debuff removal regardless of distance from the center.",
-					"icon": "btncleansingfire"
+					"icon": "btncleansingfire",
+					"mana": 20,
+					"cooldown": 8.0
+				},
+				{
+					"id": "A0HW",
+					"name": "Dragon Form",
+					"hotkey": "D",
+					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r Generates |cffffcc001|r |cffeee0aaDragonfury|r per second, up to a maximum of |cffffcc00100|r. Haste causes |cffeee0aaDragonfury|r to generate faster.\n\n|cffffcc00Active:|r Transform into |cffc79c6eDragon Form|r for |cffffcc0012|r seconds, instantly restoring |cffffcc0025%|r of maximum health. Gains |c004fe41dChaos|r attack, |cffffcc0025|r Movement Speed and bonus effects for most abilities. |cffc79c6eDragon Form|r is enhanced based on current |cfff6b687Specialization|r:\n\n|cfff6b687Ruby|r: Launches firebolts at random enemies |cffffcc002|r times per second, each dealing |cffffcc0025|r |cff83d5fcSpell|r damage. Also increases the damage of |cffe74d3eBurnout|r’s active effect, |cffe74d3eBlazing Shield|r’s active effect and |cffe74d3eDragon Strike|r by |cffffcc005%|r |c00cd7004(+20% of Strength)|r.\n\n|cfff6b687Obsidian|r: Has |cffffcc006|r more Armor and takes |cffffcc005|r less damage from all sources.\n\n|cfff6b687Emerald|r: Has |cffffcc0025%|r Healing Power and applies the transformation healing to other allies in |cffffcc00600|r range.\n\n|cfff58cbaCooldown: 3.0|r\n|c00999999(Unaffected by CDR)|r",
+					"icon": "btndragonform",
+					"mana": null,
+					"cooldown": 3.0
+				},
+				{
+					"id": "A0B4",
+					"name": "Dragonwrath",
+					"hotkey": null,
+					"tooltip": "Dealing damage from any source has |cff33937f2%|r chance to generate |cffffcc001|r |cffeee0aaDragonfury|r.",
+					"icon": "pasdragonwrath",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -1315,7 +1471,6 @@
 			},
 			"description": "Attack Type: |c00ff1717Massive|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(3)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Engineering|r (|cffd56262Summoner|r): Construct deadly bots and sentries directly onto the battlefield to do the dirty work.\n- |cfff6b687Demolitions|r (|cffff8000Physical Caster|r): Blast any threat to smithereens with an array of explosives, flammable oil and homing rockets.\n- |cfff6b687Nanotech|r (|cff0099ffMagical Caster|r): Wield futuristic tech and an exosuit, throwing ion charged grenades and rockets at your enemies.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00eccf11Tank|r: Bolster your defenses, allowing you to protect your allies from harm.\n- |cffff3366Battlecaster|r: Create a synergetic fusion between fast attacks and magic.",
 			"icon": "btnherotinker",
-			"specIcon": "btnengineeringupgrade",
 			"specializations": [
 				{
 					"name": "Engineering",
@@ -1324,7 +1479,8 @@
 					],
 					"effects": [
 						"Every |cffffcc0050|r points of current Mana grant |cffffcc001%|r Pet Damage."
-					]
+					],
+					"icon": "btnengineeringupgrade"
 				},
 				{
 					"name": "Demolitions",
@@ -1333,7 +1489,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eIon Grenade|r with |cffe74d3eNapalm|r."
-					]
+					],
+					"icon": "btndemolitions"
 				},
 				{
 					"name": "Nanotech",
@@ -1342,7 +1499,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eMaster Engineer|r with |cffe74d3eExosuit|r."
-					]
+					],
+					"icon": "btnnanotech"
 				}
 			],
 			"talents": [
@@ -1479,56 +1637,72 @@
 					"name": "Pocket Factory",
 					"hotkey": "D",
 					"tooltip": "Type: |cffd56262Summoning|r\nAssembles a |cffabd473Pocket Factory|r at a targeted location that spawns a |cffabd473Mechanical Goblin|r every |cffffcc000,5|r seconds and lasts for |cffffcc002,5|r seconds. |cffabd473Mechanical Goblins|r last for |cffffcc0021|r seconds, have |cffffcc003|r |c00b07d00Normal|r damage |c00cd7004(+18% of Attack Damage)|r, |cffffcc00100|r health |c00cd7004(+25% of maximum Health)|r, |cffffcc00Heavy|r Armor and are spawned in different models based on current |cfff6b687Specialization|r:\n\n- |cfff6b687Engineering|r: Spawns |cffabd473Clockwerk Goblins|r that have the |cffe74d3eZap|r ability, which deals |cffffcc0010|r damage |c00cd7004(+10% of maximum Mana)|r and has |cff33937f25%|r chance to |cff9482c9Stun|r for |cffffcc000,5|r seconds.\n\n- |cfff6b687Demolitions|r: Spawns |cffabd473Suicide Goblins|r that explode upon contacting an enemy, dealing |cffffcc0020|r |cffff8000Physical|r damage |c00cd7004(+100% of Attack Damage)|r to nearby enemies.\n\n- |cfff6b687Nanotech|r: Spawns ranged |cffabd473Nanobots|r which don’t deal damage, but restore mana to themselves equal to |cffffcc0045%|r of the damage they would otherwise deal. |cffe74d3eIon Grenade|r depletes the mana of all |cffabd473Nanobots|r, dealing increased damage equal to the consumed amount.",
-					"icon": "btnpocketfactory"
+					"icon": "btnpocketfactory",
+					"mana": 50,
+					"cooldown": 21.0
 				},
 				{
 					"id": "A0QQ",
 					"name": "Ion Grenade",
 					"hotkey": "F",
 					"tooltip": "Type: |cff0099ffMagical|r\nThrows an Ion Grenade that deals |cffffcc0060|r damage |c00cd7004(+120% of Strength) (+160% of Intelligence)|r to all enemies hit and |cff9482c9Stuns|r them for |cffffcc001,5|r seconds. Damaged enemies will also recieve the |cff9482c9Ionized|r debuff for |cffffcc007|r seconds, which increases the damage taken from |cffe74d3eZap|r by |cffffcc0030%|r and from |cffe74d3eIon Grenade|r by |cffffcc0025%|r. |cffe74d3eHoming Missiles|r reduce the remaining cooldown of this ability by |cffffcc000,4|r seconds every time they deal damage.",
-					"icon": "btniongrenade"
+					"icon": "btniongrenade",
+					"mana": 25,
+					"cooldown": 15.0
 				},
 				{
 					"id": "A02T",
 					"name": "Homing Missiles",
 					"hotkey": "Q",
 					"tooltip": "Type: |c00ff8000Physical|r\nFires |cffffcc005|r homing missiles at random enemies within |cffffcc00450|r range of the targeted point, each dealing damage |c00cd7004(+20% of Damage) (+15% of Strength)|r to its target. Targeting a specific enemy will cause all missiles to home in on that target. Otherwise, the missiles will be split evenly between all available enemies. Cannot fire more than |cffffcc0013|r missiles at a time.\n\nDamage: |cffffcc0015|r",
-					"icon": "btnhomingmissiles"
+					"icon": "btnhomingmissiles",
+					"mana": 10,
+					"cooldown": 4.0
 				},
 				{
 					"id": "A0C0",
 					"name": "Reinforce",
 					"hotkey": "W",
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r Casting this ability grants bonus Armor. Getting attacked reduces the bonus by |cffffcc001|r, but the reduction cannot occur more than once every |cffffcc000,75|r seconds. The bonus does not stack and refreshes out of combat.\n\n|cffffcc00Active:|r Grants the Tinker and his |cffabd473Mechanical Goblins|r |cff9482c9Reinforce|r for |cffffcc004|r seconds which restores health |c00cd7004(+30% of Strength) (+5% of maximum Mana)|r each second. Also instantly restores percentage of all |cffabd473Mechanical Goblins|r’ mana. Enemies within |cffffcc00450|r range will also get |cfff6a002Taunted|r for |cffffcc005|r seconds.\n\nBonus Armor: |cffffcc008|r\nHealing: |cffffcc0025|r\nMana Restored: |cffffcc0015%|r",
-					"icon": "btnreinforce"
+					"icon": "btnreinforce",
+					"mana": 25,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A00C",
 					"name": "Minigun Sentry",
 					"hotkey": "E",
 					"tooltip": "Type: |cffd56262Summoning|r\nPlaces a |cffabd473Minigun Sentry|r that lasts for |cffffcc0020|r seconds and deals |c00bdbdb6Pierce|r damage |c00cd7004(+10% of Attack Damage)|r. |cffabd473Minigun Sentries|r attacks have |cff33937f25%|r chance to fire a single |cffe74d3eHoming Missile|r if the ability is learned. This |cffe74d3eHoming Missile|r’s damage is dealt by the |cffabd473Minigun Sentry|r while in |cfff6b687Engineering Specialization|r. Only up to |cffffcc002|r |cffabd473Minigun Sentries|r can be up at a time.\n\nDamage: |cffffcc0015|r\nHealth: |cffffcc00125|r",
-					"icon": "btnminigunsentry"
+					"icon": "btnminigunsentry",
+					"mana": 15,
+					"cooldown": 5.0
 				},
 				{
 					"id": "A0C2",
 					"name": "Napalm",
 					"hotkey": null,
 					"tooltip": "The Tinker’s demolitions have different chance to set the target on fire for |cffffcc005|r seconds, causing it to take |cffffcc005|r |cffff8000Physical|r damage |c00cd7004(+25% of Attack Damage)|r each second. Applying |cff9482c9Napalm|r on an already affected enemy, increases the periodic damage by |cffffcc001|r |c00cd7004(+4% of Attack Damage)|r. |cffe74d3eNapalm|r’s damage cannot exceed |cffffcc0075|r times the Tinker’s level before damage modifiers.\n\n- |cffabd473Suicide Goblins|r: |cff33937f50%|r\n- Tinker's Attacks: |cff33937f35%|r\n- |cffe74d3eHoming Missiles|r: |cff33937f20%|r\n- |cffabd473Minigun Sentry|r Attacks: |cff33937f15%|r",
-					"icon": "pasnapalm"
+					"icon": "pasnapalm",
+					"mana": null,
+					"cooldown": null
 				},
 				{
 					"id": "A0C1",
 					"name": "Master Engineer",
 					"hotkey": null,
 					"tooltip": "While you control less than |cffffcc0018|r |cffabd473Mechanical Goblins|r, dealing damage from any source has |cff33937f1,5%|r chance to spawn a |cffabd473Mechanical Goblin|r that lasts half as long.",
-					"icon": "pasmasterengineer"
+					"icon": "pasmasterengineer",
+					"mana": null,
+					"cooldown": null
 				},
 				{
 					"id": "A0A5",
 					"name": "Exosuit",
 					"hotkey": "R",
 					"tooltip": "Arms the Tinker with an |cffc79c6eExosuit|r that grants |cffffcc004|r Armor, but reduces the Tinker’s attack range to melee. While in an |cffc79c6eExosuit|r, the Tinker benefits from the following effects:\n\n- |cffe74d3eHoming Missiles|r becomes a |cff0099ffMagical|r Type ability that deals |cff0099ffMagical|r Type damage.\n- Each point of Strength increases the damage of |cffe74d3eIon Grenade|r by |cffffcc000,4%|r.\n- Each point of Intelligence increases the damage of |cffe74d3eIon Grenade|r by |cffffcc000,2%|r.\n- Increase the healing of |cffe74d3eReinforce|r by |cffffcc0012%|r.\n\n|cfff58cbaCooldown: 5.0|r\n|c00999999(Unaffected by CDR)|r",
-					"icon": "btnexosuit"
+					"icon": "btnexosuit",
+					"mana": 20,
+					"cooldown": 5.0
 				}
 			]
 		},
@@ -1554,7 +1728,6 @@
 			},
 			"description": "Attack Type: |c00b07d00Normal|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Unarmored|r |c00a7a7a4(4)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Subtlety|r (|cffff8000Physical Caster|r): Ambush your prey from the shadows, and cut them open with deadly combinations of your abilities.\n- |cfff6b687Combat|r (|cffe74d3eCrit|r): Assassinate your enemies with vicious, powerful attacks.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
 			"icon": "btnherorogue",
-			"specIcon": "btnroguestealth",
 			"specializations": [
 				{
 					"name": "Subtlety",
@@ -1563,7 +1736,8 @@
 					],
 					"effects": [
 						"Casting |cffe74d3eStealth|r resets the cooldown of |cffe74d3eShadowstep|r."
-					]
+					],
+					"icon": "btnroguestealth"
 				},
 				{
 					"name": "Combat",
@@ -1572,7 +1746,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eSinister Strike|r with |cffe74d3eDispatch|r."
-					]
+					],
+					"icon": "btncombatspec"
 				}
 			],
 			"talents": [
@@ -1709,42 +1884,63 @@
 					"name": "Vendetta",
 					"hotkey": "D",
 					"tooltip": "Type: |c00999999N/A|r\nMarks a targeted enemy for death for the next |cffffcc004,5|r seconds. When |cff9482c9Vendetta|r expires, the target will be damaged for |cffffcc0050%|r of all damage taken from the Rogue over the duration as |cff83d5fcSpell|r damage. If the target dies before |cff9482c9Vendetta|r expires, the Rogue's next attack will deal the damage instead.",
-					"icon": "btnvendetta"
+					"icon": "btnvendetta",
+					"mana": null,
+					"cooldown": 25.0
 				},
 				{
 					"id": "A0FH",
 					"name": "Sinister Strike",
 					"hotkey": "F",
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r Increases the damage dealt by |c00ff8000Physical|r Type effects by |cffffcc0015%|r.\n\n|cffffcc00Active:|r Causes the next attack of the Rogue within |cffffcc004|r seconds to cause |cffffcc0035|r damage |c00cd7004(+110% of Attack Damage) (+50% Agility)|r.",
-					"icon": "btnsinisterstrike"
+					"icon": "btnsinisterstrike",
+					"mana": 18,
+					"cooldown": 9.0
 				},
 				{
 					"id": "A04G",
 					"name": "Shadowstep",
 					"hotkey": "Q",
 					"tooltip": "Type: |c00ff8000Physical|r\nJumps through the shadows on the other side of a target and strikes it, dealing damage |c00cd7004(+140% of Attack Damage)|r. If the Rogue has |cff9482c9Ambush|r, |cffe74d3eShadowstep|r will consume it to deal bonus damage.\n\nDamage: |cffffcc00100|r\nAmbush Bonus: |cffffcc0020%|r",
-					"icon": "btnshadowstep"
+					"icon": "btnshadowstep",
+					"mana": 15,
+					"cooldown": 9.0
 				},
 				{
 					"id": "A0GA",
 					"name": "Fan of Knives",
 					"hotkey": "W",
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r Killing enemy units will cause |cffe74d3eFan of Knives|r to trigger at their location for |cffffcc0050%|r damage and the Rogue will restore health |c00cd7004(+8% of maximum Health)|r. This is a |c0000cc33Healing|r Type effect.\n\n|cffffcc00Active:|r Hurls knives in all directions around him, dealing damage |c00cd7004(+75% of Attack Damage)|r to all nearby enemies.\n\nDamage: |cffffcc0070|r\nHealing: |cffffcc0050|r",
-					"icon": "btnfanofknivesrogue"
+					"icon": "btnfanofknivesrogue",
+					"mana": 15,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A007",
 					"name": "Stealth",
 					"hotkey": "E",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Grants you |cffffcc0030%|r permanent Evasion.\n\n|cffffcc00Active:|r Allows the Rogue to become invisible for |cffffcc009|r seconds and increases the damage dealt by the first attack that breaks invisibility. In addition, |cffe74d3eStealth|r grants |cff9482c9Ambush|r for |cffffcc006|r seconds which grants bonus Attack Speed and |cffffcc0020%|r bonus Movement Speed. Casting spells or using items will break invisibility.\n\nDamage: |cffffcc0080|r\nBonus Attack Speed: |cffffcc0016%|r",
-					"icon": "btnroguestealth"
+					"icon": "btnroguestealth",
+					"mana": 10,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0EQ",
 					"name": "Dispatch",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\nCauses the next attack of the Rogue within |cffffcc004|r seconds to be critical and to deal |cffffcc0040%|r more damage |c00cd7004(+100% of Critical Strike)|r.",
-					"icon": "btndispatch"
+					"icon": "btndispatch",
+					"mana": 18,
+					"cooldown": 9.0
+				},
+				{
+					"id": "A0JP",
+					"name": "Rupture",
+					"hotkey": null,
+					"tooltip": "The first time the Rogue damages an enemy with an attack or with |cffe74d3eShadowstep|r, he will perform a deadly stab that deals |cffffcc0010|r damage |c00cd7004(+225% of Attack Damage)|r.\n\nThe damage is either dealt as |c00ff8000Physical|r in |cfff6b687Subtlety Specialization|r or as a |c00bdbdb6Pierce|r attack in |cfff6b687Combat Specialization|r.",
+					"icon": "pasrupture",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -1770,7 +1966,6 @@
 			},
 			"description": "Attack Type: |c00bdbdb6Pierce|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(2)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Marksmanship|r (|cffe74d3eCrit|r): A master archer or sharpshooter who excels in bringing down enemies from afar with precise shots.\n- |cfff6b687Beast Mastery|r (|cffd56262Summoner|r): A master of the wild who relies on loyal and savage beasts to aid them in combat.\n- |cfff6b687Survival|r (|cffff8000Physical Caster|r): A rugger tracker who favors using venom, rapid shots and traps as deadly weapons.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff9482c9Attrition|r: Use damage instances to enhance your Main builds.",
 			"icon": "btnherohunter",
-			"specIcon": "btnmarksmanshipspec",
 			"specializations": [
 				{
 					"name": "Marksmanship",
@@ -1779,7 +1974,8 @@
 					],
 					"effects": [
 						"|cffe74d3eAspect of the Eagle|r also reduces the Hunter's base attack cooldown by amount equal to the damage increase it provides."
-					]
+					],
+					"icon": "btnmarksmanshipspec"
 				},
 				{
 					"name": "Beast Mastery",
@@ -1788,7 +1984,8 @@
 					],
 					"effects": [
 						"|cffe74d3eBestial Wrath|r no longer has reduced effectiveness on the Hunter's |cffabd473Pet|r."
-					]
+					],
+					"icon": "btnbeastmasterspec"
 				},
 				{
 					"name": "Survival",
@@ -1797,7 +1994,8 @@
 					],
 					"effects": [
 						"|cffe74d3eMulti-Shot|r fires an additional time after a |cffffcc000,5|r second delay, for |cffffcc0050%|r of the damage."
-					]
+					],
+					"icon": "btnsurvivalspec"
 				}
 			],
 			"talents": [
@@ -1934,49 +2132,72 @@
 					"name": "Call Pet",
 					"hotkey": "D",
 					"tooltip": "Type: |cffd56262Summoning|r\nSummons a |cffabd473Beast|r, based on current |cfff6b687Specialization|r that becomes the Hunter's |cffabd473Pet|r.\n\n|cfff6b687Marksmanship:|r |cffabd473Huffer|r is wild boar with |cffffcc005|r |c00bdbdb6Pierce|r damage |c00cd7004(+30% of Damage)|r and has |cffffcc00Medium|r armor. Has |cffffcc00125|r health |c00cd7004(+15 per Hero Level) (+65% of maximum Health)|r. |cffabd473Huffer|r also has the |cffe74d3eQuill Spray|r ability which causes its attacks to hit up to |cffffcc002|r additional enemies. Upon hitting with |cffffcc0015|r attacks, the Hunter gains |cff9482c9Quill Frenzy|r which grants |cffffcc0020%|r Critical Strike for |cffffcc005|r seconds.",
-					"icon": "btncallpet"
+					"icon": "btncallpet",
+					"mana": 30,
+					"cooldown": 30.0
 				},
 				{
 					"id": "A06B",
 					"name": "Steel Trap",
 					"hotkey": "F",
 					"tooltip": "Type: |c00ff8000Physical|r\nSets up a trap at a targeted location that lasts for |cffffcc0020|r seconds after a brief activation delay. The trap snaps when an enemy gets too close, dealing |cffffcc0040|r damage |c00cd7004(+120% of Damage) (+50% of Agility)|r. The enemy will also get |cff9482c9Wounded|r which reduces Armor by |cffffcc003|r and Movement Speed by |cffffcc0050%|r for |cffffcc005|r seconds. You cannot have more than |cffffcc001|r trap up at a time.",
-					"icon": "btnsteeltrap"
+					"icon": "btnsteeltrap",
+					"mana": 20,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A0E3",
 					"name": "Serpent Sting",
 					"hotkey": "Q",
 					"tooltip": "Type: |c00ff8000Physical|r\nShoots an arrow coated in serpent venom that deals damage |c00cd7004(+85% of Damage) (+40% of Agility)|r and applies |cff9482c9Serpent Sting|r for |cffffcc0010|r seconds, which deals damage |c00cd7004(+10% of Damage)|r each second and causes attacks of the Hunter and her summons against affected enemies to ignore armor. The periodic damage is registered as |cffd56262Pet|r damage while in |cfff6b687Beast Mastery Specialization|r.\n\nInstant Damage: |cffffcc0085|r\nPeriodic Damage: |cffffcc005|r\nIgnored Armor: |cffffcc004|r",
-					"icon": "btnserpentsting"
+					"icon": "btnserpentsting",
+					"mana": 15,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A03X",
 					"name": "Bestial Wrath",
 					"hotkey": "W",
 					"tooltip": "Type: |cffd56262Summoning|r\n|cffffcc00Passive:|r Critical Strikes of the Hunter's |cffabd473Pet|r grant her |cff9482c9Prowess|r for |cffffcc003|r seconds, which increases Attack Speed. Critical Strikes of the Hunter grant the |cffabd473Pet|r |cff9482c9Prowess|r that is twice as strong for the same duration.\n\n|cffffcc00Active:|r Grants the Hunter and her |cffabd473Pet|r |cff9482c9Bestial Wrath|r which grants bonus Attack Damage for |cffffcc008|r seconds and reduces all damage taken by |cffffcc0015%|r. The bonus Attack Damage is halved for the |cffabd473Pet|r.\n\nBonus Damage: |cffffcc0030%|r\nProwess Attack Speed: |cffffcc0025%|r",
-					"icon": "btnbestialwrath"
+					"icon": "btnbestialwrath",
+					"mana": 20,
+					"cooldown": 15.0
 				},
 				{
 					"id": "A01V",
 					"name": "Multi-Shot",
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r Each Hunter |cffff3535Basic Attack|r has |cff33937f30%|r chance to cause the next |cffff3535Basic Attack|r to be a split-shot that fires |cffffcc002|r arrows with the second arrow dealing less damage. The proc chance is increased by |cffffcc0050%|r, multiplicatively, for Critical Strikes.\n\n|cffffcc00Active:|r Fires up to |cffffcc003|r arrows at the nearest enemies, each dealing damage |c00cd7004(+70% of Damage) (+30% of Agility)|r to its target.\n\nDamage: |cffffcc0070|r\nSplit-Shot Damage: |cffffcc0050%|r",
-					"icon": "btnupgrademoonglaive"
+					"icon": "btnupgrademoonglaive",
+					"mana": 10,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A00N",
 					"name": "Call Pet",
 					"hotkey": "D",
 					"tooltip": "Type: |cffd56262Summoning|r\nSummons a |cffabd473Beast|r, based on current |cfff6b687Specialization|r that becomes the Hunter's |cffabd473Pet|r.\n\n|cfff6b687Beast Mastery:|r |cffabd473Spike|r is a vicious wolf with |cffffcc0010|r |c00b07d00Normal|r damage |c00cd7004(+60% of Damage)|r and is |cffffcc00Unarmored|r with |cffffcc003|r Armor |c00cd7004(+25% of Armor)|r. Has |cffffcc00200|r health |c00cd7004(+25 per Hero Level) (+85% of maximum Health)|r. |cffabd473Spike|r also has the |cffe74d3eCall of the Wild|r ability which grants |cffffcc0020%|r Critical Strike, increases the damage of critical strikes by additional |cffffcc0030%|r and gives |cffffcc0020%|r chance to evade incoming attacks.",
-					"icon": "btncallpet"
+					"icon": "btncallpet",
+					"mana": 30,
+					"cooldown": 30.0
 				},
 				{
 					"id": "A0MF",
 					"name": "Call Pet",
 					"hotkey": "D",
 					"tooltip": "Type: |cffd56262Summoning|r\nSummons a |cffabd473Beast|r, based on current |cfff6b687Specialization|r that becomes the Hunter's |cffabd473Pet|r.\n\n|cfff6b687Survival:|r |cffabd473Grylls|r is a grizzly bear with |cffffcc0018|r |c00ff1717Massive|r damage |c00cd7004(+90% of Damage)|r and has |cffffcc004|r |cffffcc00Heavy|r armor |c00cd7004(+100% of Armor)|r. Has |cffffcc00400|r health |c00cd7004(+50 per Hero Level) (+125% of maximum Health)|r. Grylls also has the |cffe74d3eMaul|r ability which grants its attacks |cff33937f20%|r chance to cause the Hunter to deal |cffffcc0015|r |c00ff8000Physical|r damage |c00cd7004(+150% of Damage)|r.",
-					"icon": "btncallpet"
+					"icon": "btncallpet",
+					"mana": 30,
+					"cooldown": 30.0
+				},
+				{
+					"id": "A0HC",
+					"name": "Aspect of the Eagle",
+					"hotkey": null,
+					"tooltip": "Increases any damage dealt by the Hunter by |cffffcc001%|r for every |cffffcc0050|r range between her and her target, up to a maximum of |cffffcc0013%|r. The Hunter's |cffabd473Beasts|r inherit the bonus damage. This is a multiplicative increase.",
+					"icon": "pasaspecteagle",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -2002,7 +2223,6 @@
 			},
 			"description": "Attack Type: |c00ff1717Massive|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Unarmored|r |c00a7a7a4(4)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Upheaval|r (|cff9482c9Attrition|r): Become a force of wind and blade, shredding enemies apart with a thousand cuts.\n- |cfff6b687Storm|r (|cffff8000Physical Caster|r): Thunder and lightning follow in your wake, crushing those unlucky to stand in the way.\n- |cfff6b687Combat|r (|cffe74d3eCrit|r): Master your weapon and guide it like the wind to slice your foes with unmatched grace and precision.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00eccf11Tank|r: Bolster your defenses, allowing you to protect your allies from harm.",
 			"icon": "btnherowindmaster",
-			"specIcon": "btnwindwalkon",
 			"specializations": [
 				{
 					"name": "Upheaval",
@@ -2011,7 +2231,8 @@
 					],
 					"effects": [
 						"Dealing damage from any source has |cff33937f3,5%|r chance to reset the cooldown of |c00e74d3eWindstorm|r."
-					]
+					],
+					"icon": "btnwindwalkon"
 				},
 				{
 					"name": "Storm",
@@ -2020,7 +2241,8 @@
 					],
 					"effects": [
 						"The damage of |c00e74d3eSkyslash|r becomes |c00ff8000Physical|r instead of being treated as an attack and it deals |cffffcc0025%|r more damage. |c00e74d3eTornado|r and |c00e74d3eWindstorm|r gain |cffffcc0020%|r Attack Damage scaling."
-					]
+					],
+					"icon": "btnthunderglyph"
 				},
 				{
 					"name": "Combat",
@@ -2029,7 +2251,8 @@
 					],
 					"effects": [
 						"Replaces |c00e74d3eWindstorm|r with |c00e74d3eWind Walk|r."
-					]
+					],
+					"icon": "btnbalancedblade"
 				}
 			],
 			"talents": [
@@ -2166,42 +2389,63 @@
 					"name": "Storm Cloud",
 					"hotkey": "D",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Reduces damage taken from all sources by |cffffcc0015%|r.\n\n|cffffcc00Active:|r The Windmaster surrounds himself with a dense cloud which removes all debuffs and allows him to evade all attacks against him for |cffffcc000,6|r seconds.",
-					"icon": "btnstormcloud"
+					"icon": "btnstormcloud",
+					"mana": null,
+					"cooldown": 3.0
 				},
 				{
 					"id": "A0KT",
 					"name": "Skyslash",
 					"hotkey": "Q",
 					"tooltip": "Type: |c00999999N/A|r\nThe Windmaster enhances his blade with air currents, causing his first attack within |cffffcc004|r seconds to cause damage |c00cd7004(+100% of Attack Damage)|r. This damage is registered as a |c00ff1717Massive|r attack.\n\nDamage: |cffffcc00100|r",
-					"icon": "btnskyslash"
+					"icon": "btnskyslash",
+					"mana": 10,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A092",
 					"name": "Tornado",
 					"hotkey": null,
 					"tooltip": "Type: |c00ff8000Physical|r\n|cffffcc00Passive:|r Whenever Tornado deals damage, it grants bonus Attack Damage. This effect stacks up to |cffffcc0012|r times and resets upon leaving combat.\n\n|cffffcc00Active:|r Conjures a Tornado at a targeted location for |cffffcc007|r seconds |c00cd7004(+20% of Potency)|r that shoots missiles at nearby enemies once every |cffffcc000,75|r seconds each dealing damage |c00cd7004(+10% of Attack Damage) (+30% of Agility)|r. Casting |cffe74d3eLightning Rush|r will prompt all Tornadoes to follow the Windmaster.\n\nAttack Damage: |cffffcc002|r\nTornado Damage: |cffffcc0025|r",
-					"icon": "btntornado"
+					"icon": "btntornado",
+					"mana": 20,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A01T",
 					"name": "Lightning Rush",
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r\nTransforms the Windmaster into an untargetable ball of lightning that charges towards a targeted enemy unit. Upon reaching the target, the sphere bursts, dealing damage |c00cd7004(+120% of Attack Damage)|r to nearby enemy units and the Windmaster will gain the |cff9482c9Lightning Rush|r buff, which grants bonus Attack Speed and |cffffcc0010%|r Movement Speed for |cffffcc004|r seconds.\n\nDamage: |cffffcc0075|r\nAttack Speed: |cffffcc0015%|r",
-					"icon": "btnorboflightning"
+					"icon": "btnorboflightning",
+					"mana": 15,
+					"cooldown": 9.0
 				},
 				{
 					"id": "A0QE",
 					"name": "Windstorm",
 					"hotkey": "R",
 					"tooltip": "Type: |c00999999N/A|r\nThe Windmaster turns into a spinning storm of wind that deals |cffffcc003|r damage |c00cd7004(+7 per Hero Level) (+60% of Agility)|r each second, over |cffffcc004|r seconds. Ticks |cffffcc002|r times per second. Deals |cffffcc00100%|r more damage when damaging a single enemy. During |c00e74d3eWindstorm|r, the Windmaster cannot attack or cast most other abilities.\n\nTick rate and duration benefit from Haste and the ability deals |cffff8000Physical|r Type damage while in |cfff6b687Storm Specialization|r.",
-					"icon": "btnwhirlwind"
+					"icon": "btnwhirlwind",
+					"mana": 20,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A08D",
 					"name": "Wind Walk",
 					"hotkey": null,
 					"tooltip": "Type: |c00999999N/A|r\nWind currents uplift the Windmaster for |cffffcc0010|r seconds, causing his attacks to deal |cffffcc0030|r |c00cd7004(+4 per Hero Level)|r increased damage. |c00e74d3eWind Walk|r also grants |cffffcc0020%|r Critical Strike and |cffffcc0020%|r Movement Speed. While above |cffffcc00100%|r Critical Strike, the damage dealt by Critical Strikes is increased by the surplus amount. Critical Strikes reduce the remaining cooldown of this ability by |cffffcc000,5|r seconds.",
-					"icon": "btnwindwalkon"
+					"icon": "btnwindwalkon",
+					"mana": 35,
+					"cooldown": 35.0
+				},
+				{
+					"id": "A021",
+					"name": "Cyclone",
+					"hotkey": null,
+					"tooltip": "Your abilities and effects have a different chance depending on current |cfff6b687Specialization|r to send forth a cyclone that deals |cffffcc0040|r |c00ff8000Physical|r damage |c00cd7004(+35% of Attack Damage) (+40% of Agility)|r in a straight line.\n\n|cfff6b687Storm:|r |c00e74d3eSkyslash|r and |c00e74d3eLightning Rush|r casts trigger this effect.\n\n|cfff6b687Upheaval:|r Dealing damage from any source has |cff33937f3%|r chance to trigger this effect.\n\n|cfff6b687Combat:|r Your non-|c00b07d00Normal|r attacks have |cff33937f30%|r chance to trigger this effect. The proc chance is increased by |cffffcc0050%|r, multiplicatively, for Critical Strikes.",
+					"icon": "pascyclone",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -2227,7 +2471,6 @@
 			},
 			"description": "Attack Type: |c00b07d00Normal|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(4)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Primal|r (|cffff8000Physical Caster|r): A brute fighter that is as ferocious as the beasts themselves.\n- |cfff6b687Guardian|r (|c00eccf11Tank|r): Shapeshift into a massive bear with thick skin and imposing presence that makes for ideal front-line protectors of weaker allies.\n- |cfff6b687Savage|r (|cffe74d3eCrit|r): Shapeshift into a savage cat that tears enemies apart with razor sharp claws and teeth.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffd56262Summoner|r: While shapeshifted, become the most threatening summon there is.\n- |cff0099ffMagical Caster|r: Double down on the arts of magic, empowering your spellcasts.",
 			"icon": "btnferaldruid",
-			"specIcon": "btnferocity",
 			"specializations": [
 				{
 					"name": "Primal",
@@ -2236,7 +2479,8 @@
 					],
 					"effects": [
 						"Allows you to benefit from the |cffeee0aaFerocity|r Custom Resource."
-					]
+					],
+					"icon": "btnferocity"
 				},
 				{
 					"name": "Guardian",
@@ -2245,7 +2489,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eFerocity|r with |cffe74d3eBear Form|r."
-					]
+					],
+					"icon": "btnbearform"
 				},
 				{
 					"name": "Savage",
@@ -2254,7 +2499,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eFerocity|r with |cffe74d3eCat Form|r."
-					]
+					],
+					"icon": "btncatform"
 				}
 			],
 			"talents": [
@@ -2391,49 +2637,72 @@
 					"name": "Stampeding Roar",
 					"hotkey": "D",
 					"tooltip": "Type: |c00999999N/A|r\nGrants you |cff9482c9Stampeding Roar|r which increases your movement speed by |cffffcc0020%|r and causes you to take |cffffcc0010%|r less damage from all sources for |cffffcc007|r seconds.\n\n|cffc79c6eBear Form:|r Also affects allies in |cffffcc00500|r range.\n|cffc79c6eCat Form:|r The first attack after casting this spell deals |cffffcc0050|r increased damage |c00cd7004(+150% of Agility)|r.\n|cffc79c6eTauren Form:|r Generates |cffffcc0025%|r of maximum |cffeee0aaFerocity|r.",
-					"icon": "btnstampedingroar"
+					"icon": "btnstampedingroar",
+					"mana": 20,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A0MM",
 					"name": "Swipe",
 					"hotkey": "F",
 					"tooltip": "Type: |c00ff8000Physical|r\nThe Feral Druid shreds nearby enemies, dealing |cffffcc0030|r damage |c00cd7004(+115% of Damage)|r. Deals |cffffcc0015%|r more damage to enemies whose health percentage is lower than your Critical Strike chance. |cffe74d3eSwipe|r's damage gains additional scaling, based on the Feral Druid's current |cffc79c6eShapeshift Form|r:\n\n|cffc79c6eBear Form:|r |c00cd7004(+3% of maximum Health)|r\n|cffc79c6eCat Form:|r |c00cd7004(+40% of Agility)|r\n|cffc79c6eTauren Form:|r |c00cd7004(+55% of Agility) (+20% of Attack Damage)|r",
-					"icon": "btnimprovedstrengthofthewild"
+					"icon": "btnimprovedstrengthofthewild",
+					"mana": 15,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0C4",
 					"name": "Survival Instincts",
 					"hotkey": "Q",
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r Gives you chance |c00cd7004(+10% of Strength)|r to evade incoming attacks. Evading an attack reduces the remaining cooldown of this ability by |cffffcc001|r second.\n\n|cffffcc00Active:|r The Feral Druid's survival instincts kick in, instantly restoring health |c00cd7004(+80% of Agility) (+8% of maximum Health)|r.\n\nEvasion Chance: |cffffcc002%|r\nHealing: |cffffcc00100|r",
-					"icon": "btnsurvivalinstincts"
+					"icon": "btnsurvivalinstincts",
+					"mana": 15,
+					"cooldown": 9.0
 				},
 				{
 					"id": "A0CN",
 					"name": "Savage Bite",
 					"hotkey": "E",
 					"tooltip": "Type: |c00ff8000Physical|r\nBites a targeted enemy, dealing damage |c00cd7004(+150% of Damage)|r. If cast while shapeshifted, also grants the |cff9482c9Berserk|r buff which lasts for |cffffcc005|r seconds and has different effect based on the Feral Druid's current |cffc79c6eShapeshift Form|r. Otherwise, deals |cffffcc0025%|r more damage.\n\n|cffc79c6eBear Form:|r Increases Armor by |cffffcc003|r.\n|cffc79c6eCat Form:|r Increases Attack Damage by |cffffcc0020%|r.\n\nDamage: |cffffcc00100|r",
-					"icon": "btnsavagebite"
+					"icon": "btnsavagebite",
+					"mana": 10,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0E8",
 					"name": "Ferocity",
 					"hotkey": null,
 					"tooltip": "Generates |cffffcc0012|r |cffeee0aaFerocity|r per second, up to a maximum of |cffffcc00100|r. While above |cffffcc0040|r |cffeee0aaFerocity|r, some abilities can consume it to get enhanced. Haste increases the passive generation rate of |cffeee0aaFerocity|r.\n\n|cffe74d3eSavage Bite:|r Consumes up to |cffffcc0080|r |cffeee0aaFerocity|r to trigger at reduced cooldown of |cffffcc000,1|r seconds per |cffeee0aaFerocity|r spent. Consumes only the necessary amount of |cffeee0aaFerocity|r to reduce the remaining cooldown.\n|cffe74d3eSwipe:|r Consumes up to |cffffcc0080|r |cffeee0aaFerocity|r to deal |cffffcc001%|r more damage per |cffeee0aaFerocity|r spent.",
-					"icon": "pasferocity"
+					"icon": "pasferocity",
+					"mana": null,
+					"cooldown": null
 				},
 				{
 					"id": "A0MQ",
 					"name": "Bear Form",
 					"hotkey": "R",
 					"tooltip": "The Feral Druid turns into a savage grizzly, gaining |cffffcc00180|r health |c00cd7004(+20 per Hero Level)|r. The Feral Druid's attack type will change to |c00ff1717Massive|r and his armor type to |cffffcc00Heavy|r. In addition, while in |cffc79c6eBear Form|r Health Regeneration will be |c0000cc33Healing|r Type, the Feral Druid will gain bonus Health Regeneration |c00cd7004(+20% of Agility)|r and |cffe74d3eStampeding Roar|r and |cffe74d3eSavage Bite|r will |cfff6a002Taunt|r for |cffffcc005|r seconds.\n\n|cfff58cbaCooldown: 5.0|r\n|c00999999(Unaffected by CDR)|r",
-					"icon": "btnbearform"
+					"icon": "btnbearform",
+					"mana": 20,
+					"cooldown": 5.0
 				},
 				{
 					"id": "A0MS",
 					"name": "Cat Form",
 					"hotkey": "R",
 					"tooltip": "The Feral Druid turns into a wild cat, reducing his base attack cooldown by |cffffcc000,3|r seconds and gains |cffffcc0010%|r Critical Strike and |cffffcc0035|r Movement Speed.\n\n|cfff58cbaCooldown: 5.0|r\n|c00999999(Unaffected by CDR)|r",
-					"icon": "btncatform"
+					"icon": "btncatform",
+					"mana": 20,
+					"cooldown": 5.0
+				},
+				{
+					"id": "A0MN",
+					"name": "Rake",
+					"hotkey": null,
+					"tooltip": "|cffe74d3eSavage Bite|r and |cffe74d3eSwipe|r apply |cff9482c9Rake|r that bleeds enemies, dealing |c00ff8000Physical|r damage |c00cd7004(+10% of Attack Damage)|r each second over |cffffcc004|r seconds. Haste increases the tick rate of this effect.\n\n|cffc79c6eBear Form:|r Restores health |c00cd7004(+0,3% of maximum Health)|r whenever |cffe74d3eRake|r deals damage. This is a |c0000cc33Healing|r Type effect.\n|cffc79c6eCat Form:|r Attacks apply |cff9482c9Rake|r on unaffected targets.\n|cffc79c6eTauren Form:|r Has chance to generate |cffffcc002|r Ferocity and to deal |cffffcc0035%|r more damage.\n\nPeriodic Damage: |cffffcc0010|r\nBear Form Healing: |cffffcc003|r\nTauren Form Chance: |cff33937f30%|r",
+					"icon": "pasrake",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -2459,7 +2728,6 @@
 			},
 			"description": "Attack Type: |c00b07d00Normal|r |c00a7a7a4(Ranged / Melee)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(2)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Headhunter|r (|cffe74d3eCrit|r): Plunge into mindless rage, unleashing a relentless flurry of lethal throwing axes.\n- |cfff6b687Poison|r (|cff9482c9Attrition|r): Coat your axes in a mix of deadly poisons, stripping the life away from your enemies.\n- |cfff6b687Fury|r (|c00eccf11Tank|r): Feast on spilled blood in battle and master your troll regeneration to brush off any harm.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffff8000Physical Caster|r: Master your skills in combat, empowering your spellcasts.",
 			"icon": "btnheroberserker",
-			"specIcon": "btntrophies",
 			"specializations": [
 				{
 					"name": "Headhunter",
@@ -2468,7 +2736,8 @@
 					],
 					"effects": [
 						"Attacks deal |cffffcc0012%|r more damage while affected by |cffe74d3eBlood Fury|r."
-					]
+					],
+					"icon": "btntrophies"
 				},
 				{
 					"name": "Poison",
@@ -2477,7 +2746,8 @@
 					],
 					"effects": [
 						"Increases the |cffe74d3eVenomous Axes|r' |cff9482c9Surge of Toxins|r proc chance by additional |c00eccf111%|r and it can be applied by dealing damage from any source."
-					]
+					],
+					"icon": "btnpoisonspecbers"
 				},
 				{
 					"name": "Fury",
@@ -2486,7 +2756,8 @@
 					],
 					"effects": [
 						"Reduces attack range to |cffffcc00Melee|r and grants |cffffcc0015|r Movement Speed and |cffffcc0020%|r Lifesteal. In addition |cffe74d3eRegeneration|r gains |cffffcc0020%|r Attack Damage scaling, but all damage dealt will be reduced by |cffffcc0015%|r, multiplicatively."
-					]
+					],
+					"icon": "btnfuryspecbers"
 				}
 			],
 			"talents": [
@@ -2623,21 +2894,54 @@
 					"name": "Toxic Sack",
 					"hotkey": "Q",
 					"tooltip": "Type: |c00ff8000Physical|r\nHurls a small sack filled with poison at a targeted location which explodes, dealing damage |c00cd7004(+220% of Agility)|r to all enemies in the area. Also applies |cff9482c9Venomous Axes|r if the ability is learned. While in |cfff6b687Fury Specialization|r enemies hit will get |cfff6a002Taunted|r for |cffffcc005|r seconds.\n\nDamage: |cffffcc0060|r",
-					"icon": "btntoxicsack"
+					"icon": "btntoxicsack",
+					"mana": 30,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0A7",
 					"name": "Skull Split",
 					"hotkey": "W",
 					"tooltip": "Type: |c00ff8000Physical|r\nThrows a precise axe shot aimed at the skull of a targeted enemy that deals damage |c00cd7004(+200% of Damage) (+5% of target maximum Health)|r and interrupts. If the target dies from this ability, it will be |cffffcc00Executed|r. Every |cffffcc004|r |cffffcc00Executes|r cause the enemy to drop a |cfffff569Trophy Skull|r.\n\nDamage: |cffffcc00150|r",
-					"icon": "btnskullsplit"
+					"icon": "btnskullsplit",
+					"mana": 25,
+					"cooldown": 20.0
 				},
 				{
 					"id": "A0KX",
 					"name": "Regeneration",
 					"hotkey": null,
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r While below |cffffcc0040%|r health, provides |cffffcc005|r Health Regeneration |c00cd7004(+2,5% of missing Health)|r. The |cffffcc0040%|r threshold is not applied while in |cfff6b687Fury Specialization|r or while affected by |cff9482c9Regeneration|r.\n\n|cffffcc00Active:|r Grants the |cff9482c9Regeneration|r buff for |cffffcc005|r seconds, during which time the passive effect’s scalings are doubled and the missing health scaling becomes maximum health scaling.",
-					"icon": "btnberserkerregeneration"
+					"icon": "btnberserkerregeneration",
+					"mana": 15,
+					"cooldown": 16.0
+				},
+				{
+					"id": "A0L0",
+					"name": "Trophies",
+					"hotkey": null,
+					"tooltip": "Every |cffffcc0010th|r enemy unit that dies will drop a |cfffff569Trophy Skull|r that will grant |cffffcc001|r permanent Attack Damage when acquired by the Berserker. |c000099ccLesser Creatures|r will not count towards trophy kills. Cannot gain more than |cffffcc00200|r Attack Damage from |cfffff569Trophy Skulls|r.\n\nTotal Trophies Acquired: |cffffcc00",
+					"icon": "pastrophies",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A016",
+					"name": "Blood Fury",
+					"hotkey": "D",
+					"tooltip": "While activated, the Berserker gains |cffffcc001|r Agility for every |cffffcc0025|r points of health that he has (up to a maximum of |cffffcc00100|r Agility), but takes |cffffcc003|r |cff83d5fcSpell|r damage |c00cd7004(+6 per Hero Level)|r with each attack. Dropping items deactivates the ability.\n\nWhile in |cfff6b687Fury Specialization|r, reduces all damage taken by |cffffcc0018%|r while at or below |cffffcc0040%|r health. ",
+					"icon": "btnbloodfury",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A004",
+					"name": "Venomous Axes",
+					"hotkey": null,
+					"tooltip": "Type: |c00999999N/A|r\nEach attack applies |cff9482c9Venomous Axes|r for |cffffcc004|r seconds, which causes the target to take damage |c00cd7004(+15% of Damage)|r each second. |cff9482c9Venomous Axes|r have |cff33937fchance|r equal to your Critical Strike chance to deal |cffffcc0050%|r more damage |c00cd7004(+100% of Critical Damage)|r. While in |cfff6b687Fury Specialization|r, each tick has |cff33937f33%|r chance to |cfff6a002Taunt|r the target for |cffffcc001|r second.\n\nAdditionally, each tick has |cff33937f2%|r chance to affect the target with |cff9482c9Surge of Toxins|r for |cffffcc005|r seconds. Attacking a unit affected by |cff9482c9Surge of Toxins|r consumes the debuff, dealing |cffffcc0015|r damage per Hero Level |c00cd7004(+250% of Agility)|r.\n\nPeriodic Damage: |cffffcc0010|r",
+					"icon": "pasvenomousaxes",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -2663,7 +2967,6 @@
 			},
 			"description": "Attack Type: |c00ffcc33Hero|r |c00a7a7a4(Melee)|r\nArmor Type: |cffffcc00Medium|r |c00a7a7a4(3)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Havoc|r (|cff9482c9Attrition|r): Unleash felfire devastation upon your foes, tearing them apart piece by piece.\n- |cfff6b687Vengeance|r (|c00eccf11Tank|r): Embrace your inner demon to whitstand all pain, hurting back attackers and feasting on their pain.\n- |cfff6b687Devourer|r (|cff0099ffMagical Caster|r): Harness the cosmic powers of the Void to obliterate those who stand in your way and fuel yourself with the remnants of their shattered souls.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffe74d3eCrit|r: Maximise the offensive potential of your attacks.\n- |cffabd473Attacker|r: Generate more attacks to enhance your main builds.",
 			"icon": "btnbedemonhunter",
-			"specIcon": "btnhavocspec",
 			"specializations": [
 				{
 					"name": "Havoc",
@@ -2672,7 +2975,8 @@
 					],
 					"effects": [
 						"Grants you |cffffcc002|r Potency and the effectiveness of Potency is increased by |cffffcc0035%|r."
-					]
+					],
+					"icon": "btnhavocspec"
 				},
 				{
 					"name": "Vengeance",
@@ -2681,7 +2985,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eEye Beam|r with |cffe74d3eDemon Spikes|r."
-					]
+					],
+					"icon": "btnvengeancespec"
 				},
 				{
 					"name": "Devourer",
@@ -2690,7 +2995,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eEye Beam|r with |cffe74d3eCollapsing Star|r."
-					]
+					],
+					"icon": "btndevourerspec"
 				}
 			],
 			"talents": [
@@ -2827,49 +3133,72 @@
 					"name": "Metamorphosis",
 					"hotkey": "D",
 					"tooltip": "Type: |c00999999N/A|r\nTransforms into a powerful demon with a ranged |c004fe41dChaos|r attack and |cffffcc00150|r Health |c00cd7004(+200% of Agility)|r bonus health and begins consuming |cffffcc004|r |cffeee0aaFury|r per second. With each second while in |cffc79c6eMetamorphosis|r the consumed |cffeee0aaFury|r increases by |cffffcc001|r. |cffc79c6eMetamorphosis|r grants a different bonus to the Demon Hunter based on current |cfff6b687Specialization|r and doubles the area of effect of |c00e74d3eImmolation Aura|r.\n\n- |cfff6b687Havoc|r: Gains |cffffcc004|r Potency |c00cd7004(+15% of Agility)|r.\n\n- |cfff6b687Vengeance|r: Increases all healing taken by |cffffcc004|r |c00cd7004(+50% of Armor)|r. Also reduces the damage taken from |c004fe41dChaos|r and |c00b07d00Normal|r attacks by |cffffcc0020%|r. Each of your attacks |cfff6a002Taunts|r the target for |cffffcc001|r second.\n\n- |cfff6b687Devourer|r: Increases |cff0099ffMagical|r damage by |cffffcc0025%|r multiplicatively. Each second spent in |cffc79c6eMetamorphosis|r increases this bonus by additional |cffffcc001%|r.",
-					"icon": "btnmetahavoc"
+					"icon": "btnmetahavoc",
+					"mana": null,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0RF",
 					"name": "Eye Beam",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\nChannels a destructive beam of fel energies towards your cursor over |cffffcc002,5|r seconds, dealing |cffffcc007|r damage |c00cd7004(+15% of Damage)|r every |cffffcc000,5|r seconds and applying |cff9482c9Searing Fel|r for |cffffcc001|r second which reduces Movement Speed by |cffffcc0025%|r. Tick rate scales with Attack Speed at |cffffcc0050%|r effectiveness. Has |cff33937f25%|r chance to deal |c004fe41dChaos|r attack damage, but not more than once every |cffffcc000,2|r seconds. Deals damage twice against a single enemy.\n\n|cffffcc00Channeling ability|r",
-					"icon": "btneyebeam"
+					"icon": "btneyebeam",
+					"mana": 25,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A076",
 					"name": "The Hunt",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\nLeaps at a targeted enemy unit dealing damage |c00cd7004(+180% of Agility)|r and gains |cff9482c9Thrill of the Hunt|r for |cffffcc006|r seconds which grants bonus Attack Speed.\n\nDamage: |cffffcc00100|r\nAttack Speed Bonus: |cffffcc0025%|r",
-					"icon": "btnthehunt"
+					"icon": "btnthehunt",
+					"mana": 15,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0E4",
 					"name": "Inner Demon",
 					"hotkey": "W",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Grants you bonus Evasion.\n\n|cffffcc00Active:|r Grow demonic wings that reduce any damage taken by |cffffcc0075%|r for the first |cffffcc001|r second, reduced to |cffffcc0015%|r for |cffffcc005|r seconds afterwards. Also gains |cffffcc0012%|r Movement Speed for the duration.\n\nBonus Evasion: |cffffcc0012%|r",
-					"icon": "btninnerdemon"
+					"icon": "btninnerdemon",
+					"mana": 20,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A06F",
 					"name": "Immolation Aura",
 					"hotkey": "E",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Your attacks trigger the active’s damage on the target.\n\n|cffffcc00Active:|r Gains |cff9482c9Immolation|r for |cffffcc006|r seconds that deals  damage |c00cd7004(+30% of Agility)|r to all nearby enemy units every few seconds. Casting this ability while already affected by |cff9482c9Immolation|r allows the buff to stack once.\n\nDamage: |cffffcc0015|r\nTick Interval: |cffffcc001,30|r",
-					"icon": "btnimmolationaura"
+					"icon": "btnimmolationaura",
+					"mana": 20,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0RH",
 					"name": "Demon Spikes",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Attacks against the Demon Hunter cause |cffffcc004|r damage |c00cd7004(+10% of Agility) (+10% of Strength)|r to the attacker. Evading an attack deals the damage an additional time. Dealing damage from any source restores |cffffcc002|r health |c00cd7004(+0,3% of maximum Health)|r. This is a |cff00cc33Healing|r Type effect that doesn't show floating text.\n\n|cffffcc00Active:|r Grants you |cffffcc004|r Armor and causes the passive effect's damage to trigger an additional time for |cffffcc006|r seconds. Also |cfff6a002Taunts|r enemies in |cffffcc00400|r range for |cffffcc005|r seconds.",
-					"icon": "btndemonspikes"
+					"icon": "btndemonspikes",
+					"mana": 25,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0RK",
 					"name": "Collapsing Star",
 					"hotkey": "F",
 					"tooltip": "Type: |cff0099ffMagical|r\nHurls a collapsing star onto a targeted enemy, dealing |cffffcc00125|r damage |c00cd7004(+200% of Agility)|r to all enemies in range. Each point of Agility and Intelligence increase the damage dealt by |cffffcc000,2%|r.",
-					"icon": "btncollapsingstar"
+					"icon": "btncollapsingstar",
+					"mana": 25,
+					"cooldown": 10.0
+				},
+				{
+					"id": "A0CK",
+					"name": "Demonsurge",
+					"hotkey": null,
+					"tooltip": "Generates |cffffcc001|r |cffeee0aaFury|r per second while out of |cffc79c6eMetamorphosis|r and while below |cffffcc0025|r |cffeee0aaFury|r. |cffeee0aaFury|r is generated in an additional way based on current |cfff6b687Specialization|r:\n\n|cfff6b687Havoc|r: Dealing damage from any source has |cff33937f8%|r chance to generate |cffffcc001|r |cffeee0aaFury|r.\n\n|cfff6b687Vengeance|r: Self-restoring |cffffcc0010|r health |c00cd7004(+8 per Hero Level)|r from |cff00cc33Healing|r Type effects or Lifesteal generates |cffffcc001|r |cffeee0aaFury|r. Overhealing goes towards the next stack.\n\n|cfff6b687Devourer|r: Casting a spell spawns a |cfffff569Soul Fragment|r near the Demon Hunter. Consuming a |cfffff569Soul Fragment|r generates |cffffcc005|r |cffeee0aaFury|r.",
+					"icon": "pasdemonsurge",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -2895,7 +3224,6 @@
 			},
 			"description": "Attack Type: |c00bdbdb6Pierce|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(3)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Sharpshooter|r (|cffff3366Battlecaster|r): Enchant your arrows with water, blasting your enemies with sharp steel and the crushing force of the sea.\n- |cfff6b687Watershaper|r (|cffd56262Summoner|r): Animate water in obidient elementals to do your bidding.\n- |cfff6b687Seagrace|r (|cff00cc33Healing|r): Use the regenerative properties of the sea water to recover allies from harm.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cffe74d3eCrit|r: Maximise the offensive potential of your attacks.",
 			"icon": "btnherosiren",
-			"specIcon": "btnliquidarrows",
 			"specializations": [
 				{
 					"name": "Sharpshooter",
@@ -2904,7 +3232,8 @@
 					],
 					"effects": [
 						"After |cffe74d3eTidal Shot|r deals damage, it has |cff33937f25%|r chance to hurl forth a wave that causes |cffffcc0040%|r of the damage to all enemies it passes through."
-					]
+					],
+					"icon": "btnliquidarrows"
 				},
 				{
 					"name": "Watershaper",
@@ -2913,7 +3242,8 @@
 					],
 					"effects": [
 						"|cffe74d3eSea Elemental|r now spawns |cffffcc002|r |cffabd473Sea Elementals|r."
-					]
+					],
+					"icon": "btnsummonwaterelemental"
 				},
 				{
 					"name": "Seagrace",
@@ -2922,7 +3252,8 @@
 					],
 					"effects": [
 						"|cffe74d3eLiquid Arrows|r no longer deal damage and instead restore health to the most wounded allied Hero within |cffffcc00600|r range of the target equal to |cffffcc0060%|r of their damage. This is a |cff00cc33Healing|r Type effect."
-					]
+					],
+					"icon": "btnmanarecharge"
 				}
 			],
 			"talents": [
@@ -3059,35 +3390,54 @@
 					"name": "Stone Gaze",
 					"hotkey": "F",
 					"tooltip": "Type: |c000099ffMagical|r\nDeals |cffffcc0090|r damage |c00cd7004(+145% of Agility) (+240% of Intelligence)|r to all enemies in a frontal cone and |cff9482c9Freezes|r them for |cffffcc001,5|r seconds.",
-					"icon": "btnstonegaze"
+					"icon": "btnstonegaze",
+					"mana": 30,
+					"cooldown": 15.0
 				},
 				{
 					"id": "A0ER",
 					"name": "Tidal Shot",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\nThe next attack of the Siren fires a powerful shot at the target that deals damage |c00cd7004(+200% of Agility)|r, interrupts spellcasting and grants the |cff9482c9Tidal Fletcher|r buff for |cffffcc003,5|r seconds that causes |cffe74d3eLiquid Arrows|r to deal increased damage.\n\nDamage: |cffffcc0080|r\nTidal Fletcher Bonus: |cffffcc0015%|r",
-					"icon": "btntidalshot"
+					"icon": "btntidalshot",
+					"mana": 15,
+					"cooldown": 5.0
 				},
 				{
 					"id": "A0OS",
 					"name": "Song of the Siren",
 					"hotkey": null,
 					"tooltip": "Type: |c0000cc33Healing|r\nGrants nearby allies |cff9482c9Song of the Siren|r for |cffffcc006|r seconds which restores health |c00cd7004(+30% of Intelligence) (+20% of Agility)|r per second, grants |cffffcc0020%|r Movement Speed and Mana Regeneration |c00cd7004(+0,5% of maximum Mana)|r. |cff9482c9Song of the Siren|r also grants Attack Speed to the Siren.\n\nHealing: |cffffcc0020|r\nBonus Attack Speed: |cffffcc0015%|r\nMana per second: |cffffcc001|r",
-					"icon": "btnsongofthesiren"
+					"icon": "btnsongofthesiren",
+					"mana": 10,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A051",
 					"name": "Sea Elemental",
 					"hotkey": "E",
 					"tooltip": "Type: |cffd56262Summoning|r\nSummons a |cffabd473Sea Elemental|r that deals |c003333ffMagic|r damage |c00cd7004(+15% of Damage)|r to fight for the Siren for |cffffcc0010|r seconds. Its attacks bounce once for |cffffcc0065%|r of the damage and it gains health equal to |cffffcc0040%|r of the Siren's maximum Mana. Every |cffffcc003rd|r attack of |cffabd473Sea Elementals|r also triggers |cffe74d3eLiquid Arrows|r on the target at |cffffcc0040%|r effectiveness if its toggled on.\n\nDamage: |cffffcc0012|r\nHealth: |cffffcc00125|r",
-					"icon": "btnsirenelemental"
+					"icon": "btnsirenelemental",
+					"mana": 25,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0N7",
 					"name": "Mirror Image",
 					"hotkey": "R",
 					"tooltip": "Type: |cffd56262Summoning|r\nSummons a |cffabd473Mirror Image|r of the Siren for |cffffcc0015|r seconds that attacks once every |cffffcc002,25|r seconds and takes double damage. Each of its attacks also cause |cffffcc00100%|r of the damage dealt as the Siren's |c00bdbdb6Pierce|r attack.\n\nThe |cffabd473Mirror Image|r has |cffffcc0050%|r of the Siren's Attack Damage and |cffffcc00100%|r of her Health and Mana.\n\nUp to one |cffabd473Mirror Image|r gains additional effects based on your current |cfff6b687Specialization|r:\n\n- |cfff6b687Sharpshooter|r: Casts a copy of |cffe74d3eTidal Shot|r whenever the Siren casts it for |cffffcc0030%|r of the damage.\n\n- |cfff6b687Watershaper|r: Casts a copy of |cffe74d3eSea Elemental|r whenever the Siren casts it, but it lasts for |cffffcc0040%|r of the duration.\n\n- |cfff6b687Seagrace|r: Casts a copy of |cffe74d3eSong of the Siren|r whenever the Siren casts it, whose buff stacks at |cffffcc0050%|r effectiveness.",
-					"icon": "btnmirrorimagesiren"
+					"icon": "btnmirrorimagesiren",
+					"mana": null,
+					"cooldown": 25.0
+				},
+				{
+					"id": "A0D2",
+					"name": "Liquid Arrows",
+					"hotkey": "D",
+					"tooltip": "Type: |c000099ffMagical|r\nWhen activated, the attacks of the Siren get fueled with mana, causing |cffffcc0010|r damage |c00cd7004(+40% of Agility) (+40% of Intelligence)|r, but also consume |cffffcc001|r mana. Each level of |cffe74d3eTidal Shot|r increases the damage of this effect by |cffffcc0010|r and its mana consumption by |cffffcc001|r.",
+					"icon": "btnliquidarrows",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -3113,7 +3463,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Restoration|r (|cff00cc33Healer|r): Call upon your spiritual power and use the elements of Earth and Water to aid and mend your allies in battle.\n- |cfff6b687Enhancement|r (|cffff3366Battlecaster|r): Enhance your attacks and get your totems to unleash chain lightnings upon your enemies.\n- |cfff6b687Elemental|r (|cff0099ffMagical Caster|r): Gain mastery over the elements of Air and Fire, fusing them to rain devastation over your enemies.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff9482c9Attrition|r: Use damage instances to enhance your Main builds.",
 			"icon": "btnheroshaman",
-			"specIcon": "btnresistmagic",
 			"specializations": [
 				{
 					"name": "Restoration",
@@ -3122,7 +3471,8 @@
 					],
 					"effects": [
 						"The damage reduction of |cffe74d3eEarth Shield|r is increased by additional |cffffcc008%|r and it can now be applied on multiple units.|r"
-					]
+					],
+					"icon": "btnresistmagic"
 				},
 				{
 					"name": "Enhancement",
@@ -3131,7 +3481,8 @@
 					],
 					"effects": [
 						"Increases the proc chance of |cffe74d3eLesser Chain Lightning|r by additional |cffffcc0010%|r."
-					]
+					],
+					"icon": "btnmaelstrom-sfury"
 				},
 				{
 					"name": "Elemental",
@@ -3140,7 +3491,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eFeral Spirit|r with |cffe74d3eLava Burst|r."
-					]
+					],
+					"icon": "btnelementalspec"
 				}
 			],
 			"talents": [
@@ -3277,49 +3629,63 @@
 					"name": "Chain Heal",
 					"hotkey": "D",
 					"tooltip": "Type: |c0000cc33Healing|r\nReleases a wave of healing that jumps between up to |cffffcc004|r allies, restoring |cffffcc00150|r health |c00cd7004(+200% of Intelligence) (+10% of target maximum Health)|r. Each jump reduces the healing done by |cffffcc0015%|r.",
-					"icon": "btnchainheal"
+					"icon": "btnchainheal",
+					"mana": 20,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0N8",
 					"name": "Feral Spirit",
 					"hotkey": "F",
 					"tooltip": "Type: |cffd56262Summoning|r\n|cffffcc00Passive:|r The Shaman gains |cffffcc0010%|r Attack Speed for each active |cffabd473Feral Spirit|r, up to a maximum of |cffffcc0040%|r.\n\n|cffffcc00Active:|r Summons a pair of |cffabd473Feral Spirits|r with |cffffcc0010%|r Critical Strike and |cffffcc0050%|r Lifesteal that last for |cffffcc0012|r seconds, have |cffffcc008|r |c003333ffMagic|r Attack Damage |c00cd7004(+25% of Attack Damage)|r and |cffffcc00150|r health |c00cd7004(+40% of maximum Health)|r. The attacks of |cffabd473Feral Spirits|r are enhanced based on current |cfff6b687Specialization|r and their proc chance is increased by |cffffcc0050%|r, multiplicatively, for Critical Strikes.\n\n- |cfff6b687Restoration|r: Each attack has |cff33937f25%|r chance to restore |cffffcc0030|r health |c00cd7004(+3% of maximum Mana)|r to the most wounded allied Hero. This is a |cff00cc33Healing|r Type effect.\n\n- |cfff6b687Enhancement|r: Each attack has |cff33937f15%|r chance to trigger |cffe74d3eLesser Chain Lightning|r if |cffe74d3eChain Lightning|r is learned.",
-					"icon": "btnshamanferalspirit"
+					"icon": "btnshamanferalspirit",
+					"mana": 35,
+					"cooldown": 15.0
 				},
 				{
 					"id": "A037",
 					"name": "Chain Lightning",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Attacks have |cff33937f8%|r chance |c00cd7004(+15% of Agility)|r to release a |cffe74d3eLesser Chain Lightning|r that deals |cffffcc0050%|r of the active effect damage and jumps on half the targets.\n\n|cffffcc00Active:|r Causes the next attack within |cffffcc004|r seconds to unleash lightning that jumps between |cffffcc006|r enemy units, dealing damage |c00cd7004(+160% of Intelligence)|r to each.\n\nDamage: |cffffcc0070|r",
-					"icon": "btnchainlightning"
+					"icon": "btnchainlightning",
+					"mana": 20,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A0AW",
 					"name": "Lightning Shield",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\nSurrounds an ally with |cff9482c9Lightning Shield|r which grants |cffffcc005|r Armor and has |cffffcc008|r charges, which is also the maximum possible amount. Whenever the affected unit is attacked or attacks, a charge will be consumed to cause damage |c00cd7004(+30% of Intelligence)|r. Damage is dealt by the affected unit and will not be |cff0099ffMagical|r for non-hero units. Cannot occur more than once every |cffffcc000,75|r seconds for enemy attacks. Lasts for |cffffcc0020|r seconds or until all charges are lost.\n\nDamage: |cffffcc0020|r",
-					"icon": "btnlightningshield"
+					"icon": "btnlightningshield",
+					"mana": 25,
+					"cooldown": 13.0
 				},
 				{
 					"id": "A08K",
 					"name": "Earth Shield",
 					"hotkey": "E",
 					"tooltip": "Type: |c0000cc33Healing|r\nSurrounds an ally with protective earthen shield that reduces damage taken by |cffffcc0012%|r. In addition attacks against the shielded target will restore health |c00cd7004(+65% of Intelligence)|r. This effect has a |cffffcc001,15|r seconds proc cooldown. Lasts for |cffffcc0020|r seconds and only one unit can be shielded at a time.\n\nHealing: |cffffcc0045|r",
-					"icon": "btnearthshieldshaman"
+					"icon": "btnearthshieldshaman",
+					"mana": 30,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0BY",
 					"name": "Totemic Call",
 					"hotkey": "R",
 					"tooltip": "Type: |cffd56262Summoning|r\nSpawns a totem of a type based on current |cfff6b687Specialization|r and lasts for |cffffcc0012|r seconds.\n\n- |cfff6b687Restoration|r: Summons |cffabd473Stoneskin Totem|r that grants nearby units |cff9482c9Stoneskin Aura|r which reduces all damage taken by |cffffcc004|r |c00cd7004(+6% of Intelligence) (+8% of Strength)|r. |cff9482c9Stoneskin Aura|r can stack. Damage reduction is halved for summons.\n\n- |cfff6b687Elemental|r: Summons |cffabd473Liquid Magma Totem|r that fires bolts of magma at random nearby enemies every |cffffcc001,5|r seconds, each dealing |cffffcc0020|r |cff0099ffMagical|r damage |c00cd7004(+50% of Intelligence) (+100% of Mastery)|r and has |cff33937f50%|r chance to reduce the remaining cooldown of |cffe74d3eLava Burst|r or |cffe74d3eLightning Shield|r, whichever is lower, by |cffffcc000,5|r seconds.\n\n- |cfff6b687Enhancement|r: Summons |cffabd473Stomfury Totem|r which casts a |cffffcc0040%|r weaker |cffe74d3eLesser Chain Lightning|r whenever the Shaman triggers it or casts |cffe74d3eChain Lightning|r.",
-					"icon": "btntotemiccall"
+					"icon": "btntotemiccall",
+					"mana": null,
+					"cooldown": 16.0
 				},
 				{
 					"id": "A0QF",
 					"name": "Lava Burst",
 					"hotkey": "F",
 					"tooltip": "Type: |c000099ffMagical|r\nHurls a bolt of molten lava at a targeted enemy unit that deals |cffffcc00100|r damage |c00cd7004(+250% of Intelligence)|r. Consumes and triggers all available |cffe74d3eLightning Shield|r charges onto the target and deals |cffffcc008%|r more damage per charge consumed.",
-					"icon": "btnlavaburst"
+					"icon": "btnlavaburst",
+					"mana": 20,
+					"cooldown": 8.0
 				}
 			]
 		},
@@ -3345,7 +3711,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Unarmored|r |c00a7a7a4(0)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Balance|r (|cff0099ffMagical Caster|r): Preserve nature's balance by unleashing nature's raw stellar energy, raining celestial fury on your enemies.\n- |cfff6b687Restoration|r (|cff0099ff|cff00cc33Healer|r): Protect all life through nature's restorative powers.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff9482c9Attrition|r: Use damage instances to enhance your Main builds.",
 			"icon": "btnherodruid",
-			"specIcon": "btndeephealing",
 			"specializations": [
 				{
 					"name": "Restoration",
@@ -3354,7 +3719,8 @@
 					],
 					"effects": [
 						"|cffe74d3eWild Growth|r spawns a Seed of Life at the center of the area that lasts for |cffffcc006|r seconds and restores |cffffcc002%|r of maximum health each second to nearby allies. This is a |c0000cc33Healing|r Type effect."
-					]
+					],
+					"icon": "btndeephealing"
 				},
 				{
 					"name": "Balance",
@@ -3363,7 +3729,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eTree of Life|r with |cffe74d3eStarfall|r."
-					]
+					],
+					"icon": "btnstarfall"
 				}
 			],
 			"talents": [
@@ -3500,49 +3867,63 @@
 					"name": "Wisp Guardian",
 					"hotkey": "D",
 					"tooltip": "Type: |c000099ffMagical|r, |c0000cc33Healing|r\nSends forth a Wisp to surround a targeted unit for |cffffcc008|r seconds. The targeted unit is affected differently based on its allegiance to the Druid:\n\n|cffffcc00Ally:|r The target gains |cffffcc0015%|r Movement Speed, its spellcasts refund |cffffcc0010%|r of their mana costs and it restores |cffffcc0030|r health |c00cd7004(+50% of Intelligence)|r whenever the Druid casts a spell.\n\n|cffffcc00Enemy:|r The target's Armor is reduced by |cffffcc003|r and takes |cffffcc0030|r damage |c00cd7004(+10% of maximum Mana)|r whenever the Druid casts a spell.",
-					"icon": "btnwispguardian"
+					"icon": "btnwispguardian",
+					"mana": 40,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A06O",
 					"name": "Nourish",
 					"hotkey": null,
 					"tooltip": "Type: |c0000cc33Healing|r\nInstantly restores |cffffcc00160|r health |c00cd7004(+220% of Intelligence) (+10% of target maximum Health)|r to a targeted ally. This ability's cooldown is reduced by up to |cffffcc003|r seconds scaling with the target's missing health.",
-					"icon": "btnnourish"
+					"icon": "btnnourish",
+					"mana": 25,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A08N",
 					"name": "Starfire",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\nCalls down stellar light upon an enemy, dealing damage |c00cd7004(+150% of Intelligence) (+5% of maximum Mana)|r. For each active |cffe74d3eStarfall|r, the damage of |cffe74d3eStarfire|r is increased by |cffffcc0012%|r.\n\nDamage: |cffffcc00120|r",
-					"icon": "btnstarfire"
+					"icon": "btnstarfire",
+					"mana": 20,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A08X",
 					"name": "Wild Growth",
 					"hotkey": "W",
 					"tooltip": "Type: |c0000cc33Healing|r\nApplies healing powers on units in a targeted area which restore health |c00cd7004(+20% of Intelligence)|r each second over |cffffcc0010|r seconds and declines by |cffffcc006%|r with each tick.\n\nHealing per second: |cffffcc0025|r\nArea of Effect: |cffffcc00250|r",
-					"icon": "btnwildgrowth"
+					"icon": "btnwildgrowth",
+					"mana": 30,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A097",
 					"name": "Mass Entanglement",
 					"hotkey": "E",
 					"tooltip": "Type: |c000099ffMagical|r\nAffects all enemies within a targeted area with |cff9482c9Entangling Roots|r for |cffffcc006|r seconds, reducing the damage they deal with attacks and their movement speed by |cffffcc0050%|r, while dealing damage |c00cd7004(+1,5% of maximum Mana)|r each second. Applying |cff9482c9Entangling Roots|r on an already affected target triggers the periodic damage.\n\nPeriodic Damage: |cffffcc0010|r\nAttack Damage Reduction: |cffffcc005|r",
-					"icon": "btnmassentanglement"
+					"icon": "btnmassentanglement",
+					"mana": 35,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A08Y",
 					"name": "Starfall",
 					"hotkey": "R",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Casting |cffe74d3eStarfire|r spawns a |cffe74d3eStarfall|r beam at the Druid that lasts half as long as the original. The beam is spawned before |cffe74d3eStarfire|r deals damage.\n\n|cffffcc00Active:|r Creates a beam of moonlight at a targeted location that shoots stars at enemies within |cffffcc00500|r range every |cffffcc000,5|r seconds each dealing |cffffcc0010|r damage |c00cd7004(+30% of Intelligence)|r. Lasts for |cffffcc007|r seconds |c00cd7004(+0,2% of maximum Mana)|c00cccc00.",
-					"icon": "btnstarfalldruid"
+					"icon": "btnstarfalldruid",
+					"mana": 30,
+					"cooldown": 14.0
 				},
 				{
 					"id": "A095",
 					"name": "Tree of Life Form",
 					"hotkey": "R",
 					"tooltip": "Transforms the Druid into a |cffc79c6eTree of Life|r which grants him |cffffcc005|r Armor and causes |c0000cc33Healing|r Type effects to restore additional |cffffcc005|r health |c00cd7004(+3% of Intelligence)|r. In addition, |cffe74d3eStarfire|r |cff9482c9Stuns|r targets affected by |cff9482c9Wisp Guardian|r for |cffffcc002,5|r seconds.\n\n|cfff58cbaCooldown: 6.0|r\n|c00999999(Unaffected by CDR)|r",
-					"icon": "btntreeoflifeform"
+					"icon": "btntreeoflifeform",
+					"mana": 25.0,
+					"cooldown": 6.0
 				}
 			]
 		},
@@ -3568,7 +3949,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Medium|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Discipline|r (|cff00cc33Healer|r / |cff0099ffMagical Caster|r): Walk the line between Holy and Shadow, bringing remedy to your allies and harm to your foes.\n- |cfff6b687Holy|r (|cff00cc33Healer|r): Devoted to the Light, act as the hand of salvation and pure healing for your team.\n- |cfff6b687Shadow|r (|cff0099ffMagical Caster|r): Devoted to the Shadow, inflict torment as well as devastating mental and physical pain onto your foes.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
 			"icon": "btnpriest",
-			"specIcon": "btnpowerwordshield",
 			"specializations": [
 				{
 					"name": "Discipline",
@@ -3577,7 +3957,8 @@
 					],
 					"effects": [
 						"|cff9482c9Renew|r causes the target to take |cffffcc0010%|r less damage from all sources."
-					]
+					],
+					"icon": "btnpowerwordshield"
 				},
 				{
 					"name": "Holy",
@@ -3586,7 +3967,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eShadow Word: Pain|r with |cffe74d3eLightwell|r."
-					]
+					],
+					"icon": "btnholyspec"
 				},
 				{
 					"name": "Shadow",
@@ -3595,7 +3977,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eRadiance|r with |cffe74d3eVoid Rift|r."
-					]
+					],
+					"icon": "btnshadowspec"
 				}
 			],
 			"talents": [
@@ -3732,49 +4115,72 @@
 					"name": "Radiance",
 					"hotkey": "D",
 					"tooltip": "Type: |c0000cc33Healing|r\nCalls down a ray of holy light at a targeted location that restores |cffffcc00120|r health |c00cd7004(+120% of Intelligence) (+10% of maximum Mana)|r to friendly units and applies |cff9482c9Radiance|r on enemies for |cffffcc004|r seconds which reduces Movement Speed by |cffffcc0012%|r and gives allies |cffffcc0012%|r chance to evade attacks of debuffed units. While in |cfff6b687Discipline Specialization|r, the healing done will be reduced by |cffffcc0040%|r, but enemies within will take |cff0099ffMagical|r damage equal to |cffffcc0080%|r of the healing before this reduction, split evenly.",
-					"icon": "btnradiance"
+					"icon": "btnradiance",
+					"mana": 35,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0GK",
 					"name": "Shadow Word: Pain",
 					"hotkey": "F",
 					"tooltip": "Type: |c000099ffMagical|r\nApplies |cff9482c9Shadow Word: Pain|r on a targeted enemy for |cffffcc0010|r seconds, causing it to take |cffffcc0015|r damage |c00cd7004(+30% of Intelligence)|r each second. Haste causes this ability to tick faster. Applying |cff9482c9Shadow Word: Pain|r on an already affected target causes |cffffcc0075|r damage |c00cd7004(+150% of Intelligence)|r.",
-					"icon": "btnshadowword"
+					"icon": "btnshadowword",
+					"mana": 15,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0NC",
 					"name": "Renew",
 					"hotkey": "Q",
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r When allied heroes take damage at or below below |cffffcc0040%|r health, |cff9482c9Renew|r will be applied on them. This effect has a separate |cffffcc009|r seconds cooldown for each hero.\n\n|cffffcc00Active:|r Places a renewing buff on a targeted friendly unit, restoring health |c00cd7004(+25% of Intelligence) (+1,5% of target maximum Health)|r each second over the next |cffffcc009|r seconds. Applying |cff9482c9Renew|r on an already affected unit will instantly restore additional health |c00cd7004(+60% of Intelligence) (+5% of target maximum Health)|r.\n\nPeriodic Healing: |cffffcc0030|r\nInstant Healing: |cffffcc00150|r",
-					"icon": "btnrenew"
+					"icon": "btnrenew",
+					"mana": 20,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0GB",
 					"name": "Mind Spike",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\nInflicts immense mental pain to a targeted enemy, dealing damage |c00cd7004(+150% of Intelligence)|r. The damage dealt is increased by |cffffcc001%|r for each point of Attack Damage. If the target has mana, an amount |c00cd7004(+4% of maximum Mana)|r will be burned and the target will get |cff9482c9Stunned|r for |cffffcc001,5|r seconds. If not, it will get |cff9482c9Stunned|r for |cffffcc000,5|r seconds.\n\nDamage: |cffffcc0080|r\nMana Burn: |cffffcc0015|r",
-					"icon": "btnmindspike"
+					"icon": "btnmindspike",
+					"mana": 25,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0JK",
 					"name": "Divine Image",
 					"hotkey": "E",
 					"tooltip": "Type: |c000099ffMagical|r, |c0000cc33Healing|r\nSummons an image of a |cffabd473Naaru|r at the targeted location that lasts for |cffffcc0010|r seconds. The |cffabd473Naaru|r resonates differently each second based on current |cfff6b687Specialization|r:\n\n- |cfff6b687Holy|r: Restores health |c00cd7004(+50% of Intelligence)|r to the lowest health Hero.\n\n- |cfff6b687Discipline|r: Triggers both |cfff6b687Holy|r and |cfff6b687Shadow|r’s effects at |cffffcc0075%|r effectiveness.\n\n- |cfff6b687Shadow|r: Deals damage |c00cd7004(+40% of Intelligence)|r to a random nearby enemy.\n\nHoly Healing: |cffffcc0040|r\nShadow Damage: |cffffcc0025|r",
-					"icon": "btnnaaruholy"
+					"icon": "btnnaaruholy",
+					"mana": 30,
+					"cooldown": 16.0
 				},
 				{
 					"id": "A0MI",
 					"name": "Void Rift",
 					"hotkey": "D",
 					"tooltip": "Type: |c000099ffMagical|r\nOpens a void rift at a targeted location. After a |cffffcc002|r seconds delay, the rift closes dealing |cffffcc0085|r damage |c00cd7004(+15% of maximum Mana)|r to enemies caught within and pulls them towards the center. Each point of Intelligence increases the damage dealt by |cffffcc000,7%|r.",
-					"icon": "btnvoidrift"
+					"icon": "btnvoidrift",
+					"mana": 40,
+					"cooldown": 10.0
 				},
 				{
 					"id": "A0MC",
 					"name": "Lightwell",
 					"hotkey": "F",
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r Allied Heroes take |cffffcc005%|r |c00cd7004(+25% of Strength)|r more healing from |c0000cc33Healing|r Type effects.\n\n|cffffcc00Active:|r Creates a well filled with |cffffcc005|r charges of holy water at a targeted location. Allied heroes can right-click the Lightwell to consume a charge, restoring |cffffcc0065|r health |c00cd7004(+200% of Intelligence)|r. The Lightwell can also right-click allied Heroes for the same effect. A charge cannot be consumed more than once every |cffffcc000,5|r seconds. Lasts for |cffffcc0020|r seconds or until all charges are consumed. Only one Lightwell can be up at a time.",
-					"icon": "btnlightwell"
+					"icon": "btnlightwell",
+					"mana": 45,
+					"cooldown": 18.0
+				},
+				{
+					"id": "A0CP",
+					"name": "Inner Faith: Atonement",
+					"hotkey": null,
+					"tooltip": "The Priest’s devotion to his faith grants him different powers based on current |cfff6b687Specialization|r:\n\n- |cfff6b687Holy|r: |cffe74d3eApotheosis|r\n- |cfff6b687Discipline|r: |cffe74d3eAtonement|r\n- |cfff6b687Shadow|r: |cffe74d3eShadow Form|r\n\nApplying |cffe74d3eRenew|r and |cffe74d3eDivine Image|r healing apply |cff9482c9Atonement|r for |cffffcc009|r seconds. |cffe74d3eRadiance|r healing has |cff33937f50%|r chance to apply |cff9482c9Atonement|r. Affected units restore |cffffcc003|r health plus |cffffcc0015%|r of any |cff0099ffMagical|r damage dealt by the Priest. This is a |cff00cc33Healing|r Type effect.",
+					"icon": "pasatonement",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -3800,7 +4206,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Medium|r |c00a7a7a4(0)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Frost|r (|cff00cc33Healer|r / |cff0099ffMagical Caster|r): Freeze enemies in their tracks and disrupt their offense all while blasting them with magic.\n- |cfff6b687Arcane|r (|cff0099ffMagical Caster|r): Manipulate the arcane, destroying enemies with overwhelming power of pure magic.\n- |cfff6b687Fire|r (|cff9482c9Attrition|r / |cff0099ffMagical Caster|r): Ignite enemies with balls of fire and combustive flames while summoning burning hydras that spit fire.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
 			"icon": "btnheromage",
-			"specIcon": "btnfrostspec",
 			"specializations": [
 				{
 					"name": "Frost",
@@ -3809,7 +4214,8 @@
 					],
 					"effects": [
 						"|cff9482c9Chilling|r enemies reduces the remaining cooldown of |cffe74d3eArcane Pulse|r by |cffffcc000,2|r seconds, increased to |cffffcc000,5|r seconds when |cff9482c9Freezing|r them, but reduced to |cffffcc000,1|r against already |cff9482c9Chilled|r targets."
-					]
+					],
+					"icon": "btnfrostspec"
 				},
 				{
 					"name": "Arcane",
@@ -3818,7 +4224,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eBlizzard|r with |cffe74d3eEvocation|r."
-					]
+					],
+					"icon": "btnmagicalsentry"
 				},
 				{
 					"name": "Fire",
@@ -3827,7 +4234,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eBlizzard|r with |cffe74d3eHydra|r."
-					]
+					],
+					"icon": "btnfirespec"
 				}
 			],
 			"talents": [
@@ -3964,49 +4372,72 @@
 					"name": "Arcane Pulse",
 					"hotkey": "D",
 					"tooltip": "Type: |c0000cc33Healing|r\nCreates a circle of arcane energies that restores |cffffcc00140|r health |c00cd7004(+125% of Intelligence)|r and additional |cffffcc0012%|r of the maximum health of healed allies within an area of |cffffcc00275|r range. Has |cff33937f35%|r chance to spawn a |cfffff569Rune of Lesser Restoration|r at the feet of the Mage.\n\n|cfffff569Rune of Lesser Restoration|r restores |cffffcc0050|r health |c00cd7004(+10% of target maximum Health)|r and |cffffcc0025|r mana |c00cd7004(+7% of target maximum Mana)|r to all allies in |cffffcc001200|r range. Its healing is not a |c0000cc33Healing|r Type effect.",
-					"icon": "btnarcanepulse"
+					"icon": "btnarcanepulse",
+					"mana": 30,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A0RC",
 					"name": "Blizzard",
 					"hotkey": "F",
 					"tooltip": "Type: |cff0099ffMagical|r\nCauses ice shards to pelt a targeted area for |cffffcc005|r seconds, dealing |cffffcc005|r damage |c00cd7004(+50% of Intelligence)|r each second and |cff9482c9Chilling|r enemies hit for |cffffcc003|r seconds and causes their next attack to deal |cffffcc0010|r less damage |c00cd7004(+1% of maximum Mana)|r. Wave interval and number of waves scale with Haste. Only one |cffe74d3eBlizzard|r can be up at a time.",
-					"icon": "btnblizzardmage"
+					"icon": "btnblizzardmage",
+					"mana": 40,
+					"cooldown": 13.0
 				},
 				{
 					"id": "A0AN",
 					"name": "Living Bomb",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Targeting a unit already affected by |cff9482c9Living Bomb|r will cause a |cffe74d3eFire Bomb|r at the target that deals instant damage |c00cd7004(+100% of Intelligence)|r to all nearby enemies.\n\n|cffffcc00Active:|r Applies |cff9482c9Living Bomb|r on a targeted enemy unit for |cffffcc008|r seconds, causing it to take damage |c00cd7004(+12% of Intelligence)|r once every |cffffcc000,75|r seconds. Each tick has chance to burst with fire, also dealing the damage to enemies within |cffffcc00200|r range.\n\nPeriodic Damage: |cffffcc0010|r\nBurst Chance: |cff33937f15%|r\nFire Bomb Damage: |cffffcc0040|r",
-					"icon": "btnlivingbomb"
+					"icon": "btnlivingbomb",
+					"mana": 30,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0EN",
 					"name": "Ring of Frost",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\nSummons a Ring of Frost at the targeted location, which deals damage |c00cd7004(+180% of Intelligence)|r and |cff9482c9Chills|r all enemies within it for several seconds after a |cffffcc001,65|r seconds delay. Already |cff9482c9Chilled|r enemies will instead be |cff9482c9Frozen|r for |cffffcc002|r seconds.\n\nDamage: |cffffcc0060|r\nChill Duration: |cffffcc003,5|r",
-					"icon": "btnringoffrost"
+					"icon": "btnringoffrost",
+					"mana": 40,
+					"cooldown": 13.0
 				},
 				{
 					"id": "A0NZ",
 					"name": "Arcane Blast",
 					"hotkey": "E",
 					"tooltip": "Type: |c000099ffMagical|r\nBlasts a targeted enemy unit, dealing damage |c00cd7004(+250% of Intelligence)|r and applying an additional effect based on current |cfff6b687Specialization|r:\n\n|cfff6b687Frost|r: Applies |cff9482c9Brain Freeze|r which |cff9482c9Silences|r the target for |cffffcc003|r seconds and causes it to deal |cffffcc0025%|r less damage.\n\n|cfff6b687Arcane|r: Each cast grants this ability a stack. Each stack increases the mana cost by |cffffcc0015%|r and the damage dealt by |cffffcc0020%|r. Stacks up to |cffffcc003|r times and stacks reset upon leaving combat.\n\n|cfff6b687Fire|r: The damage is reduced by |cffffcc004|r times, but is also dealt |cffffcc004|r times.\n\nDamage: |cffffcc0080|r",
-					"icon": "btnarcaneblast"
+					"icon": "btnarcaneblast",
+					"mana": 30,
+					"cooldown": 8.0
 				},
 				{
 					"id": "A0Q7",
 					"name": "Evocation",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\n|cffffcc00Passive:|r Increases the damage of |cff0099ffMagical|r Type effects by |cffffcc008%|r, increased by |cffffcc001%|r for every |cffffcc0075|r points of current mana.\n\n|cffffcc00Active:|r Restores |cffffcc0010%|r of missing mana each second over |cffffcc003|r seconds.",
-					"icon": "btnpurge"
+					"icon": "btnpurge",
+					"mana": null,
+					"cooldown": 13.0
 				},
 				{
 					"id": "A0B5",
 					"name": "Hydra",
 					"hotkey": "F",
 					"tooltip": "Type: |cffd56262Summoning|r\n|cffffcc00Passive:|r The Attack Speed stat now affects |cffabd473Hydras|r at |cffffcc0075%|r effectiveness instead of the Mage’s attack cooldown.\n\n|cffffcc00Active:|r Spawns three immobile flame |cffabd473Hydras|r at a targeted point for |cffffcc0010|r seconds. Each |cffabd473Hydra|r has |cffffcc005|r |c003333ffMagic|r Attack Damage |c00cd7004(+40% of Intelligence)|r and |cffffcc00150|r Health |c00cd7004(+30% of maximum Health) (+15% of maximum Mana)|r. Every |cffffcc003rd|r attack of |cffabd473Hydras|r against a unit will sear it, causing |cffffcc0010|r damage |c00cd7004(+100% of Intelligence)|r.",
-					"icon": "btnhydra"
+					"icon": "btnhydra",
+					"mana": 40,
+					"cooldown": 13.0
+				},
+				{
+					"id": "A04Z",
+					"name": "Spell Mastery",
+					"hotkey": null,
+					"tooltip": "The Mage gains additional powers based on her current |cfff6b687Specialization|r:\n\n|cfff6b687Frost:|r Enemies affected by |cff9482c9Chill|r deal |cffffcc0010%|r less damage from all sources.\n\n|cfff6b687Arcane:|r Abilities have |cffffcc0015%|r chance to reset their own cooldown. |cffe74d3eArcane Pulse|r's reset chance is reduced by |cffffcc0025%|r multiplicatively.\n\n|cfff6b687Fire:|r Allows the Mage to benefit from the |cffeee0aaCinderflame|r Custom Resource. Dealing damage from any source has |cff33937f20%|r chance to generate |cffffcc001|r |cffeee0aaCinderflame|r up to a maximum of |cffffcc00100|r. If cast above |cffffcc0030|r |cffeee0aaCinderflame|r, |cffe74d3eArcane Blast|r consumes all |cffeee0aaCinderflame|r to unleash a |cffe74d3ePyroblast|r that deals |cffffcc0010|r area damage |c00cd7004(+8% of Intelligence)|r per stack.",
+					"icon": "pasfrostmastery",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -4032,7 +4463,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Heavy|r |c00a7a7a4(3)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Bone|r (|cffd56262Summoner|r): Raise armies of deadly skeletons to do your bidding in combat.\n- |cfff6b687Blood|r (|cff9482c9Attrition|r): Burst the very flesh and blood of your foes, causing them to fall appart piece by piece.\n- |cfff6b687Essence|r (|cffff3366Battlecaster|r): Wield spectral scythes that reap and shred the souls of their victims.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff0099ffMagical Caster|r: Double down on the arts of magic, empowering your spellcasts.\n- |cff00cc33Healer|r: Recover allies from damage and keep them alive.",
 			"icon": "btnheronecromancer",
-			"specIcon": "btnraisedeadnecro",
 			"specializations": [
 				{
 					"name": "Bone",
@@ -4041,7 +4471,8 @@
 					],
 					"effects": [
 						"|cffe74d3eRaise Dead|r now requires |cffffcc004|r ticks to summon a |cffabd473Skeletal Warrior|r."
-					]
+					],
+					"icon": "btnraisedeadnecro"
 				},
 				{
 					"name": "Blood",
@@ -4050,7 +4481,8 @@
 					],
 					"effects": [
 						"Doubles the proc chance of |cffe74d3eCorpse Explosion|r's passive effect and the active effect triggers an additional time."
-					]
+					],
+					"icon": "btnlifefromdeath"
 				},
 				{
 					"name": "Essence",
@@ -4059,7 +4491,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eRaise Dead|r with |cffe74d3eTeeth|r."
-					]
+					],
+					"icon": "btngrimscythe"
 				}
 			],
 			"talents": [
@@ -4196,42 +4629,63 @@
 					"name": "Transfusion",
 					"hotkey": null,
 					"tooltip": "Type: |c0000cc33Healing|r\n|cffffcc00Passive:|r Taking a |cfffff569Blood Globe|r grants you and allies within |cffffcc00500|r range |cff9482c9Taste of Blood|r which reduces damage taken by |cffffcc0010%|r for |cffffcc006|r seconds.\n\n|cffffcc00Active:|r Consumes |cffffcc0020%|r of the Necromancer's current health to restore |cffffcc00140|r health |c00cd7004(+120% of Intelligence) (+14% of maximum Health) (+10% of target missing Health)|r to a targeted ally and to spawn a |cfffff569Blood Globe|r at the Necromancer. Units affected by |cff9482c9Taste of Blood|r will also be healed for |cffffcc0040%|r of the healing. Consumes no health when targeting self.",
-					"icon": "btnsiphonblood"
+					"icon": "btnsiphonblood",
+					"mana": 25,
+					"cooldown": 5.0
 				},
 				{
 					"id": "A0I6",
 					"name": "Grim Scythe",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Each attack of the Necromancer causes damage |c00cd7004(+55% of Intelligence)|r.\n\n|cffffcc00Active:|r Conjures a spectral scythe that deals damage |c00cd7004(+150% of Intelligence) (+4% of maximum Health)|r to all enemies in |cffffcc00430|r range. In addition, all |cffabd473Skeletal Minions|r in range will be affected by the |cff8080c0Spectral Scythe|r buff for |cffffcc004|r seconds, which increases the damage they deal with attacks by amount equal to |cffffcc0015%|r of |cffe74d3eGrim Scythe|r's Passive damage.\n\nPassive Damage: |cffffcc0020|r\nActive Damage: |cffffcc0040|r",
-					"icon": "btngrimscythe"
+					"icon": "btngrimscythe",
+					"mana": 20,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A04A",
 					"name": "Corpse Explosion",
 					"hotkey": "W",
 					"tooltip": "Type: |c000099ffMagical|r\n|cffffcc00Passive:|r Dealing damage from any source has |cff33937f1,5%|r chance to cause the body of the target to explode in blood and gore, dealing |cffc9368aAttrition|r damage |c00cd7004(+35% of Intelligence) (+1% of maximum Health)|r to enemies in |cffffcc00350|r range.\n\n|cffffcc00Active:|r Consumes |cffffcc008%|r of the Necromancer's current health to trigger the passive effect |cffffcc003|r times within |cffffcc001,2|r seconds on a targeted enemy.\n\nPassive Damage: |cffffcc0020|r",
-					"icon": "btncorpseexplosion"
+					"icon": "btncorpseexplosion",
+					"mana": 25,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A050",
 					"name": "Tombstone",
 					"hotkey": "E",
 					"tooltip": "Type: |cffd56262Summoning|r\nSummons a |cffabd473Tombstone|r at a targeted location that spawns |cffffcc002|r |cffabd473Skeleton Warriors|r and affects enemies within |cffffcc00300|r range with |cff9482c9Crypt Aura|r that reduces their attack damage and causes them to take damage |c00cd7004(+1% of maximum Health) (+1% of maximum Mana)|r every |cffffcc001,5|r seconds. The damage is dealt by the |cffabd473Tombstone|r while in |cfff6b687Bone Specialization|r. Each additional |cffabd473Tombstone|r increases the tick rate by |cffffcc0050%|r. Lasts for |cffffcc0010|r seconds.\n\nAttack Damage Reduction: |cffffcc006|r\nPeriodic Damage: |cffffcc008|r",
-					"icon": "btntombstone"
+					"icon": "btntombstone",
+					"mana": 25,
+					"cooldown": 13.0
 				},
 				{
 					"id": "A0GG",
 					"name": "Teeth",
 					"hotkey": "D",
 					"tooltip": "Type: |c0000cc33Healing|r\nConsumes |cffffcc008%|r of the Necromancer's current health, launching pairs of sharp teeth at nearby enemies, each dealing |cffffcc0020|r damage |c00cd7004(+80% of Intelligence) (+5% of maximum Health)|r and restoring |cffffcc004%|r of the Necromancer's maximum health. The Necromancer will also gain |cffffcc008%|r Attack Speed for each enemy hit, up to a maximum of |cffffcc0048%|r and resets upon leaving combat. Damage dealt is registered as a |c00bdbdb6Pierce|r attack.",
-					"icon": "btnteeth"
+					"icon": "btnteeth",
+					"mana": 20,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A0FR",
 					"name": "Raise Dead",
 					"hotkey": "D",
 					"tooltip": "Drains |cffffcc002|r mana per second. Upon ticking |cffffcc006|r times, a |cffabd473Skeleton Warrior|r will be summoned at the Necromancer for |cffffcc0011|r seconds. Each level of |cffe74d3eTombstone|r increases the mana drained by |cffffcc001,5|r and the attack damage of |cffabd473Skeletons|r by |cffffcc004|r. Haste causes this ability to tick faster. Any excess ticks gained through other effects carry over for the next rotation.\n\n|cffabd473Skeleton Warriors|r have |cffffcc00100|r health |c00cd7004(+30% of maximum Health)|r, |cffffcc006|r |c00b07d00Normal|r attack damage |c00cd7004(+20% of Attack Damage)|r and |cffffcc001|r Armor |c00cd7004(+20% of Armor)|r.",
-					"icon": "btnraisedeadnecro"
+					"icon": "btnraisedeadnecro",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A0BS",
+					"name": "Final Service",
+					"hotkey": null,
+					"tooltip": "Enemy units have |cffffcc0018%|r chance to drop Blood Globes upon death and grants you |cffffcc001|r permanent health whenever an enemy within |cffffcc001100|r range dies. Bosses grant |cffffcc0010|r health instead. Does not function for Lesser Creatures.\n\n|cffe74d3eFinal Service|r total health gain: |cffffcc00",
+					"icon": "pasfinalservice",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -4257,7 +4711,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Light|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Demonology|r (|cffd56262Summoner|r): A master of hellish demons who compels demonic powers to aid them.\n- |cfff6b687Destruction|r (|cffe74d3eCrit|r): A master of chaos whose attacks demolish enemies.\n- |cfff6b687Affliction|r (|cff9482c9Attrition|r): A master of shadow magic who specializes in drains and damage-over-time spells.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |cff0099ffMagical Caster|r: Double down on the arts of magic, empowering your spellcasts.\n- |cff00cc33Healer|r: Recover allies from damage and keep them alive.",
 			"icon": "btnherowarlock",
-			"specIcon": "btnmetamorphosis",
 			"specializations": [
 				{
 					"name": "Demonology",
@@ -4266,7 +4719,8 @@
 					],
 					"effects": [
 						"|cffe74d3eSummon Felguard|r now summons |cffffcc002|r |cffabd473Felguards|r instead of |cffffcc001|r."
-					]
+					],
+					"icon": "btnmetamorphosis"
 				},
 				{
 					"name": "Destruction",
@@ -4275,7 +4729,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eAgony|r with |cffe74d3eChaos Bolt|r."
-					]
+					],
+					"icon": "btndestructionspec"
 				},
 				{
 					"name": "Affliction",
@@ -4284,7 +4739,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eBackdraft|r with |cffe74d3eSiphon Life|r."
-					]
+					],
+					"icon": "btndeathcoil"
 				}
 			],
 			"talents": [
@@ -4421,56 +4877,72 @@
 					"name": "Backdraft (Fire)",
 					"hotkey": "D",
 					"tooltip": "Each of the Warlock’s attacks restores |cffffcc0012|r health |c00cd7004(+25% of Damage) (+1,5% of maximum Health)|r. This is a |cff00cc33Healing|r Type effect. Using this ability toggles between the |cffffcc00Fire|r and |cffffcc00Chaos|r effects of |cffe74d3eBackdraft|r:\n\n|cffffcc00Fire|r: The attacks of the Warlock have |cff33937f12%|r |c00cd7004(+8% of Damage)|r chance to trigger an explosion on the target, dealing |cffffcc0020|r damage |c00cd7004(+40% of Damage)|r and |cffffcc0050%|r of that damage to other enemies within |cffffcc00200|r range. The base proc chance is increased to |cff33937f30%|r for Critical Strikes. Summon attacks can also trigger this effect, but the proc chance will be reduced by |cffffcc0050%|r, multiplicatively.\n\n|cffffcc00Chaos|r: Doubles the healing done and it now restores health to the lowest health hero. The maximum Health scaling refers to the target's maximum Health.",
-					"icon": "pasbackdraft"
+					"icon": "pasbackdraft",
+					"mana": null,
+					"cooldown": 3.0
 				},
 				{
 					"id": "A0O4",
 					"name": "Life Tap",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\nConsumes |cffffcc0025|r health |c00cd7004(+25 per Hero Level)|r as |cff83d5fcSpell|r damage to restore mana equal to |cffffcc0040%|r of life consumed before any damage mitigation is applied on it.",
-					"icon": "btnlifetap"
+					"icon": "btnlifetap",
+					"mana": null,
+					"cooldown": 4.0
 				},
 				{
 					"id": "A0QW",
 					"name": "Haunt",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\nAfflicts a targeted enemy with a curse which reduces Movement Speed by |cffffcc0020%|r, deals damage |c00cd7004(+15% of Intelligence)|r each second and reduces Armor for |cffffcc0010|r seconds. Targeting a unit that is already affected will instantly deal damage equal to the total duration amount.\n\nDamage: |cffffcc0010|r\nArmor Reduction: |cffffcc002|r",
-					"icon": "btnhaunt"
+					"icon": "btnhaunt",
+					"mana": 35,
+					"cooldown": 7.0
 				},
 				{
 					"id": "A0E2",
 					"name": "Demonwrath",
 					"hotkey": "W",
 					"tooltip": "Type: |c0000cc33Healing|r\nEmpowers the Warlock, granting bonus Attack Damage and Attack Speed for |cffffcc0010|r seconds and restores health |c00cd7004(+100% of Intelligence)|r to all nearby allies. In addition if |cffabd473Demons|r get healed by this ability, they will also gain the Attack Speed bonus. The Warlock takes only |cffffcc0060%|r of this healing.\n\nHealing: |cffffcc00200|r\nBonus Damage: |cffffcc0035%|r\nAttack Speed: |cffffcc0015%|r",
-					"icon": "btndemonwrath"
+					"icon": "btndemonwrath",
+					"mana": 40,
+					"cooldown": 6.0
 				},
 				{
 					"id": "A048",
 					"name": "Summon Felguard",
 					"hotkey": "E",
 					"tooltip": "Type: |cffd56262Summoning|r, |c000099ffMagical|r\nSummons a |cffabd473Felguard|r with |c00b07d00Normal|r attack |c00cd7004(+20% of Damage) (+2% of maximum Health)|r which lasts |cffffcc0012|r seconds and gains additional health |c00cd7004(+35% of maximum Health)|r. Enemies within the summoning area will be affected by |cff9482c9Immolate|r for |cffffcc008|r seconds that deals damage |c00cd7004(+10% of Damage)|r every |cffffcc001,5|r seconds. |cff9482c9Immolate|r has chance equal to your Critical Strike to deal damage an additional time.\n\nImmolate Damage: |cffffcc005|r\nFelguard Health: |cffffcc00200|r\nFelguard Damage: |cffffcc0016|r",
-					"icon": "btnsummonfelguard"
+					"icon": "btnsummonfelguard",
+					"mana": 40,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A0EG",
 					"name": "Siphon Life",
 					"hotkey": null,
 					"tooltip": "Type: |c000099ffMagical|r, |c0000cc33Healing|r\nChannels life energy between the Warlock and his target over up to |cffffcc006|r seconds at a rate of |cffffcc004|r ticks per second. Can be toggled to not target allies from the Customization Menu (|cffffcc00`|r).\n\n|cffffcc00Enemy:|r Deals |cffffcc0010|r damage |c00cd7004(+5 per Hero Level) (+65% of Intelligence)|r each second and restores |cffffcc0018|r health |c00cd7004(+8% of maximum Health)|r to the Warlock.\n\n|cffffcc00Ally:|r Transfers |cffffcc0050|r health |c00cd7004(+70% of Intelligence) (+5% of target maximum Health)|r per second to the target, but the Warlock takes |cffffcc005|r |cff83d5fcSpell|r damage |c00cd7004(+5 per Hero Level)|r per second.",
-					"icon": "btnsiphonlife"
+					"icon": "btnsiphonlife",
+					"mana": 20,
+					"cooldown": 3.0
 				},
 				{
 					"id": "A0QZ",
 					"name": "Chaos Bolt",
 					"hotkey": "R",
 					"tooltip": "Type: |c00999999N/A|r\nThe Warlock's next attack hurls a destructive bolt of fel energies at the target, dealing |cffffcc0075|r damage |c00cd7004(+150% of Damage)|r as |c004fe41dChaos|r damage. Each point of Critical Strike increases the damage dealt by |cffffcc001%|r. |cffe74d3eBackdraft|r |cffffcc00Fire|r procs triggered by the Warlock reduce the remaining cooldown of |cffe74d3eChaos Bolt|r by |cffffcc000,75|r seconds.",
-					"icon": "btnchaosboltwarlock"
+					"icon": "btnchaosboltwarlock",
+					"mana": 40,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A0LI",
 					"name": "Agony",
 					"hotkey": null,
 					"tooltip": "Warlock effects have chance to apply |cff9482c9Agony|r onto the target for |cffffcc0012|r seconds. |cff9482c9Agony|r causes |cffffcc005|r |cff0099ffMagical|r damage |c00cd7004(+10% of Intelligence)|r each second. Has additional effects based on current |cfff6b687Specialization|r.\n\nHaunt periodic damage: |cff33937f20%|r\nHaunt instant damage: |cffffcc00100%|r\nSiphon Life damage: |cff33937f5%|r\nWarlock attacks: |cff33937f5%|r\nSummon attacks: |cff33937f5%|r\n\n|cfff6b687Affliction|r: |cff9482c9Agony|r increases the damage taken from all of your sources by |cffffcc005|r |c00cd7004(+7% of Intelligence)|r.\n\n|cfff6b687Demonology|r: Each |cff9482c9Agony|r tick has |cff33937f20%|r chance to grant one of your |cffabd473Demons|r |cff9482c9Revel in Pain|r, which causes their next attack to deal |cffffcc0050%|r more damage. Will prioritize unaffected |cffabd473Demons|r.",
-					"icon": "pasagony"
+					"icon": "pasagony",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
@@ -4496,7 +4968,6 @@
 			},
 			"description": "Attack Type: |c003333ffMagic|r |c00a7a7a4(Ranged)|r\nArmor Type: |cffffcc00Unarmored|r |c00a7a7a4(1)|r\n\n|cffffcc00Specializations|r: |c00a7a7a4(Main supported builds)|r\n- |cfff6b687Voodoo|r (|cff00cc33Healer|r): Ancient and vengeful spirits guide the Witch Doctor and his allies in combat, cursing enemies and stealing their souls while voodoo magic keeps them alive.\n- |cfff6b687Poison|r (|cffd56262Summoner|r / |cff9482c9Attrition|r): Call upon the deadliest jungle creatures to weaken and poison your foes.\n\n|cffffcc00Off-builds|r: |c00a7a7a4(Other builds to explore or hybridize with)|r\n- |c00a7a7a4N/A|r",
 			"icon": "btnherowitchdoctor",
-			"specIcon": "btnbigbadvoodoospell",
 			"specializations": [
 				{
 					"name": "Voodoo",
@@ -4505,7 +4976,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3ePoison Ward|r with |cffe74d3eVoodoo Ward|r."
-					]
+					],
+					"icon": "btnbigbadvoodoospell"
 				},
 				{
 					"name": "Poison",
@@ -4514,7 +4986,8 @@
 					],
 					"effects": [
 						"Replaces |cffe74d3eVoodoo Ward|r with |cffe74d3ePoison Ward|r."
-					]
+					],
+					"icon": "btnnoxiousvenom"
 				}
 			],
 			"talents": [
@@ -4651,42 +5124,63 @@
 					"name": "Soul Harvest",
 					"hotkey": "F",
 					"tooltip": "Type: |c00999999N/A|r\nTransfers mana between the Witch Doctor and a target. Drains |cffffcc0010|r mana |c00cd7004(+2,5% of maximum mana)|r from an enemy, or transfers double that amount to an ally each second. |cffe74d3eSoul Harvest|r can push the Witch Doctor's mana over its maximum value, though excess mana drains off rapidly if not used. Channel lasts for |cffffcc006|r seconds.\n\n|cffffcc00Channeling ability|r",
-					"icon": "btnwdsoulharvest"
+					"icon": "btnwdsoulharvest",
+					"mana": null,
+					"cooldown": 4.0
 				},
 				{
 					"id": "A0PK",
 					"name": "Plague Toad",
 					"hotkey": "Q",
 					"tooltip": "Type: |c000099ffMagical|r\nSends forth a Plague Toad towards each enemy unit within |cffffcc00600|r range. When the Toad comes in contact with an enemy unit, it will burst, dealing damage |c00cd7004(+165% of Intelligence)|r to enemies within |cffffcc00150|r range. The damage dealt is divided by the amount of spawned Toads. Can be cast while channeling.\n\nDamage: |cffffcc0080|r",
-					"icon": "btnplaguetoad"
+					"icon": "btnplaguetoad",
+					"mana": 20,
+					"cooldown": 5.5
 				},
 				{
 					"id": "A0PJ",
 					"name": "Soul Possession",
 					"hotkey": "W",
 					"tooltip": "Type: |c00999999N/A|r\nRips out a piece of the soul of a targeted enemy unit, causing it to fight for you. The |cffabd473Possessed Soul|r retains the target’s current health, deals |cffffcc0050%|r of its damage before modifiers and takes |cffffcc00100%|r more damage from all sources. The targeted enemy will also be affected by |cff9482c9Soul Rip|r which reduces all damage it deals for duration equal to |cffabd473Possessed Soul|r’s.\n\nPossessed Soul Duration: |cffffcc0012|r\nSoul Rip Reduction: |cffffcc0014%|r",
-					"icon": "btnmindcontrol"
+					"icon": "btnmindcontrol",
+					"mana": 40,
+					"cooldown": 25.0
 				},
 				{
 					"id": "A07U",
 					"name": "Vile Spider",
 					"hotkey": "E",
 					"tooltip": "Type: |cffd56262Summoning|r\nSpawns |cffffcc002|r |cffabd473Vile Spiders|r for |cffffcc0012|r seconds, each with |c00bdbdb6Pierce|r attack |c00cd7004(+20% of Attack Damage)|r that fight for the Witch Doctor. The |cffabd473Vile Spiders|r gain additional health |c00cd7004(+30% of maximum Health)|r and can apply |cff9482c9Noxious Venom|r for |cffffcc004|r seconds which deals |cff83d5fcSpell|r damage |c00cd7004(+100% of Agility)|r each second. Each tick reduces the damage of the target's next attack.\n\nSpider Damage: |cffffcc008|r\nSpider Health: |cffffcc00150|r\nNoxious Venom Damage: |cffffcc005|r\nNoxious Venom Attack Reduction: |cffffcc006|r",
-					"icon": "btnvilespider"
+					"icon": "btnvilespider",
+					"mana": 30,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A0GO",
 					"name": "Voodoo Ward",
 					"hotkey": "R",
 					"tooltip": "Type: |cffd56262Summoning|r, |c0000cc33Healing|r\nPlaces a |cffabd473Voodoo Ward|r at a targeted location that lasts for |cffffcc0012|r seconds. Restores |cffffcc0025|r health |c00cd7004(+55% of Intelligence) (+5% of target missing Health)|r to the most wounded nearby friendly hero each second and applies |cff9482c9Spirit Link|r for |cffffcc006|r seconds which distributes |cffffcc0020%|r of the damage taken between other heroes, split evenly as |cfff9976cTrue|r damage. Only one hero can be affected at a time. If the Witch Doctor is the only Hero in the game, |cff9482c9Spirit Link|r will only reduce damage taken by |cffffcc0010%|r.",
-					"icon": "btnvoodooward"
+					"icon": "btnvoodooward",
+					"mana": 30,
+					"cooldown": 12.0
 				},
 				{
 					"id": "A0LS",
 					"name": "Poison Ward",
 					"hotkey": "R",
 					"tooltip": "Type: |cffd56262Summoning|r\nPlaces a |cffabd473Poison Ward|r at a targeted location that lasts for |cffffcc0012|r seconds. Dealing damage from any source has |cff33937f2,5%|r chance to deal |cffffcc0050|r damage |c00cd7004(+10% of maximum Mana) (+100% of Intelligence)|r and summon a |cffabd473Cobra|r which lasts for |cffffcc0020|r seconds, has |cffffcc005|r |c00bdbdb6Pierce|r damage |c00cd7004(+10% of Attack Damage)|r and |cffffcc0050|r health plus |cffffcc0060|r per level of |cffe74d3eVile Spider|r. Only up to |cffffcc006|r |cffabd473Cobras|r can spawn at a time. The proc chance of this effect is increased by |cffffcc0050%|r, multiplicatively, while you have |cffffcc004|r or less |cffabd473Cobras|r.",
-					"icon": "btnpoisonward"
+					"icon": "btnpoisonward",
+					"mana": 30,
+					"cooldown": 12.0
+				},
+				{
+					"id": "A0QN",
+					"name": "Activate Healing Mantra",
+					"hotkey": "D",
+					"tooltip": "Begins emitting healing energies that restore |cffffcc0020|r health |c00cd7004(+3% of target maximum Health) (+20% of Intelligence)|r to friendly units within |cffffcc00600|r range at the cost of |cffffcc002|r mana |c00cd7004(+1,5 per Hero Level)|r each second. Tick rate scales with Haste. This is a |c0000cc33Healing|r Type effect. Can be toggled while channeling.",
+					"icon": "btnbigbadvoodoospell",
+					"mana": 15,
+					"cooldown": null
 				}
 			]
 		}

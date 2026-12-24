@@ -61,7 +61,7 @@ export function buildSearchIndex({ classes, shop, glyphs }, iconPath, drops = []
 						spec.name,
 						`${heroClass.name} specialization`,
 						href + '#' + specializationAnchor(position),
-						heroClass.icon,
+						spec.icon,
 					),
 				),
 				...heroClass.talents.map(talent =>

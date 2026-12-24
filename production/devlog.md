@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-35 (Specialization icons, missing abilities, mana and cooldown in the class data)
+
+- What: Extract active specialization icons, append 22 class abilities, and record rank one mana costs and cooldowns.
+- Why: Class pages and search need the complete ability list, and the next hero page layout needs the icon and cost data.
+- Next: None.
+
 ## SCDB-34 (Space the shop filter labels)
 
 - What: Leave a gap between the Type and Sort labels and their lists.

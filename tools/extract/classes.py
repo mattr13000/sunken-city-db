@@ -22,6 +22,35 @@ SPEC_INTRO = re.compile(r'^.*?switches between the different [^\n]*?Specializati
 REPLACEMENT = re.compile(r'Replaces (.+?) with (.+?)\.$')
 # Effects use a shorter name than the ability itself.
 ABILITY_ALIASES = {'Tree of Life': 'Tree of Life Form'}
+EXCLUDED_UNIT_ABILITIES = {'A0H2', 'A06A', 'A0BU'}
+
+
+def specialization_icon_paths(script):
+    actions = function_body(script.replace('\r', ''), 'Trig_Specialization_Change_Actions')
+    icons = {}
+    parts = re.split(r'set udg_Mastery_Unit=(udg_Hero_\w+?)(?=if\(|\s)', actions)
+    for hero, branch in zip(parts[1::2], parts[2::2]):
+        for level, target, path in re.findall(
+            r"SetUnitAbilityLevelSwapped\(GetSpellAbilityId\(\),GetTriggerUnit\(\),(\d+)\)\s*"
+            r"""call BlzSetAbilityIcon\(('(?:\w{4})'|GetSpellAbilityId\(\)),"([^"]+)"\)""", branch
+        ):
+            key = hero if target == 'GetSpellAbilityId()' else target.strip("'")
+            icons.setdefault(key, {})[int(level)] = path.replace('\\\\', '\\')
+    return icons
+
+
+def append_unit_abilities(branches, objects):
+    for branch in branches:
+        unit = objects['units'][branch['unit_id']]
+        added = branch['abilities']
+        for field_id in ('uabi', 'uhab'):
+            for ability_id in (field(unit, field_id) or '').split(','):
+                if ability_id in added or ability_id in EXCLUDED_UNIT_ABILITIES:
+                    continue
+                ability = objects['abilities'].get(ability_id)
+                record = _ability(ability_id, ability, {})
+                if record['name'] != 'Attribute Bonus' and plain(record['tooltip']).strip():
+                    added.append(ability_id)
 
 
 def plain(text):
@@ -124,10 +153,14 @@ def append_specialization_abilities(branches, script, abilities):
                 known_names.add(name)
 
 
-def build_class(branch, objects, icon_names):
+def build_class(branch, objects, icon_names, spec_icons, defaults):
     units, items, abilities = objects['units'], objects['items'], objects['abilities']
     unit = units[branch['unit_id']]
     spec_ability_id = _pick_spec_ability(branch['spec_candidates'], abilities)
+    specializations = build_specializations(abilities[spec_ability_id])
+    paths = spec_icons.get(spec_ability_id, spec_icons.get(branch['hero_variable'], {}))
+    for level, specialization in enumerate(specializations, 1):
+        specialization['icon'] = icon_names.get(paths.get(level))
     name_with_color = field(unit, 'unam')
     color = re.match(r'\|c[0-9a-fA-F]{2}([0-9a-fA-F]{6})', name_with_color)
     return {
@@ -140,10 +173,12 @@ def build_class(branch, objects, icon_names):
         'stats': _base_stats(unit),
         'description': clean(field(unit, 'utub')),
         'icon': icon_names.get(field(unit, 'uico')),
-        'specIcon': icon_names.get(field(abilities[spec_ability_id], 'aart')),
-        'specializations': build_specializations(abilities[spec_ability_id]),
+        'specializations': specializations,
         'talents': _talents(branch['talents'], items, icon_names),
-        'abilities': [_ability(ability_id, abilities.get(ability_id), icon_names) for ability_id in branch['abilities']],
+        'abilities': [
+            _ability(ability_id, abilities.get(ability_id), icon_names, defaults)
+            for ability_id in branch['abilities']
+        ],
     }
 
 
@@ -173,16 +208,23 @@ def _talents(talent_ids, items, icon_names):
     return talents
 
 
-def _ability(ability_id, ability, icon_names):
+def _ability(ability_id, ability, icon_names, defaults=None):
     title = (ability or {}).get('fields', {}).get('atp1', {}).get(1)
     name = plain(title or field(ability, 'anam') or ability_id).split(' [')[0].strip()
-    return {
+    record = {
         'id': ability_id,
         'name': name.removesuffix(' (Passive)'),
         'hotkey': field(ability, 'ahky') or None,
         'tooltip': EMPTY_COOLDOWN.sub('', clean((ability or {}).get('fields', {}).get('aub1', {}).get(1))),
         'icon': icon_names.get(field(ability, 'aart')),
     }
+    if defaults is not None:
+        base = defaults.get((ability or {}).get('base', ability_id), {})
+        for name, field_id in (('mana', 'amcs'), ('cooldown', 'acdn')):
+            value = field(ability, field_id, 1)
+            value = base.get(field_id) if value is None else value
+            record[name] = round(value, 3) if value else None
+    return record
 
 
 def icon_paths(branches, objects):
