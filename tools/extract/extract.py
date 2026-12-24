@@ -1,4 +1,4 @@
-"""Extract the Sunken City database (classes, glyphs, shop items) from a .w3x map file.
+"""Extract the Sunken City database (classes, glyphs, shop items, drops) from a .w3x map file.
 
     python -I -B tools/extract/extract.py MAP.w3x [--data-dir src/data] [--icons-dir public/icons] [--csv-dir exports/]
                                           [--game-dir "C:/Program Files (x86)/Warcraft III" | --no-game]
@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from casc import GameStorage  # noqa: E402
 from classes import append_specialization_abilities, build_class, find_hero_branches, icon_paths, plain  # noqa: E402
+from drops import build_drops  # noqa: E402
 from mpq import MapArchive  # noqa: E402
 from objects import fill_default_icons, load_objects, parse_strings  # noqa: E402
 from shop import build_glyphs, build_shop, shop_icon_paths  # noqa: E402
@@ -45,11 +46,22 @@ def main():
     branches = list(find_hero_branches(script))
     append_specialization_abilities(branches, script, objects['abilities'])
     paths = icon_paths(branches, objects) + shop_icon_paths(script, objects['items'])
+    try:
+        drops = build_drops(script, objects)
+    except ValueError as error:
+        sys.exit(str(error))
+    paths.extend(item['icon'] for item in drops if item['icon'])
     icons = write_icons([archive, game], list(dict.fromkeys(paths)), arguments.icons_dir)
+    for item in drops:
+        icon = icons['names'].get(item['icon'])
+        if icon is None:
+            sys.exit(f"Missing drop icon for {item['id']}: {item['icon']}")
+        item['icon'] = icon
     map_name = read_map_name(archive)
     database = {
         'classes': {'map': map_name, 'classes': [build_class(branch, objects, icons['names']) for branch in branches]},
         'glyphs': {'map': map_name, 'glyphs': build_glyphs(objects['items'], icons['names'])},
+        'drops': {'map': map_name, 'items': drops},
         'items': dict({'map': map_name}, **build_shop(script, objects['items'], icons['names'])),
     }
     for name, content in database.items():
@@ -152,6 +164,9 @@ def write_csv_exports(database, folder):
                            for c in classes for a in c['abilities']]),
         'glyphs.csv': (['glyph', 'type', 'description'],
                        [[g['name'], g['type'], plain(g['tooltip'])] for g in database['glyphs']['glyphs']]),
+        'drops.csv': (['item_id', 'item', 'group', 'rarity', 'class', 'source', 'description'],
+                      [[i['id'], i['name'], i['group'], i['rarity'], i['classId'], i['source'], plain(i['tooltip'])]
+                       for i in database['drops']['items']]),
         'items.csv': (['item_id', 'item', 'kind', 'cost', 'categories', 'built_from', 'description'],
                       [[i['id'], i['name'], i['kind'], i['cost'], ' / '.join(category_names[c] for c in i['categories']),
                         ' + '.join(item_names.get(m, m) for m in i['components']), plain(i['tooltip'])]

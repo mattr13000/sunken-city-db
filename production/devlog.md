@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-31 (Extract legendaries, epic drops and quest rewards from the map)
+
+- What: Extract 296 equipment drops and quest rewards with their icons, stats, effects and sources.
+- Why: Supply the equipment data for future reference pages.
+- Next: Display the equipment on the site.
+
 ## SCDB-29 (Link the GitHub repository and the Hive Workshop map page in the footer)
 
 - What: Added the Hive Workshop map link and an icon with the GitHub link to the shared footer.

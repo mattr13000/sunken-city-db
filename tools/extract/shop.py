@@ -29,7 +29,7 @@ NAME_COLOR = re.compile(r'^\|c[0-9a-fA-F]{2}([0-9a-fA-F]{6})')
 SHOP_ITEM_FUNCTIONS = ('Trig_ItemshopGUI_Init_Items_1_Actions', 'Trig_ItemshopGUI_Init_Items_2_Actions')
 
 
-def _split_tag(tooltip):
+def split_tag(tooltip):
     """('Defensive Glyph', rest) when the tooltip starts with a coloured tag line, else (None, tooltip)."""
     match = FIRST_LINE_TAG.match(tooltip)
     if not match:
@@ -73,7 +73,7 @@ def build_shop(script, items, icon_names):
         item = items.get(item_id)
         raw_name = field(item, 'unam') or item_id
         color = NAME_COLOR.match(raw_name)
-        kind, tooltip = _split_tag(clean(field(item, 'utub')))
+        kind, tooltip = split_tag(clean(field(item, 'utub')))
         shop_items.append({
             'id': item_id,
             'name': plain(raw_name),
@@ -96,7 +96,7 @@ def build_glyphs(items, icon_names):
         name = plain(field(item, 'unam') or '')
         if field(item, 'ides') != GLYPH_DESCRIPTION or name in NOT_A_GLYPH:
             continue
-        glyph_type, tooltip = _split_tag(clean(field(item, 'utub')))
+        glyph_type, tooltip = split_tag(clean(field(item, 'utub')))
         glyphs.append({'id': slug(name), 'itemId': item_id, 'name': name,
                        'type': (glyph_type or 'Glyph').replace(' Glyph', ''),
                        'tooltip': tooltip, 'icon': icon_names.get(field(item, 'iico'))})

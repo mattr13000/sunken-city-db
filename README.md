@@ -28,7 +28,7 @@ npm run extract -- "path/to/map.w3x" --csv-dir exports   # also write plain-text
 npm run extract -- "path/to/map.w3x" --game-dir "D:/Games/Warcraft III"   # game installed elsewhere
 ```
 
-This writes `src/data/classes.json`, `glyphs.json` and `items.json` (tooltips keep their WC3 colour codes) and one 64 px WebP per icon in `public/icons/`, named after its BLP file (`btnplatebar.webp`). Icons from the base game are not in the map: they are read from the game installation (`C:/Program Files (x86)/Warcraft III` by default, `--game-dir` otherwise, `--no-game` to skip). An icon found in neither holds `null` in the data and the site shows a letter instead; in v2.5.2e that is 8 Tidewarrior icons, missing from the game too.
+This writes `src/data/classes.json`, `glyphs.json`, `items.json` and `drops.json` (tooltips keep their WC3 colour codes) and one 64 px WebP per icon in `public/icons/`, named after its BLP file (`btnplatebar.webp`). Icons from the base game are not in the map: they are read from the game installation (`C:/Program Files (x86)/Warcraft III` by default, `--game-dir` otherwise, `--no-game` to skip). An icon found in neither holds `null` in the data and the site shows a letter instead; in v2.5.2e that is 8 Tidewarrior icons, missing from the game too.
 
 How the extractor reads the map (`tools/extract/`):
 
@@ -37,6 +37,7 @@ How the extractor reads the map (`tools/extract/`):
 - `classes.py` reads the hero selection triggers of the JASS script (`Trig_Select_<Str|Agi|Int>_Hero_Actions`), which name each hero, its talent shop items, abilities and specialization ability. It also reads the ability swaps in `Trig_Specialization_Change_*` and includes abilities named by that hero's replacement effects.
 - `casc.py` reads files from the local game's CASC storage (classic textures, which Reforged keeps as `.dds`, and the `Units\*` profile files).
 - `shop.py` reads the item shop triggers (`Trig_ItemshopGUI_Init_Categories/Items_1/Items_2/Recipes_Actions`) and finds the glyphs.
+- `drops.py` reads the map registrations and item tooltips for legendary equipment, epic drops and quest rewards. Review its hand-written source table with each map version. With `--csv-dir`, the extractor also writes `drops.csv`.
 
 Rules worth knowing when the map changes:
 
