@@ -1,0 +1,4251 @@
+{
+	"map": "Sunken City v2.5.2e",
+	"items": [
+		{
+			"id": "I052",
+			"name": "Aruzal, Fang of Neltharion",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"attack-damage",
+				"attack-speed",
+				"critical-strike"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+35 Damage\n+15% Attack Speed\n+15% Critical Strike\n|c005ddf26Equip: Critical Strike bonus damage is increased by additional 30%.|r\n|c005ddf26Equip: Your hero deals 18% more damage to enemies below 25% of maximum health.|r",
+			"icon": "btnfangneltharion"
+		},
+		{
+			"id": "I048",
+			"name": "Atiesh, Greatstaff of the Guardian",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"primary-attribute",
+				"mastery",
+				"mana"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+20 to Primary Attribute\n+10 Mastery\n+250 Mana\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 20%.|r\n|c005ddf26Equip: Your abilities have their base cooldown reduced by 13%.|r",
+			"icon": "btnatiesh"
+		},
+		{
+			"id": "I0A9",
+			"name": "Dragonwrath, Tarecgosa's Rest",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Very rare random drop, once per game",
+			"stats": [
+				"mastery",
+				"primary-attribute",
+				"all-stats",
+				"potency"
+			],
+			"tooltip": "+15 Mastery\n+15 to Primary Attribute\n+5 All Stats\n+5 Potency\n|c005ddf26Use: Switches between this item's Power. (Cooldown: 5 seconds)|r\n|c005ddf26Power: Increases all damage dealt by 25%.|r\n|c00a7a7a4Power: Reduces all damage taken by 20%.|r\n|c00a7a7a4Power: Grants you 35% Healing Power.|r",
+			"icon": "btndragonwrathtarecgosarest"
+		},
+		{
+			"id": "I044",
+			"name": "Gorehowl, Edge of Hellscream",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"attack-damage",
+				"haste",
+				"health"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+35 Damage\n+12% Haste\n+230 Health\n|c005ddf26Equip: Increases the damage dealt by Physical Type effects by 18%.|r\n|c005ddf26Equip: Physical Type effects deal 1% more damage for every 4% of the target's missing health.|r",
+			"icon": "btndemonslayer"
+		},
+		{
+			"id": "I053",
+			"name": "Pridwen, Guard of Tirion",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"health",
+				"spell-damage-reduction",
+				"armor"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+350 Health\n+15% Spell Damage Reduction\n+7 Armor\n|c005ddf26Equip: Increases the duration of your Taunting effects by 25%.|r\n|c005ddf26Equip: Reduces damage taken from attacks by 10%.|r\n|c005ddf26Equip: Consumes 30% of maximum mana to prevent lethal damage and heals you for amount equal to the mana consumed.|r",
+			"icon": "btnpridwen-guard-of-tirion"
+		},
+		{
+			"id": "I04A",
+			"name": "Rexxar's Hunting Guise",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"primary-attribute",
+				"mastery",
+				"potency",
+				"pet-damage"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+12 to Primary Attribute\n+10 Mastery\n+4 Potency\n+20% Pet Damage\n|c005ddf26Equip: Reduces the damage taken by your summons by 12%.|r\n|c005ddf26Equip: Grants all of your nearby summons Rexxar's Fury which increases the damage dealt by auto-attacks by 40%.|r",
+			"icon": "btnrexxar-shuntingguise"
+		},
+		{
+			"id": "I0HU",
+			"name": "Sarthas, Hand of Neptulon",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"healing-power",
+				"primary-attribute",
+				"haste",
+				"mana"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+18% Healing Power\n+12 to Primary Attribute\n+10% Haste\n+150 Mana\n|c005ddf26Use: Grants all allies within 600 range, except your own units Blessing of Neptulon, which increases movement speed by 20% and all damage dealt by 18% for 12 seconds. (Cooldown: 36 seconds)|r",
+			"icon": "btnsceptertides"
+		},
+		{
+			"id": "I09E",
+			"name": "Sigil of Al'ar",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"primary-attribute",
+				"potency",
+				"health"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+12 to Primary Attribute\n+10 Potency\n+250 Health\n|c005ddf26Equip: Whenever your hero or his minions deal damage, there is |cff33937f3%|c005ddf26 chance to cause Lava explosion at the target which deals 50 damage plus 200% of your Primary Attribute.|r",
+			"icon": "btnsigilofal-ar"
+		},
+		{
+			"id": "I0BR",
+			"name": "Sulfuras, Hand of Ragnaros",
+			"group": "legendary",
+			"rarity": "legendary",
+			"classId": null,
+			"source": "Mysterious Wanderer, after selling him an Eye of the Titans",
+			"stats": [
+				"primary-attribute",
+				"attack-speed",
+				"mastery"
+			],
+			"tooltip": "|cff87ceebBinds to Player|r\n+20 to Primary Attribute\n+28% Attack Speed\n+10 Mastery\n|c005ddf26Equip: Your attacks have |cff33937f10%|c005ddf26 chance to strike an additional time.|r\n|c005ddf26Equip: Whenever you cast a spell, you ignite your weapon, causing your next attack to splash for amount equal to 100% of your Primary Attribute. This is a Magical Type effect.|r",
+			"icon": "btnsulfuras"
+		},
+		{
+			"id": "I0E9",
+			"name": "Deflector Shield",
+			"group": "unique",
+			"rarity": "epic",
+			"classId": null,
+			"source": "No known source",
+			"stats": [
+				"health",
+				"armor"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+300 Health\n+6 Armor\n|c005ddf26Equip: Reduces damage taken from attacks by 25.|r",
+			"icon": "btnguardian"
+		},
+		{
+			"id": "I0F8",
+			"name": "Drough's Scimitar",
+			"group": "unique",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Captain Drough",
+			"stats": [
+				"agility",
+				"attack-speed",
+				"critical-strike"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+10 Agility\n+18% Attack Speed\n+8% Critical Strike\n|c005ddf26Use: Calls forth a water wave towards a targeted location. Deals 300 damage to all units that the wave passes through. (Cooldown: 50 seconds)|r\n|c005ddf26Equip: Critical Strike bonus damage is increased by 20%.|r\n|c00eccf11\"Captain Drough was the most feared pirate in the Great Sea and had plundered countless treasures, but he never stopped hungering for more.\"|r",
+			"icon": "btnscimitarweap"
+		},
+		{
+			"id": "I0HE",
+			"name": "Imperial Ruby",
+			"group": "unique",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Vault puzzle: place the three Royal Rubies",
+			"stats": [
+				"primary-attribute",
+				"health"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+10 to Primary Attribute\n+275 Health\n|c005ddf26Equip: Upon dying, spawns a Life at your hero. Cannot occur more than once every 300 seconds.|r\n|c00eccf11\"Legends speak of magical rubies that had the power to extend the lifespan of a person who carries them with him. However, it's only a legend told to children before they go to bed.\"|r",
+			"icon": "btnroyalruby"
+		},
+		{
+			"id": "I0F9",
+			"name": "Pirate Hat",
+			"group": "unique",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Skeletal Pirates or Captain Drough",
+			"stats": [
+				"all-stats",
+				"haste"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+7 All Stats\n+7% Haste\n|c005ddf26Use: Equips nearby allies with Pirate Hats for 10 seconds, increasing their damage by 20% and causing them to regenerate 3 health per second. (Cooldown: 35 seconds)|r",
+			"icon": "btnpiratehat"
+		},
+		{
+			"id": "I0JJ",
+			"name": "Rod of King Feric",
+			"group": "unique",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Tomb of the First King",
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+8 to All Stats\n|c005ddf26Use: Recalls all friendly heroes at your location. (Cooldown: 170 seconds)|r\n|c005ddf26Equip: Grants you and nearby allies Devotion Aura, which increases Armor by 5. Auras with the same name do not stack.|r\n|c00eccf11\"Feric was the King of Kalisea and reigned for over 17 years until he was murdered during the first Burning Legion invasion.\"|r",
+			"icon": "btnrodofthefirstking"
+		},
+		{
+			"id": "I0JH",
+			"name": "Spectral Dagger",
+			"group": "unique",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Found on the ground",
+			"stats": [
+				"attack-speed",
+				"mana"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+15% Attack Speed\n+200 Mana\n|c005ddf26Equip: Your attacks restore 2 mana.|r",
+			"icon": "btnspectraldagger"
+		},
+		{
+			"id": "I0DB",
+			"name": "Feric's Tombstone",
+			"group": "quest",
+			"rarity": "rare",
+			"classId": null,
+			"source": "Quest: Graverobber",
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "+4 All Stats\n|c005ddf26Use: Restores 150 mana when used by Intelligence heroes or 400 health when used by Strength and Agility heroes. Does not share cooldown with other health or mana restoring abilities. (Cooldown: 60 seconds)|r\n|c00eccf11\"The burial tombstone of Kalisea's king, Feric. It seems to have magical properties.\"|r",
+			"icon": "btnankh"
+		},
+		{
+			"id": "I0GF",
+			"name": "Purity Vial",
+			"group": "quest",
+			"rarity": "rare",
+			"classId": null,
+			"source": "Quest: Awaken the Watchers",
+			"stats": [
+				"primary-attribute"
+			],
+			"tooltip": "+8 to Primary Attribute\n|c005ddf26Use: Restores 500 health when used. (Cooldown: 40 seconds)|r\n|c00eccf11\"The liquid inside has the protective properties of nature.\"|r",
+			"icon": "btndruidpotion"
+		},
+		{
+			"id": "I080",
+			"name": "Queen's Scepter",
+			"group": "quest",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Combine Queen's Tiara, Scepter of the King and the recipe",
+			"stats": [
+				"primary-attribute",
+				"mastery"
+			],
+			"tooltip": "+15 to Primary Attribute\n+15 Mastery\n|c005ddf26Use: Attempts to use the powers of the staff.|r\n|c005ddf26Equip: Increases the healing of your Healing Type abilities by 15%.|r\n|c005ddf26Equip: Reduces the damage taken by your summons by 12%.|r\n|c00eccf11\"Has the power to redeem tortured souls.\"|r",
+			"icon": "btnnightelfcaptureflag"
+		},
+		{
+			"id": "I06X",
+			"name": "Queen's Tiara",
+			"group": "quest",
+			"rarity": "rare",
+			"classId": null,
+			"source": "Quest: The Sinner",
+			"stats": [
+				"all-stats",
+				"armor",
+				"mana",
+				"health"
+			],
+			"tooltip": "+4 All Stats\n+2 Armor\n+40 Mana\n+75 Health\n|c00eccf11\"10000 years ago, the queen of this city ruled alongside her husband - Feric. Upon their wedding, she was given the Tiara given to every queen for generations. During the Demonic invasion, the queen and her tiara were lost.\"|r",
+			"icon": "btnqueen-s-tiara"
+		},
+		{
+			"id": "I0QS",
+			"name": "Whaler's Protector",
+			"group": "quest",
+			"rarity": "uncommon",
+			"classId": null,
+			"source": "Challenge: Rolling in the Deep (one of four). Also a random uncommon drop",
+			"stats": [
+				"health"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+100 Health\n|c005ddf26Equip: Reduces damage taken from all sources by 30% while Stunned or Rooted.|r",
+			"icon": "btnwhalershield"
+		},
+		{
+			"id": "I0QR",
+			"name": "Whaler's Scepter",
+			"group": "quest",
+			"rarity": "uncommon",
+			"classId": null,
+			"source": "Challenge: Rolling in the Deep (one of four). Also a random uncommon drop",
+			"stats": [
+				"primary-attribute",
+				"haste"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+4 to Primary Attribute\n+4% Haste\n|c005ddf26Equip: Regenerates 1 mana per second. Doubled while out of combat.|r",
+			"icon": "btntrident3"
+		},
+		{
+			"id": "I0QQ",
+			"name": "Whaler's Trident",
+			"group": "quest",
+			"rarity": "uncommon",
+			"classId": null,
+			"source": "Challenge: Rolling in the Deep (one of four). Also a random uncommon drop",
+			"stats": [
+				"attack-speed"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+10% Attack Speed\n|c005ddf26Equip: Your attacks have |cff33937f25%|c005ddf26 chance to cause 40 Magical Type damage. The chance is set to 100% for Critical Strikes.|r",
+			"icon": "btntrident2"
+		},
+		{
+			"id": "I0QP",
+			"name": "Whaler's Warmace",
+			"group": "quest",
+			"rarity": "uncommon",
+			"classId": null,
+			"source": "Challenge: Rolling in the Deep (one of four). Also a random uncommon drop",
+			"stats": [
+				"potency"
+			],
+			"tooltip": "|c0036bcc1Unique|r\n+3 Potency\n|c005ddf26Equip: Shoots a water blast that deals 8 |cff83d5fcSpell|c005ddf26 damage at a random nearby enemy unit each second.|r",
+			"icon": "btntrident1"
+		},
+		{
+			"id": "I0U3",
+			"name": "Darkspear Vestment",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "berserker",
+			"source": null,
+			"stats": [
+				"health",
+				"luck",
+				"armor"
+			],
+			"tooltip": "+250 Health\n+4% Luck\n+2 Armor\nClasses: |c00653c23Berserker|r\n|c005ddf26Equip: Venomous Axes damage has |cff33937f5%|c005ddf26 chance to Stun the target for 1 second.|r",
+			"icon": "btndarkspearvestment"
+		},
+		{
+			"id": "I0U5",
+			"name": "Mask of the Blood Fanatic",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "berserker",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"attack-speed",
+				"health"
+			],
+			"tooltip": "+20 Damage\n+7% Attack Speed\n+100 Health\nClasses: |c00653c23Berserker|r\n|c005ddf26Equip: Blood Fury grants 1% Attack Speed for every 1% of missing Health.|r",
+			"icon": "btnmaskbloodfanatic"
+		},
+		{
+			"id": "I0U4",
+			"name": "Trophy Hunter's Cape",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "berserker",
+			"source": null,
+			"stats": [
+				"agility",
+				"attack-damage"
+			],
+			"tooltip": "+10 Agility\n+15 Damage\nClasses: |c00653c23Berserker|r\n|c005ddf26Equip: Skull Split resets its cooldown after executing an enemy.|r",
+			"icon": "btntrophyhuntercape"
+		},
+		{
+			"id": "I0U2",
+			"name": "Venombite",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "berserker",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"critical-strike",
+				"potency"
+			],
+			"tooltip": "+20% Attack Speed\n+5% Critical Strike\n+3 Potency\nClasses: |c00653c23Berserker|r\n|c005ddf26Equip: Allows you to benefit from the Poisoned Blades Talent.|r",
+			"icon": "btnvenombite"
+		},
+		{
+			"id": "I07T",
+			"name": "Belt of the Plaguebearer",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "death-knight",
+			"source": null,
+			"stats": [
+				"strength",
+				"mastery",
+				"potency"
+			],
+			"tooltip": "+6 Strength\n+6 Mastery\n+5 Potency\nClasses: |c00c41e3bDeath Knight|r\n|c005ddf26Equip: Increases the tick rate of Outbreak by 25%.|r",
+			"icon": "btnbeltplaguebearer"
+		},
+		{
+			"id": "I0NK",
+			"name": "Coldbringer's Armor",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "death-knight",
+			"source": null,
+			"stats": [
+				"haste",
+				"mana"
+			],
+			"tooltip": "+10% Haste\n+200 Mana\nClasses: |c00c41e3bDeath Knight|r\n|c005ddf26Equip: Reduces the cooldown of Frost Strike by 2 seconds.|r",
+			"icon": "btncoldbringersarmor"
+		},
+		{
+			"id": "I0NJ",
+			"name": "Mask of the Blood Hungerer",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "death-knight",
+			"source": null,
+			"stats": [
+				"health",
+				"potency"
+			],
+			"tooltip": "+250 Health\n+5 Potency\nClasses: |c00c41e3bDeath Knight|r\n|c005ddf26Equip: Allows you to benefit from the Blood Feast Talent.|r",
+			"icon": "btnmaskofbloodsiphoning"
+		},
+		{
+			"id": "I0RZ",
+			"name": "Maw of the Damned",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "death-knight",
+			"source": null,
+			"stats": [
+				"strength",
+				"health",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+9 Strength\n+200 Health\n+5% Spell Damage Reduction\nClasses: |c00c41e3bDeath Knight|r\n|c005ddf26Equip: Blood Strike no longer applies Blood Plague, but deals increased damage equal to 35% of its healing before Healing Type modifiers.|r",
+			"icon": "btnmawdamned"
+		},
+		{
+			"id": "I0NM",
+			"name": "Siphoning Sword",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "death-knight",
+			"source": null,
+			"stats": [
+				"health",
+				"haste"
+			],
+			"tooltip": "+300 Health\n+10% Haste\nClasses: |c00c41e3bDeath Knight|r\n|c005ddf26Equip: Increases the healing of Blood Strike by 100%.|r",
+			"icon": "btnswordsiphoning"
+		},
+		{
+			"id": "I0V8",
+			"name": "Abyssal Legwraps",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "demon-hunter",
+			"source": null,
+			"stats": [
+				"mastery",
+				"agility"
+			],
+			"tooltip": "+12 Mastery\n+10 Agility\nClasses: |c00a330c9Demon Hunter|r\n|c005ddf26Equip: Enemy non-lesser creatures create a Soul Fragment upon death.|r",
+			"icon": "btnabyssallegwraps"
+		},
+		{
+			"id": "I0V5",
+			"name": "Deceiver's Warglaive",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "demon-hunter",
+			"source": null,
+			"stats": [
+				"haste",
+				"potency",
+				"luck"
+			],
+			"tooltip": "+10% Haste\n+4 Potency\n+4% Luck\nClasses: |c00a330c9Demon Hunter|r\n|c005ddf26Equip: Casting The Hunt also grants you Immolation.|r",
+			"icon": "btndeceiverwarblade"
+		},
+		{
+			"id": "I0V9",
+			"name": "Demonhide Shoulderpads",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "demon-hunter",
+			"source": null,
+			"stats": [
+				"healing-power",
+				"armor",
+				"health"
+			],
+			"tooltip": "+10% Healing Power\n+5 Armor\n+50 Health\nClasses: |c00a330c9Demon Hunter|r\n|c005ddf26Equip: Casting Inner Demon restores 25% of your maximum Health.|r\n|c005ddf26Equip: Your Evasion is doubled while moving.|r",
+			"icon": "btndemonhideshoulderpads"
+		},
+		{
+			"id": "I0V6",
+			"name": "Helm of the Cosmic Destroyer",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "demon-hunter",
+			"source": null,
+			"stats": [
+				"agility",
+				"intelligence"
+			],
+			"tooltip": "+12 Agility\n+10 Intelligence\nClasses: |c00a330c9Demon Hunter|r\n|c005ddf26Equip: Each time Metamorphosis consumes Fury, the cooldown of Collapsing Star will be reduced by 1 second.|r",
+			"icon": "btnhelmofcosmicdestroyer"
+		},
+		{
+			"id": "I0V7",
+			"name": "Shard of the Dark Naaru",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "demon-hunter",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"agility",
+				"all-stats"
+			],
+			"tooltip": "+20% Attack Speed\n+5 Agility\n+3 All Stats\nClasses: |c00a330c9Demon Hunter|r\n|c005ddf26Equip: Allows you to benefit from the Void Glaive Talent.|r",
+			"icon": "btnsharddarknaaru"
+		},
+		{
+			"id": "I0V4",
+			"name": "Tormentor's Visage",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "demon-hunter",
+			"source": null,
+			"stats": [
+				"agility",
+				"mastery",
+				"haste"
+			],
+			"tooltip": "+10 Agility\n+7 Mastery\n+5% Haste\nClasses: |c00a330c9Demon Hunter|r\n|c005ddf26Equip: All damage dealt is increased by 20% during Metamorphosis.|r",
+			"icon": "btntormentorvisage"
+		},
+		{
+			"id": "I0TJ",
+			"name": "Blazewing Guard",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "dragon-sentinel",
+			"source": null,
+			"stats": [
+				"health",
+				"armor"
+			],
+			"tooltip": "+230 Health\n+5 Armor\nClasses: |cffedbe05Dragon Sentinel|r\n|c005ddf26Equip: Molten Armor reduces all damage taken by 12%.|r",
+			"icon": "btnblazewingguard"
+		},
+		{
+			"id": "I0TK",
+			"name": "Dragonplate Gauntlets",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "dragon-sentinel",
+			"source": null,
+			"stats": [
+				"strength",
+				"luck",
+				"potency"
+			],
+			"tooltip": "+10 Strength\n+4% Luck\n+3 Potency\nClasses: |cffedbe05Dragon Sentinel|r\n|c005ddf26Equip: Increases the damage of Burnout by 25%.|r",
+			"icon": "btndragonplategauntlets"
+		},
+		{
+			"id": "I0TL",
+			"name": "Drake Sword",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "dragon-sentinel",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"luck",
+				"critical-strike"
+			],
+			"tooltip": "+20% Attack Speed\n+5% Luck\n+4% Critical Strike\nClasses: |cffedbe05Dragon Sentinel|r\n|c005ddf26Equip: Your attacks have |cff33937f15%|c005ddf26 chance to trigger Dragon Strike if the ability is learned. The proc chance is doubled for Critical Strikes.|r",
+			"icon": "btndrakesword"
+		},
+		{
+			"id": "I0TI",
+			"name": "Eye of Wyrmrest",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "dragon-sentinel",
+			"source": null,
+			"stats": [
+				"strength",
+				"mastery"
+			],
+			"tooltip": "+10 Strength\n+11 Mastery\nClasses: |cffedbe05Dragon Sentinel|r\n|c005ddf26Equip: Increases your Dragonfury generation rate by 20%.|r",
+			"icon": "btneyeofwyrmrest"
+		},
+		{
+			"id": "I0TH",
+			"name": "Lifebinder's Helm",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "dragon-sentinel",
+			"source": null,
+			"stats": [
+				"health",
+				"healing-power",
+				"haste"
+			],
+			"tooltip": "+150 Health\n+10% Healing Power\n+5% Haste\nClasses: |cffedbe05Dragon Sentinel|r\n|c005ddf26Equip: Increases the tick rate of Lifebinder by 25%.|r",
+			"icon": "btnlifebinderhelm"
+		},
+		{
+			"id": "I0R2",
+			"name": "Grove Keeper's Hood",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "druid",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mastery",
+				"mana-regen"
+			],
+			"tooltip": "+10 Intelligence\n+6 Mastery\n+6 Mana per 5 seconds\nClasses: |c00ff7d0aDruid|r\n|c005ddf26Equip: Wild Growth instantly restores 20 health plus additional amount equal to 75% of the Druid’s Intelligence and 50% of the target’s Strength.|r",
+			"icon": "btngrovekeeperhood"
+		},
+		{
+			"id": "I0R1",
+			"name": "Scythe of Elune",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "druid",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mana"
+			],
+			"tooltip": "+8 Intelligence\n+200 Mana\nClasses: |c00ff7d0aDruid|r\n|c005ddf26Equip: Reduces the cooldown of Starfire by 2 seconds.|r",
+			"icon": "btnscytheofelune"
+		},
+		{
+			"id": "I0V0",
+			"name": "Spaulders of Regrowth",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "druid",
+			"source": null,
+			"stats": [
+				"healing-power",
+				"mastery"
+			],
+			"tooltip": "+15% Healing Power\n+8 Mastery\nClasses: |c00ff7d0aDruid|r\n|c005ddf26Equip: Wild Growth ticks 15% faster and its healing now gets reduced by 4% per tick instead of by 6%.|r",
+			"icon": "btnspauldersregrowth"
+		},
+		{
+			"id": "I0R3",
+			"name": "Stellar Robes",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "druid",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"haste"
+			],
+			"tooltip": "+12 Intelligence\n+10% Haste\nClasses: |c00ff7d0aDruid|r\n|c005ddf26Equip: Wisp Guardian’s on-spellcast effects have |cff33937f25%|c005ddf26 chance to trigger twice.|r",
+			"icon": "btnstellarrobes"
+		},
+		{
+			"id": "I0R4",
+			"name": "Woodbark Gloves",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "druid",
+			"source": null,
+			"stats": [
+				"mana",
+				"potency"
+			],
+			"tooltip": "+180 Mana\n+5 Potency\nClasses: |c00ff7d0aDruid|r\n|c005ddf26Equip: Allows you to benefit from the Force of Nature Talent.|r",
+			"icon": "btnwoodbarkgloves"
+		},
+		{
+			"id": "I0RV",
+			"name": "Ashamane's Claw",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "feral-druid",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"critical-strike",
+				"haste"
+			],
+			"tooltip": "+12 Damage\n+10% Critical Strike\n+5% Haste\nClasses: |cffffac84Feral Druid|r\n|c005ddf26Equip: Increases the damage of Swipe by 25%.|r",
+			"icon": "btnashamanesclaw"
+		},
+		{
+			"id": "I0UZ",
+			"name": "Cenarion Guardian's Stave",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "feral-druid",
+			"source": null,
+			"stats": [
+				"haste",
+				"healing-power",
+				"armor"
+			],
+			"tooltip": "+8% Haste\n+5% Healing Power\n+5 Armor\nClasses: |cffffac84Feral Druid|r\n|c005ddf26Equip: Swipe now also Stuns enemies hit for 1,25 seconds.|r",
+			"icon": "btncenarionguardianstave"
+		},
+		{
+			"id": "I0RY",
+			"name": "Packleader's Belt",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "feral-druid",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"agility"
+			],
+			"tooltip": "+20 Damage\n+8 Agility\nClasses: |cffffac84Feral Druid|r\n|c005ddf26Equip: Stampeding Roar now also increases the damage of Physical Type effects by 15%.|r",
+			"icon": "btnpackleaderbelt"
+		},
+		{
+			"id": "I0RX",
+			"name": "Shapeshifter's Guise",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "feral-druid",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"all-stats"
+			],
+			"tooltip": "+10 Damage\n+8 All Stats\nClasses: |cffffac84Feral Druid|r\n|c005ddf26Equip: Shapeshifting grants you 20 Mastery for 10 seconds.|r\n|c005ddf26Equip: Leaving a shapeshift form restores 20% of your maximum Mana.|r",
+			"icon": "btnshapeshifterguise"
+		},
+		{
+			"id": "I0RW",
+			"name": "Ursoc's Shoulderpads",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "feral-druid",
+			"source": null,
+			"stats": [
+				"strength",
+				"armor"
+			],
+			"tooltip": "+13 Strength\n+4 Armor\nClasses: |cffffac84Feral Druid|r\n|c005ddf26Equip: Allows you to benefit from the Son of Ursoc Talent.|r",
+			"icon": "btnwerebearshoulders"
+		},
+		{
+			"id": "I0T8",
+			"name": "Elven Recurve Bow",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "hunter",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"agility"
+			],
+			"tooltip": "+14 Damage\n+12 Agility\nClasses: |c00abd473Hunter|r\n|c005ddf26Equip: Increases the damage of Multi-Shot by 25%.|r",
+			"icon": "btnelvenrecurvebow"
+		},
+		{
+			"id": "I0T9",
+			"name": "Helm of Beast Taming",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "hunter",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"pet-damage",
+				"mastery"
+			],
+			"tooltip": "+10 Damage\n+8% Pet Damage\n+8 Mastery\nClasses: |c00abd473Hunter|r\n|c005ddf26Equip: Bestial Wrath now also grants 25% Attack Speed.|r",
+			"icon": "btnhelmbeasttamer"
+		},
+		{
+			"id": "I0T6",
+			"name": "Steel Quiver",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "hunter",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"haste",
+				"luck"
+			],
+			"tooltip": "+15 Damage\n+5% Haste\n+5% Luck\nClasses: |c00abd473Hunter|r\n|c005ddf26Equip: Allows you to benefit from the Steel Arrowheads Talent.|r",
+			"icon": "btnsteelquiver"
+		},
+		{
+			"id": "I0T7",
+			"name": "Trap Layer's Gloves",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "hunter",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"mana",
+				"haste"
+			],
+			"tooltip": "+12 Damage\n+100 Mana\n+8% Haste\nClasses: |c00abd473Hunter|r\n|c005ddf26Equip: Casting Serpent Sting places a Steel Trap at its target.|r",
+			"icon": "btntraplayergloves"
+		},
+		{
+			"id": "I0US",
+			"name": "Felo'melorn",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"haste",
+				"potency"
+			],
+			"tooltip": "+20% Attack Speed\n+6% Haste\n+3 Potency\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Reduces the cooldown of Hydra by 3 seconds.|r",
+			"icon": "btnfelomelorn"
+		},
+		{
+			"id": "I0UR",
+			"name": "Firelord's Hood",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"potency",
+				"luck"
+			],
+			"tooltip": "+5 Intelligence\n+5 Potency\n+5% Luck\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Increases the tick rate of Living Bomb by 25%.|r",
+			"icon": "btnfirelordhood"
+		},
+		{
+			"id": "I0UX",
+			"name": "Girdle of the Elemental Triad",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"haste"
+			],
+			"tooltip": "+11 Intelligence\n+11% Haste\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Arcane Blast benefits from all of its Specialization effects regardless of current Specialization.|r",
+			"icon": "btngirdleelementaltriad"
+		},
+		{
+			"id": "I0UT",
+			"name": "Iceflow Gloves",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mastery",
+				"mana"
+			],
+			"tooltip": "+10 Intelligence\n+6 Mastery\n+80 Mana\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Increases Ring of Frost’s Freeze duration by 1 second and its damage by 15%.|r",
+			"icon": "btniceflowgloves"
+		},
+		{
+			"id": "I0UU",
+			"name": "Iceflow Mantle",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mana"
+			],
+			"tooltip": "+10 Intelligence\n+170 Mana\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Reduces Blizzard’s wave interval by 20%.|r",
+			"icon": "btniceflowmantle"
+		},
+		{
+			"id": "I0UV",
+			"name": "Mantle of the Kirin'tor",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mastery"
+			],
+			"tooltip": "+12 Intelligence\n+10 Mastery\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Arcane Spell Mastery procs always reset the cooldown of Arcane Blast if it is learned.|r",
+			"icon": "btnmantlekirintor"
+		},
+		{
+			"id": "I0UY",
+			"name": "Shoulderpads of the Elemental Triad",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"mastery",
+				"mana"
+			],
+			"tooltip": "+15 Mastery\n+110 Mana\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Allows you to benefit from the Overpowered Talent.|r",
+			"icon": "btnshoulderpadselementaltriad"
+		},
+		{
+			"id": "I0UW",
+			"name": "Staff of the Kirin'tor",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "mage",
+			"source": null,
+			"stats": [
+				"mastery",
+				"haste",
+				"intelligence"
+			],
+			"tooltip": "+10 Mastery\n+7% Haste\n+6 Intelligence\nClasses: |c0069ccf0Mage|r\n|c005ddf26Equip: Increases the proc chance of Arcane Spell Mastery by additional 5%.|r\n|c005ddf26Equip: Increases the damage reduction of Frost Spell Mastery by additional 5%.|r\n|c005ddf26Equip: Increases the proc chance of Fire Spell Mastery by additional 5%.|r",
+			"icon": "btnstaffkirintor"
+		},
+		{
+			"id": "I0UB",
+			"name": "Mistweaver's Bloom",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "monk",
+			"source": null,
+			"stats": [
+				"healing-power",
+				"attack-speed"
+			],
+			"tooltip": "+15% Healing Power\n+15% Attack Speed\nClasses: |c0000ff96Monk|r\n|c005ddf26Equip: Increases the duration of Renewing Mist by 2 seconds and its healing by 15%.|r",
+			"icon": "btnmistweaverbloom"
+		},
+		{
+			"id": "I0U9",
+			"name": "Scepter of Niuzao",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "monk",
+			"source": null,
+			"stats": [
+				"health",
+				"spell-damage-reduction",
+				"strength"
+			],
+			"tooltip": "+150 Health\n+12% Spell Damage Reduction\n+5 Strength\nClasses: |c0000ff96Monk|r\n|c005ddf26Equip: Gives you 10% chance to evade incoming attacks.|r\n|c005ddf26Equip: Fortifying Brew clears 40% of all Staggered damage and restores health equal to the amount cleared. This is a Healing Type effect.|r",
+			"icon": "btnscepterniuzao"
+		},
+		{
+			"id": "I0UD",
+			"name": "Shoulderpads of Remedy",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "monk",
+			"source": null,
+			"stats": [
+				"strength",
+				"intelligence",
+				"healing-power"
+			],
+			"tooltip": "+7 Strength\n+7 Intelligence\n+9% Healing Power\nClasses: |c0000ff96Monk|r\n|c005ddf26Equip: Renewing Mist instantly restores health to its target equal to 300% of its periodic healing.|r",
+			"icon": "btnshoulderpadsremedy"
+		},
+		{
+			"id": "I0UC",
+			"name": "Warstaff of Chi'Ji",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "monk",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"critical-strike"
+			],
+			"tooltip": "+20 Damage\n+9% Critical Strike\nClasses: |c0000ff96Monk|r\n|c005ddf26Equip: Your Critical Strikes reduce the remaining cooldown of Celestial Wrath by 0,3 seconds.|r",
+			"icon": "btnwarstaffchiji"
+		},
+		{
+			"id": "I0UA",
+			"name": "Xuen's Gaze",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "monk",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"haste"
+			],
+			"tooltip": "+25% Attack Speed\n+10% Haste\nClasses: |c0000ff96Monk|r\n|c005ddf26Equip: Power Strike triggers Stance of the White Tiger’s empowered attack.|r",
+			"icon": "btnxuengaze"
+		},
+		{
+			"id": "I0R5",
+			"name": "Animator's Gloves",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "necromancer",
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"haste",
+				"potency"
+			],
+			"tooltip": "+14% Pet Damage\n+5% Haste\n+3 Potency\nClasses: |c00ff3366Necromancer|r\n|c005ddf26Equip: Tombstone spawns 1 additional Skeletal Warrior.|r",
+			"icon": "btnbonecraftergloves"
+		},
+		{
+			"id": "I0R8",
+			"name": "Bloodlord's Visage",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "necromancer",
+			"source": null,
+			"stats": [
+				"health",
+				"potency"
+			],
+			"tooltip": "+250 Health\n+5 Potency\nClasses: |c00ff3366Necromancer|r\n|c005ddf26Equip: Reduces the cooldown of Corpse Explosion by 2 seconds.|r",
+			"icon": "btnbloodlordvisage"
+		},
+		{
+			"id": "I0UN",
+			"name": "Bonebreaker Gloves",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "necromancer",
+			"source": null,
+			"stats": [
+				"health",
+				"haste",
+				"mastery"
+			],
+			"tooltip": "+150 Health\n+8% Haste\n+8 Mastery\nClasses: |c00ff3366Necromancer|r\n|c005ddf26Equip: Corpse Explosive’s active effect now triggers the passive effect 1 additional time.|r",
+			"icon": "btnbonebreakergloves"
+		},
+		{
+			"id": "I0R6",
+			"name": "Scepter of Hematology",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "necromancer",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"potency",
+				"health"
+			],
+			"tooltip": "+9 Intelligence\n+4 Potency\n+100 Health\nClasses: |c00ff3366Necromancer|r\n|c005ddf26Equip: Transfusion spawns an additional Blood Globe.|r",
+			"icon": "btnscepterhematology"
+		},
+		{
+			"id": "I0R7",
+			"name": "Soulbreaker Scythe",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "necromancer",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"intelligence",
+				"haste"
+			],
+			"tooltip": "+17% Attack Speed\n+8 Intelligence\n+5% Haste\nClasses: |c00ff3366Necromancer|r\n|c005ddf26Equip: Grim Scythe’s active effect has |cff33937f50%|c005ddf26 chance to trigger the passive effect on all enemies hit.|r",
+			"icon": "btnsoulbreakerscythe"
+		},
+		{
+			"id": "I0R0",
+			"name": "Bell Ringer",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "paladin",
+			"source": null,
+			"stats": [
+				"strength",
+				"haste"
+			],
+			"tooltip": "+12 Strength\n+10% Haste\nClasses: |c00f58cbaPaladin|r\n|c005ddf26Equip: Allows you to benefit from the Divine Toll Talent.|r",
+			"icon": "btnbellringer"
+		},
+		{
+			"id": "I0QX",
+			"name": "Judgement Helm",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "paladin",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"haste"
+			],
+			"tooltip": "+18% Attack Speed\n+14% Haste\nClasses: |c00f58cbaPaladin|r\n|c005ddf26Equip: Crusader Strike deals 5% more damage for each Blessed Hammer.|r",
+			"icon": "btnjudgementhelm"
+		},
+		{
+			"id": "I0QY",
+			"name": "Lightbringer's Shoulderguards",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "paladin",
+			"source": null,
+			"stats": [
+				"strength",
+				"intelligence"
+			],
+			"tooltip": "+12 Strength\n+12 Intelligence\nClasses: |c00f58cbaPaladin|r\n|c005ddf26Equip: Reduces the cooldown of Holy Light by 1,8 seconds.|r",
+			"icon": "btnlightbringershoulderguards"
+		},
+		{
+			"id": "I0QZ",
+			"name": "Radiant Shield",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "paladin",
+			"source": null,
+			"stats": [
+				"mastery",
+				"haste",
+				"armor"
+			],
+			"tooltip": "+8 Mastery\n+5% Haste\n+5 Armor\nClasses: |c00f58cbaPaladin|r\n|c005ddf26Equip: Casting Divine Protection on an ally also applies it on yourself.|r",
+			"icon": "btnradiantshield"
+		},
+		{
+			"id": "I0SG",
+			"name": "Beacon of the Naaru",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "priest",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"haste"
+			],
+			"tooltip": "+12 Intelligence\n+10% Haste\nClasses: |c00ffffffPriest|r\n|c005ddf26Equip: Increases the duration of Divine Image’s Naaru by 4 seconds.|r",
+			"icon": "btnbeaconnaaru"
+		},
+		{
+			"id": "I0SD",
+			"name": "Mantle of Sacred Water",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "priest",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"strength",
+				"haste"
+			],
+			"tooltip": "+10 Intelligence\n+8 Strength\n+5% Haste\nClasses: |c00ffffffPriest|r\n|c005ddf26Equip: Allows you to benefit from the Tears of the Gods Talent.|r",
+			"icon": "btnmantlesacredwater"
+		},
+		{
+			"id": "I0SH",
+			"name": "Robes of Sacred Halo",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "priest",
+			"source": null,
+			"stats": [
+				"mastery",
+				"mana"
+			],
+			"tooltip": "+12 Mastery\n+150 Mana\nClasses: |c00ffffffPriest|r\n|c005ddf26Equip: Reduces the cooldown of Radiance by 2 seconds.|r",
+			"icon": "btnrobessacredhalo"
+		},
+		{
+			"id": "I0SI",
+			"name": "Robes of Sinful Halo",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "priest",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"intelligence"
+			],
+			"tooltip": "+20 Damage\n+8 Intelligence\nClasses: |c00ffffffPriest|r\n|c005ddf26Equip: Increases the damage of Mind Spike by 25%.|r",
+			"icon": "btnrobessinfulhalo"
+		},
+		{
+			"id": "I0SE",
+			"name": "Sealed Maiden's Spaulders",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "priest",
+			"source": null,
+			"stats": [
+				"mana",
+				"intelligence",
+				"potency"
+			],
+			"tooltip": "+150 Mana\n+6 Intelligence\n+3 Potency\nClasses: |c00ffffffPriest|r\n|c005ddf26Equip: Shadow Word: Pain’s periodic damage has |cff33937f12%|c005ddf26 chance to reapply itself on the target.|r",
+			"icon": "btnsealedmaidenspaulders"
+		},
+		{
+			"id": "I0SF",
+			"name": "Unsealed Maiden's Spaulders",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "priest",
+			"source": null,
+			"stats": [
+				"mastery",
+				"intelligence"
+			],
+			"tooltip": "+15 Mastery\n+7 Intelligence\nClasses: |c00ffffffPriest|r\n|c005ddf26Equip: Renew’s periodic healing is increased by up to 35% scaling with the target’s missing health.|r",
+			"icon": "btnunsealedmaidenspaulders"
+		},
+		{
+			"id": "I0RA",
+			"name": "Assassin's Shadowguise",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "rogue",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"haste"
+			],
+			"tooltip": "+25 Damage\n+5% Haste\nClasses: |c00fff569Rogue|r\n|c005ddf26Equip: Increases the damage of Shadowstep by 25%.|r",
+			"icon": "btnassassinsshadowguise"
+		},
+		{
+			"id": "I0RC",
+			"name": "Bounty Hunter's Blades",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "rogue",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"critical-strike"
+			],
+			"tooltip": "+18% Attack Speed\n+12% Critical Strike\nClasses: |c00fff569Rogue|r\n|c005ddf26Equip: Increases the damage of your Critical Strikes by 15, increased to 40 against enemies affected by Vendetta.|r",
+			"icon": "btnbountyhunterblades"
+		},
+		{
+			"id": "I0R9",
+			"name": "Cutthroat's Shiv",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "rogue",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"agility"
+			],
+			"tooltip": "+18 Damage\n+10 Agility\nClasses: |c00fff569Rogue|r\n|c005ddf26Equip: Increases the damage of Rupture by 25%.|r",
+			"icon": "btncutthroatshiv"
+		},
+		{
+			"id": "I0RB",
+			"name": "Shadowcraft Belt",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "rogue",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"agility",
+				"haste"
+			],
+			"tooltip": "+15 Damage\n+6 Agility\n+6% Haste\nClasses: |c00fff569Rogue|r\n|c005ddf26Equip: Increases the damage of Fan of Knives by 25%.|r",
+			"icon": "btnshadowcraftbelt"
+		},
+		{
+			"id": "I0O9",
+			"name": "Epaulets of Ten Storms",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"agility",
+				"attack-speed",
+				"luck"
+			],
+			"tooltip": "+5 Intelligence\n+5 Agility\n+15% Attack Speed\n+5% Luck\nClasses: |c000070deShaman|r\n|c005ddf26Equip: Increases the proc chance of Lesser Chain Lightning by additional 8%.|r",
+			"icon": "btnepauletsoftenstorms"
+		},
+		{
+			"id": "I0S7",
+			"name": "Ghost Wolf Shoulderpads",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"mana",
+				"luck"
+			],
+			"tooltip": "+15% Attack Speed\n+80 Mana\n+6% Luck\nClasses: |c000070deShaman|r\n|c005ddf26Equip: The Feral Spirit ability summons an additional Feral Spirit.|r",
+			"icon": "btnghostwolfshoulderpads"
+		},
+		{
+			"id": "I0O8",
+			"name": "Gloves of Tribal Fury",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"luck",
+				"haste"
+			],
+			"tooltip": "+20% Attack Speed\n+5% Luck\n+5% Haste\nClasses: |c000070deShaman|r\n|c005ddf26Equip: Allows you to benefit from the Bloodlust Talent.|r",
+			"icon": "btnglovestribalfury"
+		},
+		{
+			"id": "I0QO",
+			"name": "Helm of Infused Earth",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mana",
+				"haste"
+			],
+			"tooltip": "+10 Intelligence\n+100 Mana\n+5% Haste\nClasses: |c000070deShaman|r\n|c005ddf26Equip: Whenever Earth Shield restores health, the remaining cooldown of Chain Heal is reduced by 0,5 seconds.|r",
+			"icon": "btnhelminfusedearth"
+		},
+		{
+			"id": "I0S8",
+			"name": "Helmet of Ten Storms",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mastery"
+			],
+			"tooltip": "+12 Intelligence\n+10 Mastery\nClasses: |c000070deShaman|r\n|c005ddf26Equip: Reduces the cooldown of Lightning Shield by 3 seconds.|r",
+			"icon": "btnhelmettenstorms"
+		},
+		{
+			"id": "I0O6",
+			"name": "Molten Core Belt",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mastery",
+				"haste"
+			],
+			"tooltip": "+12 Intelligence\n+5 Mastery\n+5% Haste\nClasses: |c000070deShaman|r\n|c005ddf26Equip: Casting Lightning Shield resets the cooldown of Lava Burst.|r",
+			"icon": "btnmoltencorebelt"
+		},
+		{
+			"id": "I0S9",
+			"name": "Mulgore Totem",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "shaman",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"all-stats"
+			],
+			"tooltip": "+8 Intelligence\n+7 All Stats\nClasses: |c000070deShaman|r\n|c005ddf26Equip: Increases the duration of your Totems by 4 seconds.|r",
+			"icon": "btnmulgoretotem"
+		},
+		{
+			"id": "I0RD",
+			"name": "Bow of the Sea Witch",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "siren",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"mana",
+				"agility"
+			],
+			"tooltip": "+16% Attack Speed\n+100 Mana\n+6 Agility\nClasses: |c00c9368aSiren|r\n|c005ddf26Equip: Your attacks have |cff33937f10%|c005ddf26 chance to fire a Tidal Shot.|r",
+			"icon": "btnbowseawitch"
+		},
+		{
+			"id": "I0RG",
+			"name": "Maelstrom Band",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "siren",
+			"source": null,
+			"stats": [
+				"agility",
+				"mastery"
+			],
+			"tooltip": "+10 Agility\n+12 Mastery\nClasses: |c00c9368aSiren|r\n|c005ddf26Equip: Allows you to benefit from the Reflection Talent.|r",
+			"icon": "btnmaelstormband"
+		},
+		{
+			"id": "I0RF",
+			"name": "Scepter of Azshara",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "siren",
+			"source": null,
+			"stats": [
+				"agility",
+				"intelligence"
+			],
+			"tooltip": "+12 Agility\n+12 Intelligence\nClasses: |c00c9368aSiren|r\n|c005ddf26Equip: Song of the Siren now also reduces all damage taken by 10%.|r",
+			"icon": "btnscepterofazshara"
+		},
+		{
+			"id": "I0RE",
+			"name": "Vest of the Tides",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "siren",
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"mana",
+				"haste"
+			],
+			"tooltip": "+12% Pet Damage\n+80 Mana\n+7% Haste\nClasses: |c00c9368aSiren|r\n|c005ddf26Equip: Sea Elementals spawn with 15 mana and 25 more maximum mana.|r",
+			"icon": "btnvesttides"
+		},
+		{
+			"id": "I0S5",
+			"name": "Box of Harmless Tools",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "tinker",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"mastery"
+			],
+			"tooltip": "+23 Damage\n+7 Mastery\nClasses: |cff97706aTinker|r\n|c005ddf26Equip: Homing Missiles fires 2 additional missiles when cast.|r\n|c005ddf26Equip: Increases the maximum amount of Homing Missiles that can be fired by 2.|r",
+			"icon": "btnboxharmlesstools"
+		},
+		{
+			"id": "I0S6",
+			"name": "Clockwork Belt",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "tinker",
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"haste",
+				"potency"
+			],
+			"tooltip": "+16% Pet Damage\n+5% Haste\n+2 Potency\nClasses: |cff97706aTinker|r\n|c005ddf26Equip: Ionized enemies take 30% more damage from your summons.|r",
+			"icon": "btnclockworkbelt"
+		},
+		{
+			"id": "I0S3",
+			"name": "Flammable Rounds",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "tinker",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"luck"
+			],
+			"tooltip": "+18 Damage\n+7% Luck\nClasses: |cff97706aTinker|r\n|c005ddf26Equip: Increases the chance for Minigun Sentry attacks to apply Napalm by additional 5%.|r",
+			"icon": "btnflammablerounds"
+		},
+		{
+			"id": "I0S4",
+			"name": "Welding Mask",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "tinker",
+			"source": null,
+			"stats": [
+				"mastery",
+				"strength",
+				"mana"
+			],
+			"tooltip": "+9 Mastery\n+6 Strength\n+100 Mana\nClasses: |cff97706aTinker|r\n|c005ddf26Equip: Reduces the cooldown of Pocket Factory by 5 seconds.|r",
+			"icon": "btnweldingmask"
+		},
+		{
+			"id": "I0TU",
+			"name": "Ashen Mantle",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warlock",
+			"source": null,
+			"stats": [
+				"mastery",
+				"potency",
+				"all-stats"
+			],
+			"tooltip": "+12 Mastery\n+3 Potency\n+2 All Stats\nClasses: |c009482c9Warlock|r\n|c005ddf26Equip: Your Demons spawn with Firebolt, which causes them to shoot a bolt of fire at a random nearby enemy every 2 seconds, dealing 10 |cff83d5fcSpell|c005ddf26 damage plus additional amount equal to 10% of Intelligence.|r",
+			"icon": "btnashenmantle"
+		},
+		{
+			"id": "I0TX",
+			"name": "Malefic Hood",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warlock",
+			"source": null,
+			"stats": [
+				"mastery",
+				"luck",
+				"potency"
+			],
+			"tooltip": "+6 Mastery\n+6% Luck\n+4 Potency\nClasses: |c009482c9Warlock|r\n|c005ddf26Equip: Applying Haunt, Immolate or Agony has |cff33937f33%|c005ddf26 chance to cause 30 Magical damage plus additional amount equal to 30% of Intelligence.|r",
+			"icon": "btnmalefichood"
+		},
+		{
+			"id": "I0TV",
+			"name": "Sinister Gaze",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warlock",
+			"source": null,
+			"stats": [
+				"mastery",
+				"intelligence"
+			],
+			"tooltip": "+11 Mastery\n+10 Intelligence\nClasses: |c009482c9Warlock|r\n|c005ddf26Equip: Reduces the cooldown of Haunt by 1,5 seconds.|r",
+			"icon": "btnsinistergaze"
+		},
+		{
+			"id": "I0TW",
+			"name": "Skull of Mannoroth",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warlock",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"health",
+				"potency"
+			],
+			"tooltip": "+15 Damage\n+150 Health\n+2 Potency\nClasses: |c009482c9Warlock|r\n|c005ddf26Equip: Increases the duration of all of your Demons by 20%.|r",
+			"icon": "btnskullmannoroth"
+		},
+		{
+			"id": "I0TS",
+			"name": "Staff of Gul'dan",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warlock",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"intelligence"
+			],
+			"tooltip": "+20 Damage\n+8 Intelligence\nClasses: |c009482c9Warlock|r\n|c005ddf26Equip: Life Tap reduces the remaining cooldown of all other abilities by 8%.|r",
+			"icon": "btnstaffguldan"
+		},
+		{
+			"id": "I0TT",
+			"name": "Staff of Sargeras",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warlock",
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"pet-damage",
+				"critical-strike"
+			],
+			"tooltip": "+12% Attack Speed\n+12% Pet Damage\n+5% Critical Strike\nClasses: |c009482c9Warlock|r\n|c005ddf26Equip: Increases the damage of Backdraft by 25%.|r",
+			"icon": "btnstaffsargeras"
+		},
+		{
+			"id": "I0NY",
+			"name": "Battleaxe of the Horde",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warrior",
+			"source": null,
+			"stats": [
+				"critical-strike",
+				"attack-speed"
+			],
+			"tooltip": "+15% Critical Strike\n+15% Attack Speed\nClasses: |c00c79c6eWarrior|r\n|c005ddf26Equip: Increases the damage of the Bloodthirst attack by 50%.|r",
+			"icon": "btnbattleaxeofthehorde"
+		},
+		{
+			"id": "I0NX",
+			"name": "Belt of Wrath",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warrior",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"strength",
+				"armor"
+			],
+			"tooltip": "+12 Damage\n+10 Strength\n+2 Armor\nClasses: |c00c79c6eWarrior|r\n|c005ddf26Equip: Increases the damage of Whirlwind by 25%.|r",
+			"icon": "btnbeltofwrath"
+		},
+		{
+			"id": "I0QW",
+			"name": "Black Forge Shield",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warrior",
+			"source": null,
+			"stats": [
+				"strength",
+				"armor"
+			],
+			"tooltip": "+10 Strength\n+6 Armor\nClasses: |c00c79c6eWarrior|r\n|c005ddf26Equip: Increases the Ignore Pain absorb amount by 25%.|r",
+			"icon": "btnblackforgeshield"
+		},
+		{
+			"id": "I0NQ",
+			"name": "Colossal Warsword",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "warrior",
+			"source": null,
+			"stats": [
+				"attack-damage"
+			],
+			"tooltip": "+35 Damage\nClasses: |c00c79c6eWarrior|r\n|c005ddf26Equip: Allows you to benefit from the Sunder Armor Talent.|r",
+			"icon": "btncolossalwarsword"
+		},
+		{
+			"id": "I0RI",
+			"name": "Master's Warbeads",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "windmaster",
+			"source": null,
+			"stats": [
+				"potency",
+				"luck"
+			],
+			"tooltip": "+8 Potency\n+5% Luck\nClasses: |cffccccccWindmaster|r\n|c005ddf26Equip: Increases the tick rate of Windstorm by 20%.|r",
+			"icon": "btnmasterwarbeads"
+		},
+		{
+			"id": "I0RJ",
+			"name": "Skywrath Ring",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "windmaster",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"agility",
+				"potency"
+			],
+			"tooltip": "+15 Attack Damage\n+6 Agility\n+3 Potency\nClasses: |cffccccccWindmaster|r\n|c005ddf26Equip: Tornado’s damage has |cff33937f50%|c005ddf26 chance to reduce the remaining cooldown of Skyslash by 0,3 seconds.|r",
+			"icon": "btnskywrathring"
+		},
+		{
+			"id": "I0RH",
+			"name": "Stormweaver",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "windmaster",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"critical-strike"
+			],
+			"tooltip": "+20 Attack Damage\n+10% Critical Strike\nClasses: |cffccccccWindmaster|r\n|c005ddf26Equip: Allows you to benefit from the Charged Blade Talent.|r",
+			"icon": "btnstormweaver"
+		},
+		{
+			"id": "I0RK",
+			"name": "Windwalker Leggings",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "windmaster",
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"haste",
+				"movement-speed"
+			],
+			"tooltip": "+18 Attack Damage\n+10% Haste\n+20 Movement Speed\nClasses: |cffccccccWindmaster|r\n|c005ddf26Equip: Increases the damage of Lightning Rush by 25%.|r",
+			"icon": "btnwindwalkersleggings"
+		},
+		{
+			"id": "I0RO",
+			"name": "Black Toad",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "witch-doctor",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"potency"
+			],
+			"tooltip": "+10 Intelligence\n+6 Potency\nClasses: |c0033ff00Witch Doctor|r\n|c005ddf26Equip: Reduces the cooldown of Plague Toad by 0,5 seconds.|r",
+			"icon": "btnblacktoad"
+		},
+		{
+			"id": "I0RQ",
+			"name": "Idol of the Otherside",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "witch-doctor",
+			"source": null,
+			"stats": [
+				"intelligence",
+				"mana-regen",
+				"mastery"
+			],
+			"tooltip": "+10 Intelligence\n+8 Mana per 5 seconds\n+5 Mastery\nClasses: |c0033ff00Witch Doctor|r\n|c005ddf26Equip: Healing Mantra’s healing is increased by 15% and its mana drain is reduced by 15%.|r",
+			"icon": "btnidoloftheotherside"
+		},
+		{
+			"id": "I0RR",
+			"name": "Severed Eredar Head",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "witch-doctor",
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"haste",
+				"mastery"
+			],
+			"tooltip": "+10% Pet Damage\n+8% Haste\n+6 Mastery\nClasses: |c0033ff00Witch Doctor|r\n|c005ddf26Equip: Reduces the cooldown of Soul Possession by 6 seconds.|r",
+			"icon": "btnseverederedarhead"
+		},
+		{
+			"id": "I0RP",
+			"name": "Webmaster's Pendant",
+			"group": "class",
+			"rarity": "epic",
+			"classId": "witch-doctor",
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"all-stats",
+				"potency"
+			],
+			"tooltip": "+10% Pet Damage\n+5 All Stats\n+2 Potency\nClasses: |c0033ff00Witch Doctor|r\n|c005ddf26Equip: The Vile Spider ability spawns an additional Vile Spider.|r",
+			"icon": "btnwebmasterpendant"
+		},
+		{
+			"id": "I0UJ",
+			"name": "Amani Forest Band",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"health",
+				"armor"
+			],
+			"tooltip": "+10% Pet Damage\n+120 Health\n+3 Armor\n|c005ddf26Equip: Reduces the damage taken by your summons by 12%.|r",
+			"icon": "btnamaniforestband"
+		},
+		{
+			"id": "engr",
+			"name": "Amber's Gaze",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"haste"
+			],
+			"tooltip": "+250 Health\n+10% Haste\n|c005ddf26Equip: Your spellcasts restore 50 health. The healing is doubled while below 40% health. This is a Healing Type effect.|r",
+			"icon": "btnambergaze"
+		},
+		{
+			"id": "spsh",
+			"name": "Ancient Voodoo Doll",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"health"
+			],
+			"tooltip": "+11 Mastery\n+200 Health\n|c005ddf26Equip: Enemy units take 4% more damage from all sources, increased by additional 2% for each buff or debuff on them.|r",
+			"icon": "btnhexshadowhunter"
+		},
+		{
+			"id": "sor7",
+			"name": "Arcane Reaper",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"agility"
+			],
+			"tooltip": "+10 to Primary Attribute\n+10 Agility\n|c005ddf26Equip: Your auto-attacks burn 8 of the target's mana and deal 5 times as much bonus damage. (Orb Effect)|r",
+			"icon": "btnarcanereaper"
+		},
+		{
+			"id": "I029",
+			"name": "Arcane Ring",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"haste"
+			],
+			"tooltip": "+7 Potency\n+8% Haste\n|c005ddf26Equip: Shoots an arcane blast that deals 20 |cff83d5fcspell|c005ddf26 damage at a random nearby enemy unit every 0,50 seconds.|r",
+			"icon": "btnarcanering"
+		},
+		{
+			"id": "rej6",
+			"name": "Archdruid's Cowl",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"haste"
+			],
+			"tooltip": "+12 Mastery\n+10% Haste\n|c005ddf26Equip: Increases the damage dealt by your hero by 15% while above 75% of maximum mana.|r",
+			"icon": "btnarchdruidcowl"
+		},
+		{
+			"id": "I073",
+			"name": "Armageddon's Blade",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"mastery",
+				"critical-strike"
+			],
+			"tooltip": "+20 Damage\n+5 Mastery\n+6% Critical Strike\n|c005ddf26Equip: Your Critical Strikes cause an explosion, dealing 175 splash damage to enemies within 200 range. This is a Physical Type effect.|r\n|c00eccf11\"A weapon of Might and Magic.\"|r",
+			"icon": "btnupgraderegenerationaura"
+		},
+		{
+			"id": "I082",
+			"name": "Armlets of Harren",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"agility",
+				"attack-speed"
+			],
+			"tooltip": "+8 Strength\n+8 Agility\n+20% Attack Speed\n|c005ddf26Use: Grants you Unholy Power which increases your Attack Damage by 15 and provides 20% Lifesteal for 15 seconds. (Cooldown: 60 seconds)|r",
+			"icon": "btnimprovedunholystrength"
+		},
+		{
+			"id": "I0J2",
+			"name": "Aruthar's Warblade",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"attack-damage",
+				"attack-speed"
+			],
+			"tooltip": "+6 Potency\n+10 Damage\n+18% Attack Speed\n|c005ddf26Equip: Each attack causes 5 damage plus 1 per Hero Level twice.|r",
+			"icon": "btnaruthar-swarblade"
+		},
+		{
+			"id": "I02A",
+			"name": "Band of Flame",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"health"
+			],
+			"tooltip": "+16% Attack Speed\n+200 Health\n|c005ddf26Equip: Your attacks generate 1 blast of fire per debuff on the target. Does not include Auras. Each fire blast deals 12 damage.|r\n|c00eccf11\"The huge red gem indicates that the ring is property of the Firelords.\"|r",
+			"icon": "btnfirering"
+		},
+		{
+			"id": "I0AJ",
+			"name": "Band of Malygos",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+13 Mastery\n+20% Spell Damage Reduction\n|c005ddf26Equip: Provides 70% increased base mana regeneration|r\n|c005ddf26Equip: Each point of Mana Regeneration increases your Magical Type effectiveness by 0,5%.|r",
+			"icon": "btnbandmalygos"
+		},
+		{
+			"id": "I0VA",
+			"name": "Beads of Madness",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"potency"
+			],
+			"tooltip": "+5 Armor\n+5 Potency\n|c005ddf26Equip: Affects nearby enemies with Madness Aura, increasing their Attack Speed by 15%, but causing them to take 15 damage with each attack.|r",
+			"icon": "btnbeadsofmadness"
+		},
+		{
+			"id": "I0UF",
+			"name": "Belt of Anubisath",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"mana-regen",
+				"luck"
+			],
+			"tooltip": "+12 to Primary Attribute\n+5 Mana per 5 seconds\n+3% Luck\n|c005ddf26Equip: You gain 3 permanent Primary Attribute upon dying.|r",
+			"icon": "btnbeltanubisath"
+		},
+		{
+			"id": "fgun",
+			"name": "Belt of Living Strength",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health"
+			],
+			"tooltip": "+300 Health\n|c005ddf26Equip: Increases the damage dealt by your hero by 12% while above 75% of maximum health.|r",
+			"icon": "btntrophybelt"
+		},
+		{
+			"id": "soul",
+			"name": "Blackrock Hammer",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"critical-strike"
+			],
+			"tooltip": "+50 Damage\n+5% Critical Strike\n|c005ddf26Equip: Your attacks have 10% chance to Stun you for 2,5 seconds.|r\n|c00eccf11\"The hammer tends to overheat from time to time.\"|r",
+			"icon": "btnblackrockhammer"
+		},
+		{
+			"id": "I00J",
+			"name": "Blade of the Fallen Seraph",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"all-stats"
+			],
+			"tooltip": "+14 Damage\n+6 All Stats\n|c005ddf26Equip: Your attacks deal increased damage equal to 1% of your maximum Health and cause equal amount of |cff83d5fcSpell|c005ddf26 damage to your hero.|r\n|c005ddf26Equip: Grants you and nearby allies Vampiric Aura, which grants 10% Lifesteal. Auras with the same name do not stack.|r\n|c00eccf11\"The wielder of this sword was a powerful Knight, who got corrupted by the forces of darkness and killed everyone in his village.\"|r",
+			"icon": "btnswordheroic"
+		},
+		{
+			"id": "I0J5",
+			"name": "Blood Knight's Greatsword",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"haste",
+				"health"
+			],
+			"tooltip": "+10 Strength\n+10% Haste\n+100 Health\n|c005ddf26Equip: Causes you to restore 10% of any damage dealt.|r",
+			"icon": "btnbloodknightgreatsword"
+		},
+		{
+			"id": "I01E",
+			"name": "Blood Mage Orb",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"movement-speed"
+			],
+			"tooltip": "+300 Health\n+20 Movement Speed\n|c005ddf26Equip: Your \"Q\" hotkey spellcasts leave a Blood Globe at your hero.|r",
+			"icon": "btnorbofslowness"
+		},
+		{
+			"id": "I0D1",
+			"name": "Blood Troll Mask",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"all-stats"
+			],
+			"tooltip": "+200 Health\n+4 All Stats\n|c005ddf26Equip: Killing an enemy unit grants you Wrath of G'huun for 20 seconds, increasing Mastery by 30 and Movement Speed by 15%. Lesser Creatures grant the buff for 4 seconds.|r\n|c00eccf11\"The blood trolls' culture is very harsh and the most primitive troll culture there is.\"|r",
+			"icon": "btnbloodtrollmask"
+		},
+		{
+			"id": "I0FG",
+			"name": "Bokufag's Regalia of Light",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"healing-power",
+				"mana"
+			],
+			"tooltip": "+12% Healing Power\n+150 Mana\n|c005ddf26Equip: Your spellcasts refund 15% of their mana cost.|r\n|c00eccf11\"Carried by a holy adventurer who disappeared and was never heard from again.\"|r",
+			"icon": "btnbokufagitem"
+		},
+		{
+			"id": "I0D6",
+			"name": "Bonecrackers",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"armor",
+				"strength"
+			],
+			"tooltip": "+15% Attack Speed\n+5 Armor\n+5 Strength\n|c005ddf26Equip: Your attacks have 15% chance to stun your opponent for 1 second.|r",
+			"icon": "btnbonecrackers"
+		},
+		{
+			"id": "I017",
+			"name": "Butcher's Cleaver",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"health",
+				"haste"
+			],
+			"tooltip": "+12 Damage\n+200 Health\n+7% Haste\n|c005ddf26Equip: Increases the damage dealt by Physical Type effects by 12%.|r",
+			"icon": "btnbutchercleaver"
+		},
+		{
+			"id": "I0IX",
+			"name": "Cap of the Frozen Tundra",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+6 Armor\n+18% Spell Damage Reduction\n|c005ddf26Equip: Upon mitigating 3000 damage, Freezes all nearby enemies for 3 seconds. Cannot accumulate damage for 6 seconds after triggering.|r\n|c00eccf11\"Engraved on the side of the leather is the name HellEsq. Whoever wore this must have traveled here from a much colder place.\"|r",
+			"icon": "btncapfrozentundra"
+		},
+		{
+			"id": "I06E",
+			"name": "Cenarion Axe",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"haste",
+				"mastery",
+				"health-regen"
+			],
+			"tooltip": "+15 Damage\n+7% Haste\n+7 Mastery\n+15 Health per second",
+			"icon": "btncenarionaxe"
+		},
+		{
+			"id": "I0C3",
+			"name": "Chalice of Mountain Kings",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"luck",
+				"magic-find",
+				"mana"
+			],
+			"tooltip": "+15% Luck\n+15% Magic Find\n+150 Mana",
+			"icon": "btnchalicemountainkings"
+		},
+		{
+			"id": "I00F",
+			"name": "Cinderblade",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"critical-strike"
+			],
+			"tooltip": "+20 Damage\n+10% Critical Strike\n|c005ddf26Equip: Gives your attacks |cff33937f10%|c005ddf26 chance to cause a blast of fire that damages your opponent for 174 to 192 damage.|r",
+			"icon": "btncinderblade"
+		},
+		{
+			"id": "I03A",
+			"name": "Claw of N'zoth",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"attack-speed"
+			],
+			"tooltip": "+10 Damage\n+27% Attack Speed\n|c005ddf26Equip: Your first attack against an enemy will deal 250 more damage.|r\n|c00eccf11\"You cannot keep the whispers away.\"|r",
+			"icon": "btnclawnzoth"
+		},
+		{
+			"id": "I0DL",
+			"name": "Cloak of Revan",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "+7 All Stats\n|c005ddf26Equip: Gives you 18% chance to evade incoming attacks.|r\n|c00eccf11\"The original wearer's name comes out of legends. It must be from an ancient civilisation.\"|r",
+			"icon": "btncloakofrevan"
+		},
+		{
+			"id": "I0J0",
+			"name": "Codex of the Librarian",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"mana-regen",
+				"magic-find"
+			],
+			"tooltip": "+10 Mastery\n+10 Mana per 5 seconds\n+10% Magic Find\n|c005ddf26Equip: Doubles the drop chance of Tomes from enemy units. Only one Player can benefit from this effect.|r",
+			"icon": "btnlibrariancodex"
+		},
+		{
+			"id": "I0E4",
+			"name": "Colossal Sledgehammer",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"armor"
+			],
+			"tooltip": "+10 Strength\n+5 Armor\n|c005ddf26Equip: Increases the duration of your Stuns by 25%.|r\n|c005ddf26Equip: Whenever you Stun an enemy, they take 100 damage.|r",
+			"icon": "btncolossalsledgehammer"
+		},
+		{
+			"id": "I07L",
+			"name": "Convergence of Fates",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute"
+			],
+			"tooltip": "+14 to Primary Attribute\n|c005ddf26Equip: Reduces the cooldown of abilities with base cooldown of 10 seconds or higher by 1,5 seconds.|r",
+			"icon": "btnconvergenceoffates"
+		},
+		{
+			"id": "nspi",
+			"name": "Cosmic Orb",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+7 Armor\n+20% Spell Damage Reduction\n|c005ddf26Equip: Whenever you cast a spell, there is |cff33937f25%|c005ddf26 chance to Silence all enemies within 250 range for 2 seconds.|r",
+			"icon": "btncosmicorb"
+		},
+		{
+			"id": "I0J4",
+			"name": "Crown of Emperors",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "+10 All Stats\n|c005ddf26Use: Boosts the armor of all nearby friendly units by 4 for 15 seconds. (Coolown: 60 seconds)|r\n|c005ddf26Equip: Reduces damage taken from attacks by 16.|r",
+			"icon": "btncrownemperors"
+		},
+		{
+			"id": "I041",
+			"name": "Crown of the Scourgelord",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"haste",
+				"health-regen"
+			],
+			"tooltip": "+8 All Stats\n+8% Haste\n+6 Health per second\n|c005ddf26Equip: Dealing damage from any source has |cff33937f2,5%|c005ddf26 chance to send forth a Carrion Swarm that deals Attrition damage equal to 75% of All Stats to enemies it passes through.|r",
+			"icon": "btncrownnecrolord"
+		},
+		{
+			"id": "sor1",
+			"name": "Crusader's Chestplate",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"haste",
+				"armor"
+			],
+			"tooltip": "+140 Mana\n+6% Haste\n+5 Armor\n|c005ddf26Equip: Your spellcasts restore health equal to their mana cost. This is a Healing Type effect.|r",
+			"icon": "btnchestplatecrusader"
+		},
+		{
+			"id": "I076",
+			"name": "Cultist Cowl",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"mana-regen"
+			],
+			"tooltip": "+10 All Stats\n+8 Mana per 5 seconds\n|c005ddf26Use: Releases a beam between you and a friendly unit that replaces the current percentage health of the target with yours and vice-versa. (Cooldown: 100 seconds)|r",
+			"icon": "btncultistcowl"
+		},
+		{
+			"id": "I02K",
+			"name": "Cursed Skull",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"health-regen"
+			],
+			"tooltip": "+25 All Stats\n+15 Health per second\n|c005ddf26Equip: Your Health Regeneration inflicts |cff83d5fcSpell|c005ddf26 damage to your Hero instead of restoring health. Health Regeneration now only works during combat.|r",
+			"icon": "btnguldanskull"
+		},
+		{
+			"id": "shrs",
+			"name": "Darkflayer Skull",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"intelligence",
+				"health",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+12 Intelligence\n+180 Health\n+10% Spell Damage Reduction\n|c005ddf26Equip: Your spellcasts deal damage to a random enemy unit within 500 range equal to 10% of your maximum health.|r",
+			"icon": "btndarkflayerskull"
+		},
+		{
+			"id": "gsou",
+			"name": "Decapitator",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"critical-strike",
+				"attack-damage"
+			],
+			"tooltip": "+30% Critical Strike\n+15 Damage\n-30% Attack Speed\n|c00eccf11\"Let the heads roll...\"|r",
+			"icon": "btndecapitator"
+		},
+		{
+			"id": "tbar",
+			"name": "Defender's Axe",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"armor"
+			],
+			"tooltip": "+27% Attack Speed\n+5 Armor\n|c005ddf26Equip: Reduces damage taken from attacks by 4 plus amount equal to 25% of your Armor.|r",
+			"icon": "btndefenderaxe"
+		},
+		{
+			"id": "I0DR",
+			"name": "Demonic Skull",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "+8 All Stats\n|c005ddf26Use: Summons a vicious Fel Stalker to fight by your side for 60 seconds. (Cooldown: 80 seconds).|r\n|c005ddf26Equip: Deals 20 |cff83d5fcSpell|c005ddf26 damage per second to nearby enemy units.|r",
+			"icon": "btnfirebomb"
+		},
+		{
+			"id": "sor2",
+			"name": "Deranged Cannon",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"health",
+				"health-regen"
+			],
+			"tooltip": "+12% Attack Speed\n+275 Health\n+5 Health per second\n|c005ddf26Equip: Shoots a cannon ball at a random nearby unit every 3 seconds that deals 200 |cff83d5fcspell|c005ddf26 damage. Yes, it can also target allies.|r\n|c00eccf11\"Can you handle it?\"|r",
+			"icon": "btndwarvenlongrifle"
+		},
+		{
+			"id": "I04Q",
+			"name": "Dinokeeper's Axe",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"pet-damage",
+				"attack-damage"
+			],
+			"tooltip": "+15% Attack Speed\n+10% Pet Damage\n+8 Damage\n|c005ddf26Equip: Each of your attacks grants you 1% Pet Damage up to a maximum of 25%. This bonus resets upon leaving combat.|r",
+			"icon": "btndinokeeperaxe"
+		},
+		{
+			"id": "I0D0",
+			"name": "Dragon Figurine",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"mana"
+			],
+			"tooltip": "+8 Armor\n+100 Mana\n|c005ddf26Equip: Increases the healing you receive from Healing Type effects by 1% for each point of your Armor.|r",
+			"icon": "btndragonfigurine"
+		},
+		{
+			"id": "pgin",
+			"name": "Dragonscale Leggings",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"haste"
+			],
+			"tooltip": "+300 Health\n+7% Haste\n|c005ddf26Equip: Every time you cast a Healing Type ability, you gain a Flame Shield for 4 seconds, granting you 4 armor and causing attackers to take 60 damage every time they attack you.|r",
+			"icon": "btndragonscaleleggings"
+		},
+		{
+			"id": "ram2",
+			"name": "Dream Catcher",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"spell-damage-reduction",
+				"mana-regen"
+			],
+			"tooltip": "+10 to Primary Attribute\n+15% Spell Damage Reduction\n+5 Mana per 5 seconds\n|c005ddf26Equip: Brushes off Stun, Curse, Sleep and Root effects 4 times per second.|r\n|c00eccf11\"Such trinkets are common accessory to many tribal societies. Few believe in their powers, but those who do are rewarded.\"|r",
+			"icon": "btndreamcatcher"
+		},
+		{
+			"id": "I07D",
+			"name": "Dreamweaver's Headpiece",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"haste",
+				"mana"
+			],
+			"tooltip": "+8 to Primary Attribute\n+5% Haste\n+100 Mana\n|c005ddf26Equip: Increases the amount of health restored by Healing Type effects by 8.|r",
+			"icon": "btndreamweaverhelm"
+		},
+		{
+			"id": "I0UH",
+			"name": "Earthliving Weapon",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"healing-power"
+			],
+			"tooltip": "+22% Attack Speed\n+10% Healing Power\n|c005ddf26Equip: Your attacks restore 10 health plus additional 20% of Primary Attribute and 3% of your maximum mana to the lowest health Hero. This is a Healing Type effect.|r\n|c00eccf11\"A primitive weapon imbued with shamanistic blessing.\"|r",
+			"icon": "btnearthlivingweapon"
+		},
+		{
+			"id": "I0D7",
+			"name": "Emerald Sword",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"luck"
+			],
+			"tooltip": "+20% Attack Speed\n+10% Luck\n|c005ddf26Equip: Your attacks have chance equal to your Luck to cause 150 |cff83d5fcSpell|c005ddf26 damage.|r\n|c00eccf11\"For the glory, the power, to win the Black Lord, I will search for the Emerald Sword!\"|r",
+			"icon": "btnemeraldsword"
+		},
+		{
+			"id": "I068",
+			"name": "Eredar Skull",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"spell-damage-reduction",
+				"potency"
+			],
+			"tooltip": "+150 Health\n+15% Spell Damage Reduction\n+5 Potency\n|c005ddf26Use: Converts 200 health into 200 mana. (Cooldown: 20 seconds)|r",
+			"icon": "btneredarskull"
+		},
+		{
+			"id": "I072",
+			"name": "Eredar's Grasp",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"intelligence",
+				"haste",
+				"attack-speed"
+			],
+			"tooltip": "+7 Intelligence\n+7% Haste\n+14% Attack Speed\n|c005ddf26Equip: Your attacks have |cff33937f25%|c005ddf26 chance to cause 75 damage to the target, increased by amount equal to 4% of maximum mana. This is a Magical Type effect.|r",
+			"icon": "btndoom"
+		},
+		{
+			"id": "I0D4",
+			"name": "Eversong Defender",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"mana"
+			],
+			"tooltip": "+12 Strength\n+120 Mana\n|c005ddf26Equip: Whenever your hero gets attacked, there is |cff33937f5%|c005ddf26 chance to invoke a holy flash that heals him for amount equal to 8% of his maximum mana.\n|c005ddf26Equip: Grants you and nearby allies Devotion Aura, which increases Armor by 5. Auras with the same name do not stack.|r\n|c00eccf11\"A mighty blood elven shield bound with holy powers. It's very possible that it was brought here with the blood elven expedition years ago.\"|r",
+			"icon": "btnsanctuary"
+		},
+		{
+			"id": "I0UI",
+			"name": "Explorer's Pack",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"magic-find"
+			],
+			"tooltip": "+40% Magic Find\n|c00eccf11\"Filled with excavation and utility tools, this pack is all one would need to hunt for hidden treasures!\"|r",
+			"icon": "btnexplorerspack"
+		},
+		{
+			"id": "I09F",
+			"name": "Frostwolf Insignia",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"attack-speed",
+				"mana"
+			],
+			"tooltip": "+10% Pet Damage\n+12% Attack Speed\n+150 Mana\n|c005ddf26Equip: Attacks of your summons Chill the target for 2,5 seconds, reducing Attack Speed by 25% and Movement Speed by 50%. If the target is already Chilled, their attacks will have |cff33937f20%|c005ddf26 chance to trigger this effect instead.\n|c005ddf26Equip: Chilled enemies deal 10% less damage.|r",
+			"icon": "btnfrostwolf-insignia"
+		},
+		{
+			"id": "I0DQ",
+			"name": "Frozen Crystal",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana"
+			],
+			"tooltip": "+220 Mana\n|c005ddf26Use: Blasts a targeted enemy unit dealing 200 damage to it and 100 damage to other nearby enemies. Affected targets are Chilled and have 50% reduced movement speed 25% reduced attack speed for 3 seconds. (Cooldown: 75 seconds)|r\n|c005ddf26Equip: Reduces damage taken from attacks by 11.|r",
+			"icon": "btnfrozencrystal"
+		},
+		{
+			"id": "I0TO",
+			"name": "Gaze of Anubisath",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"haste",
+				"all-stats"
+			],
+			"tooltip": "+10% Haste\n+6 All Stats\n|c005ddf26Equip: Your spellcasts have |cff33937f1%|c005ddf26 chance of either killing you or granting you 1 ESC Point.|r",
+			"icon": "btngazeanubisath"
+		},
+		{
+			"id": "nflg",
+			"name": "General's Warhelm",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor"
+			],
+			"tooltip": "+7 Armor\n|c005ddf26Equip: Units affected by Endurance Aura heal you for amount equal to 50% of your Armor every time they attack. Does 25% healing when triggered by non-hero units and is a Healing Type effect.|r\n|c005ddf26Equip: Grants you and nearby allies Endurance Aura, which increases Attack Speed by 12% and Movement Speed by 10%. Auras with the same name do not stack.|r",
+			"icon": "btngeneralwarhelm"
+		},
+		{
+			"id": "I0CZ",
+			"name": "Giantsbane",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"health-regen"
+			],
+			"tooltip": "+30 Damage\n+5 Health per second\n|c005ddf26Equip: Increases all damage dealt by 0,75% per point of Armor of the target.|r",
+			"icon": "btntear"
+		},
+		{
+			"id": "I0IM",
+			"name": "Gloves of Faerie Touch",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"healing-power",
+				"intelligence",
+				"all-stats"
+			],
+			"tooltip": "+8% Healing Power\n+6 Intelligence\n+4 All Stats\n|c005ddf26Equip: Absorbs a negative spell effect cast on you. (Cooldown: 30 seconds)|r\n|c005ddf26Equip: Causes your spells that target a friendly unit to additionally restore 30 mana to the target. Does not work on self.|r",
+			"icon": "btnglovesfaerietouch"
+		},
+		{
+			"id": "sbok",
+			"name": "Goblin Hand Cannon",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"all-stats"
+			],
+			"tooltip": "+23% Attack Speed\n+4 All Stats\n|c005ddf26Equip: Your Basic Attacks have 15% chance to Stun your opponent for 1 second.|r\n|c005ddf26Equip: Your attacks deal 15% more damage to enemies that are standing still.|r",
+			"icon": "btngoblinhandcannon"
+		},
+		{
+			"id": "I04H",
+			"name": "Goredrinker",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"lifesteal",
+				"mastery"
+			],
+			"tooltip": "+20% Attack Speed\n+10% Lifesteal\n+8 Mastery\n|c005ddf26Equip: Causes lifesteal to also leech 0,5% of the target's maximum health. This healing cannot exceed 3% of your maximum Health.|r",
+			"icon": "btngoredrinker"
+		},
+		{
+			"id": "sor4",
+			"name": "Gurubashi Warcrown",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"healing-power",
+				"mastery",
+				"all-stats"
+			],
+			"tooltip": "+12% Healing Power\n+8 Mastery\n+2 All Stats\n|c005ddf26Equip: Your Healing Type effects restore mana to their target equal to 1% of the healed amount.|r\n|c00eccf11\"A traditional mask worn by Gurubashi high priests during combat.\"|r",
+			"icon": "btngurubashiwarcrown"
+		},
+		{
+			"id": "sor3",
+			"name": "Hand of Hatred",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute"
+			],
+			"tooltip": "+15 to Primary Attribute\n|c005ddf26Equip: While you are the player that has dealt the least amount of total damage among your teammates, you deal 20% increased damage from all sources. If you are the only player in the game, you gain 5% bonus damage from all sources instead.|r\n|c00eccf11\"Let the hate flow through you.\"|r",
+			"icon": "btnhandhatred"
+		},
+		{
+			"id": "I07P",
+			"name": "Harness of Beyond",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"intelligence"
+			],
+			"tooltip": "+30 Intelligence\n-10 Strength\n|c005ddf26Equip: Your abilities have their base cooldown reduced by 8%.|r\n|c00eccf11\"Power has a price...\"|r",
+			"icon": "btnharnessofbeyond"
+		},
+		{
+			"id": "I0CW",
+			"name": "Heart of Darkness",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"all-stats"
+			],
+			"tooltip": "+300 Health\n+5 All Stats\n|c005ddf26Use: Converts 200 health into 200 mana. (Cooldown: 20 seconds)|r",
+			"icon": "btnheartofsearinox"
+		},
+		{
+			"id": "I083",
+			"name": "Heavenly Shoulderpads",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"healing-power",
+				"health",
+				"mana"
+			],
+			"tooltip": "+20% Healing Power\n+150 Health\n+50 Mana\n|c00eccf11\"You faith shall be rewarded.\"|r",
+			"icon": "btnheavenlyshoulderpads"
+		},
+		{
+			"id": "I07R",
+			"name": "Hellcleaver",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"haste"
+			],
+			"tooltip": "+23 Damage\n+11% Haste\n|c00eccf11\"A lightweight and razor sharp orcish weapon. Extremely deadly in the hands of a skilled warrior.\"|r",
+			"icon": "btnhellcleaver"
+		},
+		{
+			"id": "I07N",
+			"name": "Holy Scepter",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"spell-damage-reduction",
+				"haste"
+			],
+			"tooltip": "+200 Health\n+8% Spell Damage Reduction\n+6% Haste\n|c005ddf26Equip: Your spellcasts restore 2% of your maximum health.|r",
+			"icon": "btnscepterofmastery"
+		},
+		{
+			"id": "tgrh",
+			"name": "Hood of Dark Deeds",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana"
+			],
+			"tooltip": "+200 Mana\n-5 Armor\n|c005ddf26Equip: Increases damage dealt by Magical and Physical Type effects by 20%.|r",
+			"icon": "btnhooddarkdeeds"
+		},
+		{
+			"id": "I08E",
+			"name": "Horn of the Skies",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"intelligence",
+				"healing-power"
+			],
+			"tooltip": "+10 Intelligence\n+10% Healing Power\n|c005ddf26Use: Throws an enemy unit into the air, making it untargetable and unable to move or cast spells for 5 seconds. (Cooldown: 60 seconds)|r\n|c005ddf26Equip: Provides 30% increased base mana regeneration.|r",
+			"icon": "btnhornoffog"
+		},
+		{
+			"id": "I0NL",
+			"name": "Huntmaster's Sigil",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"mana",
+				"health-regen"
+			],
+			"tooltip": "+10% Pet Damage\n+120 Mana\n+4 Health per second\n|c005ddf26Equip: Every time you summon a unit, it will spawn with permanent bonus 15% Attack Speed.|r",
+			"icon": "btnhuntmaster-s-sigil"
+		},
+		{
+			"id": "lgdh",
+			"name": "Ice Cleaver",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"mana",
+				"armor"
+			],
+			"tooltip": "+18% Attack Speed\n+120 Mana\n+2 Armor\n|c005ddf26Equip: Your attacks have |cff33937f18%|c005ddf26 chance to cause an Ice Nova that Chills nearby enemies for 4 seconds.|r\n|c005ddf26Equip: Chilling enemies causes Magical damage equal to 3% of maximum Mana.|r\n|c005ddf26Equip: Freezing enemies causes Magical damage equal to 6% of maximum Mana.|r",
+			"icon": "btnicecleaver"
+		},
+		{
+			"id": "I0HY",
+			"name": "Idol of the Forest",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"health"
+			],
+			"tooltip": "+10 to Primary Attribute\n+220 Health\n|c005ddf26Use: Boosts the armor of all nearby friendly units by 10 for 15 seconds. (Coolown: 60 seconds)|r\n|c005ddf26Equip: Grants you and nearby allies Healing Aura, which regenerates 10 Health per second. Auras with the same name do not stack.|r",
+			"icon": "btnnaturesblessing"
+		},
+		{
+			"id": "I0IO",
+			"name": "Illidari Warbands",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"luck",
+				"mastery",
+				"potency"
+			],
+			"tooltip": "+5% Luck\n+8 Mastery\n+3 Potency\n|c005ddf26Equip: Deals 20 |cff83d5fcSpell|c005ddf26 damage per second to nearby enemy units.|r",
+			"icon": "btnillidariwarbands"
+		},
+		{
+			"id": "arsc",
+			"name": "Immortal Gladiator's Mask",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"health",
+				"armor"
+			],
+			"tooltip": "+10 Mastery\n+150 Health\n+5 Armor\n|c005ddf26Equip: Increases all damage taken while above 40% of maximum health by 15%.|r\n|c005ddf26Equip: Reduces all damage taken by 15% and increases all damage dealt by 15% while at or below 40% of maximum health.|r",
+			"icon": "btnimmortalgladiatormask"
+		},
+		{
+			"id": "I0AC",
+			"name": "Invisibility Cloak",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "+8 All Stats\n|c005ddf26Equip: Provides 70% increased base mana regeneration.|r\n|c005ddf26Use: Causes a targeted friendly unit to become invisible for 10 seconds. Attacks or spells performed by the target will cancel the effect. (40 seconds cooldown)|r\n|c00eccf11\"Endures eternally, giving constant and impenetrable concealment, no matter what spells are cast at it.\"|r",
+			"icon": "btninvisibilitycloak"
+		},
+		{
+			"id": "I0H9",
+			"name": "Jade Wolf Statue",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"luck",
+				"health-regen"
+			],
+			"tooltip": "+9% Luck\n+6 Health per second\n|c005ddf26Equip: Your \"Q\" spellcasts have |cff33937f15%|c005ddf26 chance to grant you 8 Mastery and 4 Armor for 4 seconds.",
+			"icon": "btnjadewolfstatue"
+		},
+		{
+			"id": "I07A",
+			"name": "Jungle Legguards",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health-regen",
+				"agility"
+			],
+			"tooltip": "+8 Health per second\n+8 Agility\n|c005ddf26Equip: Increases your Health Regeneration by 15%.|r\n|c005ddf26Equip: Gives you 12% chance to evade incoming attacks.|r",
+			"icon": "btnjunglelegguards"
+		},
+		{
+			"id": "klmm",
+			"name": "Killmaim",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"lifesteal"
+			],
+			"tooltip": "+28 Damage\n+12% Lifesteal\n|c00eccf11\"When Dethorin found his lady, Allurana, in the arms of another, he went to the Barrens and cried out. An axe burst forth from the sands as if in answer. Dethorin slew Allurana and her lover, then hurled the axe with all his might into the deep dark sea.\"|r",
+			"icon": "btnspiritwalkeradepttraining"
+		},
+		{
+			"id": "I0UG",
+			"name": "Kilt of Anubisath",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"haste",
+				"magic-find",
+				"luck"
+			],
+			"tooltip": "+10% Haste\n+15% Magic Find\n+4% Luck\n|c005ddf26Equip: Spawns a random droppable item at your hero upon dying. Has high chance to spawn a Common Item, moderate chance to spawn an Uncommon Item, low chance to spawn a Rare Item and very low chance to spawn an Epic Item. Magic Find increases the odds of dropping a higher quality item.|r",
+			"icon": "btnkiltanubisath"
+		},
+		{
+			"id": "I0JK",
+			"name": "Lament of the Kaldorei",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana-regen"
+			],
+			"tooltip": "+22 Mana per 5 seconds\n|c005ddf26Equip: Grants you and nearby allies Devotion Aura, which increases Armor by 5. Auras with the same name do not stack.|r\n|c005ddf26Equip: Grants you and nearby allies Thorns Aura, which reflects 10% of any incoming melee damage. Auras with the same name do not stack.|r\n|c005ddf26Equip: Grants you and nearby allies Brilliance Aura, which provides 4 mana per 5 seconds. Auras with the same name do not stack.|r",
+			"icon": "btnbansheeadept"
+		},
+		{
+			"id": "I0J3",
+			"name": "Ledger of Knowledge",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute"
+			],
+			"tooltip": "+13 to Primary Attribute\n|c005ddf26Equip: Provides 95% increased base mana regeneration.|r\n|c005ddf26Equip: Causes spellcasts to refund 7 mana.|r",
+			"icon": "btnledgerknowledge"
+		},
+		{
+			"id": "I0DC",
+			"name": "Legacy of the Hanged",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"luck"
+			],
+			"tooltip": "+6 Armor\n+6% Luck\n|c005ddf26Equip: Dealing damage from any source has |cff33937f2%|c005ddf26 chance to Stun the target for 1,5 seconds.|r\n|c005ddf26Equip: Shoots a toxic blast that deals 25 damage at a nearby enemy unit each second.",
+			"icon": "btnlegacyhanged"
+		},
+		{
+			"id": "I0IH",
+			"name": "Leprechaun Ring",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"luck",
+				"magic-find"
+			],
+			"tooltip": "+10% Luck\n+10% Magic Find\n|c005ddf26Equip: Item drop rates that benefit from Magic Find now also benefit from Luck, multiplicatively.|r",
+			"icon": "btnleprechaunring"
+		},
+		{
+			"id": "btst",
+			"name": "Libram of Void Secrets",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"luck"
+			],
+			"tooltip": "+9 Mastery\n+8% Luck\n|c005ddf26Equip: Spellcasts refund 20% of their mana cost.|r",
+			"icon": "btnlibramvoidsecrets"
+		},
+		{
+			"id": "I08V",
+			"name": "Living Wand",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"intelligence",
+				"health"
+			],
+			"tooltip": "+8 to Primary Attribute\n+8 Intelligence\n+180 Health\n|c005ddf26Equip: Increases the effectiveness of your Healing Type effects by 25% on allies that are below 40% health.|r",
+			"icon": "btnvenomouswand"
+		},
+		{
+			"id": "I0DD",
+			"name": "Majestic Staff of Silvermoon",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"intelligence",
+				"mana-regen"
+			],
+			"tooltip": "+200 Health\n+6 Intelligence\n+9 Mana per 5 seconds\n|c005ddf26Use: Makes the Hero invulnerable to damage for 6 seconds when used. An invulnerable Hero may not be the target of spells or effects. (Cooldown: 80 seconds)\n|c00eccf11\"The royal sorcerers of Silvermoon binded solar energies within the staff to help them in the upcoming Scourge invasion.\"|r",
+			"icon": "btnpriestmaster"
+		},
+		{
+			"id": "I09J",
+			"name": "Manual of Dark Arts",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"intelligence"
+			],
+			"tooltip": "+15 Strength\n+15 Intelligence\n|c005ddf26Use: Summons a vicious Fel Stalker that has Feedback to fight by your side. Lasts 60 seconds. (Cooldown: 80 seconds).|r",
+			"icon": "btnnecromancermaster"
+		},
+		{
+			"id": "I0IC",
+			"name": "Mind Amplifier X-8000",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [],
+			"tooltip": "|c005ddf26Equip: Provides an additional Talent Slot. (Max: 4)|r\n|c00eccf11\"This latest gratest Gnomish invention has a groundbreaking record of 34.86% chance not to fry your brain!\"|r",
+			"icon": "btnmindamplifier"
+		},
+		{
+			"id": "I010",
+			"name": "Mirror Wall",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"mana",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+10 Strength\n+120 Mana\n+15% Spell Damage Reduction\n|c005ddf26Equip: Whenever the wielder gets targeted by an enemy spell, they will reflect 175 |cff83d5fcSpell|c005ddf26 damage at the caster.",
+			"icon": "btnmirrorwall"
+		},
+		{
+			"id": "I0HZ",
+			"name": "Motion-powered Enhancer Cape",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"potency",
+				"movement-speed"
+			],
+			"tooltip": "+8 to Primary Attribute\n+5 Potency\n+20 Movement Speed\n|c005ddf26Equip: Increases all damage dealt by 12% while moving. This is a multiplicative increase.|r",
+			"icon": "btnmotionpoweredenhancercape"
+		},
+		{
+			"id": "I06F",
+			"name": "Nathrezim Shiv",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"agility"
+			],
+			"tooltip": "+10 Strength\n+10 Agility\n|c005ddf26Equip: Your attacks restore 10 health and additional amount equal to 1% of your maximum health. This is a Healing Type effect.|r",
+			"icon": "btnnathrezimshiv"
+		},
+		{
+			"id": "I06N",
+			"name": "Nerubian Scales",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"health-regen",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+200 Health\n+5 Health per second\n+10% Spell Damage Reduction\n|c005ddf26Equip: Whenever you get attacked, there is |cff33937f5%|c005ddf26 chance to paralyze the attacker with poison that Stuns them for 1,5 seconds. This Stun's duration cannot be reduced.|r\n|c00eccf11\"Contains an extract of very deadly poison harvested from rare spider species.\"|r",
+			"icon": "btnscaleazjol"
+		},
+		{
+			"id": "I0D3",
+			"name": "Nether Orb",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"potency"
+			],
+			"tooltip": "+15 Damage\n+5 Potency\n|c005ddf26Use: Summons a mighty Voidwalker through the Twisting Nether that lasts 30 seconds and can taunt your opponents. (Cooldown: 120 seconds)|r\n|c00eccf11\"Serves as a power beacon to the Twisting Nether.\"|r",
+			"icon": "btnorbofdarkness"
+		},
+		{
+			"id": "I0TM",
+			"name": "Netherspike",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"critical-strike"
+			],
+			"tooltip": "+5% Critical Strike\n|c005ddf26Equip: Your Magical Type effects benefit from Critical Strike chance and Critical Strike modifiers, allowing them to be Critical, dealing 50% more damage, but will not trigger effects that activate on Critical Strikes.|r",
+			"icon": "btnnetherspike"
+		},
+		{
+			"id": "I0FU",
+			"name": "Nightborne Scepter",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"attack-speed"
+			],
+			"tooltip": "+12 to Primary Attribute\n+8% Attack Speed\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 12%.|r\n|c005ddf26Equip: Grants you and nearby allies Brilliance Aura, which provides 4 mana per 5 seconds. Auras with the same name do not stack.|r",
+			"icon": "btnscepterofconjuration"
+		},
+		{
+			"id": "I0EQ",
+			"name": "Northsea Anchor",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"strength",
+				"armor"
+			],
+			"tooltip": "+18 Damage\n+6 Strength\n+4 Armor\n|c005ddf26Use: Activate to anchor yourself to the ground, reducing your Movement Speed to minimum and the damage you take from all sources by 25% but increasing your Attack Damage by 50% for 8 seconds. (Cooldown: 20 seconds)|r",
+			"icon": "btnnorthseaanchor"
+		},
+		{
+			"id": "I0JL",
+			"name": "Oblivion's Edge",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"haste"
+			],
+			"tooltip": "+10 Mastery\n+10% Haste\n|c005ddf26Equip: Your spellcasts that target an enemy unit apply a Curse on it that causes it to miss 100% of its attacks for 2,5 seconds.|r",
+			"icon": "btnobliterate"
+		},
+		{
+			"id": "I0GT",
+			"name": "Ocean Chestplate",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"mana"
+			],
+			"tooltip": "+4 Armor\n+200 Mana\n|c005ddf26Equip: Restores 0,5% of your maximum mana each second, while your mana percentage is lower than your health percentage.|r",
+			"icon": "btnoceanplate"
+		},
+		{
+			"id": "war2",
+			"name": "Ogre Warclub",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength"
+			],
+			"tooltip": "+30 Strength\n-10 Intelligence\n|c005ddf26Equip: Your Basic Attacks have 15% chance to Stun your opponent for 1 second.|r\n|c00eccf11\"You don't need lots of brains to hit hard.\"|r",
+			"icon": "btnorgrebonecrusher"
+		},
+		{
+			"id": "I00C",
+			"name": "Orb of Light",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"mana"
+			],
+			"tooltip": "+250 Health\n+100 Mana\n|c005ddf26Equip: Causes your Healing Type spellcasts to additionally restore 7% of the missing health of all nearby allied units.|r\n|c00eccf11\"This orb was placed on a huge pedestal in a ritual room. Thanks to its great powers, the pedestal was destroyed, but the orb is untouched.\"|r",
+			"icon": "btnheartofaszune"
+		},
+		{
+			"id": "I007",
+			"name": "Phantom's Blade",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"attack-speed",
+				"agility"
+			],
+			"tooltip": "+20 Damage\n+9% Attack Speed\n+4 Agility\n|c005ddf26Equip: Causes your attacks to reduce the armor of the target by 3. (Buff Placer, Orb Effect)|r",
+			"icon": "btnsinisterstrike"
+		},
+		{
+			"id": "I00L",
+			"name": "Pipe of Deew",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana"
+			],
+			"tooltip": "+200 Mana\n|c005ddf26Equip: Reduces the cooldowns of all abilities by 1,5 seconds.|r\n|c005ddf26Equip: Your spellcasts have 15% chance to stun you for 2 seconds.|r\n|c00eccf11\"Pass it around.\"|r",
+			"icon": "btnpipeofinsight2"
+		},
+		{
+			"id": "I0F2",
+			"name": "Plasma-Core Belt",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+200 Mana\n+20% Spell Damage Reduction\n|c005ddf26Equip: Attacks against you restore 3 mana.|r",
+			"icon": "btnplasmacorebelt"
+		},
+		{
+			"id": "I0HH",
+			"name": "Progenitor Mallet",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"all-stats"
+			],
+			"tooltip": "+7 to Primary Attribute\n+7 All Stats\n|c005ddf26Equip: Increases all non-classified damage dealt by your Hero by 50%, multiplicatively. Non-classified damage appears as white floating text.|r\n|c005ddf26Equip: Reduces all other damage by 50%, multiplicatively.|r\n|c00eccf11\"This weapon emits an otherworldly energy that makes you wonder if it was even meant for mortal hands.\"|r",
+			"icon": "btnprogenitormallet"
+		},
+		{
+			"id": "tmsc",
+			"name": "Progenitor Orb",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats"
+			],
+			"tooltip": "+10 All Stats\n|c005ddf26Equip: Increases any damage dealt by 0,25% per point of your lowest Attribute.|r\n|c00eccf11\"This device predates life on Azeroth. Its purpose is incomprehensible to you, but holding it makes every cell of your body feel enhanced.\"|r",
+			"icon": "btnprogenitororb"
+		},
+		{
+			"id": "I0C9",
+			"name": "Qiraji Talisman",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"mastery",
+				"haste",
+				"attack-damage",
+				"armor",
+				"potency",
+				"mana"
+			],
+			"tooltip": "+5 All Stats\n+6 Mastery\n+7% Haste\n+12 Damage\n+3 Armor\n+3 Potency\n+65 Mana\n|c00eccf11\"The relics of Ahn'Quiraj are rumoured to have been touched by C'thun itself.\"|r",
+			"icon": "btnquirajitalisman"
+		},
+		{
+			"id": "I039",
+			"name": "Radiation Gauntlets",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"health-regen",
+				"armor"
+			],
+			"tooltip": "+6 Potency\n+5 Health per second\n+2 Armor\n|c005ddf26Equip: Affects enemies within 500 range with Radiation Aura, which causes them to take 25 damage every 1,25 seconds.|r\n|c00eccf11\"A prototype armor created by Goblin Engineers. They are all dead by the way.\"|r",
+			"icon": "btnradiationgauntlets"
+		},
+		{
+			"id": "I0D9",
+			"name": "Robes of Azshara",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+220 Mana\n+10% Spell Damage Reduction\n|c005ddf26Equip: Causes you to restore mana equal to 1% of damage dealt.|r\n|c00eccf11\"The presence of these royal robes within the city indicate that the Queen of the Night Elves had visited this place centuries ago.\"|r",
+			"icon": "btnrobe-of-azshara"
+		},
+		{
+			"id": "I0C4",
+			"name": "Sacred Claymore",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"health"
+			],
+			"tooltip": "+24% Attack Speed\n+200 Health\n|c005ddf26Equip: Increases the healing you receive from Healing Type effects by 15%.|r",
+			"icon": "btntransmute"
+		},
+		{
+			"id": "I00N",
+			"name": "Sanguine Gaze",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"health"
+			],
+			"tooltip": "+12 Damage\n+300 Health\n|c005ddf26Equip: Stores any damage dealt, except damage dealt by this item. Upon reaching 6000 stored damage, blood magic unleashes it, dealing 4% of the stored amount as |cff83d5fcspell|c005ddf26 damage to all enemies within 500 range.|r",
+			"icon": "btnsanguinegaze"
+		},
+		{
+			"id": "I02P",
+			"name": "Scepter of Azjol-Nerub",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"mana"
+			],
+			"tooltip": "+7 Potency\n+150 Mana\n|c005ddf26Use: Summons a nerubian warrior to fight by your side for 35 seconds. (80 seconds cooldown)|r\n|c00eccf11\"A magical staff that was used to repel intruders that tried to enter the underground kingdom by shooting magic blasts at them.\"|r",
+			"icon": "btnrodofthefaceless"
+		},
+		{
+			"id": "pomn",
+			"name": "Seal of Anubisath",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"mana"
+			],
+			"tooltip": "+10 All Stats\n+100 Mana\n|c005ddf26Equip: Upon dying, Anubisath avenges your death by dealing 4000 |cff83d5fcSpell|c005ddf26 damage to the killer.|r\n|c005ddf26Equip: You can gain Experience while dead and gaining Experience has unlimited range.|r",
+			"icon": "btnsealanubisath"
+		},
+		{
+			"id": "I074",
+			"name": "Seal of Vampirism",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"potency"
+			],
+			"tooltip": "+200 Health\n+6 Potency\n|c005ddf26Equip: Dealing damage from any source has |cff33937f3%|c005ddf26 chance to restore 40 health to your hero. If a summon deals the damage, it will get healed instead.|r",
+			"icon": "btnsealvampirism"
+		},
+		{
+			"id": "I09X",
+			"name": "Seal of the Black Empire",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"mana"
+			],
+			"tooltip": "+300 Health\n+80 Mana\n|c005ddf26Equip: Taking damage has |cff33937f25%|c005ddf26 chance to grant you 1 Mastery, up to a maximum of 20. This bonus resets upon leaving combat.|r",
+			"icon": "btnsealofblackempire"
+		},
+		{
+			"id": "I0VG",
+			"name": "Searing Wand",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"all-stats"
+			],
+			"tooltip": "+6 Potency\n+4 All Stats\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 10%.|r",
+			"icon": "btnsearingwand"
+		},
+		{
+			"id": "I0J7",
+			"name": "Sen'jin's Tiki",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"haste"
+			],
+			"tooltip": "+10 Mastery\n+10% Haste\n|c005ddf26Use: Drops a ward that restores 3% of maximum health to nearby friendly units for 30 seconds. Does not stack with other healing Auras. (Cooldown: 100 seconds)|r\n|c005ddf26Equip: Provides 40% increased base mana regeneration.|r",
+			"icon": "btnsenjintiki"
+		},
+		{
+			"id": "srtl",
+			"name": "Serathil",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"attack-speed"
+			],
+			"tooltip": "+20 Damage\n+22% Attack Speed\n|c00eccf11\"This weapon was crafted on Draenor for Kash'drakor and used in the Blood River war that ended with the annihilation of the Dark Scar clan. Nazgrel is the last living relative of Kash'drakor.\"|r",
+			"icon": "btnorcmeleeupthree"
+		},
+		{
+			"id": "I07C",
+			"name": "Shado-Pan Faceguard",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"mastery"
+			],
+			"tooltip": "+5 All Stats\n+9 Mastery\n|c005ddf26Equip: Gives you 13% chance to evade incoming attacks.|r\n|c005ddf26Equip: Whenever you evade an attack, you deal 100 |cff83d5fcSpell|c005ddf26 damage to the attacker and Taunt all enemies in 400 range for 4 seconds.|r",
+			"icon": "btnshadopanfaceguard"
+		},
+		{
+			"id": "I03C",
+			"name": "Shard of Infinity",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"mana-regen",
+				"health-regen"
+			],
+			"tooltip": "+10 to Primary Attribute\n+8 Mana per 5 seconds\n+5 Health per second\n|c005ddf26Equip: Reduces the cooldowns of all abilities by 0,5 seconds.|r",
+			"icon": "btnshardofinfinity"
+		},
+		{
+			"id": "I0TN",
+			"name": "Sheep Stick",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"potency"
+			],
+			"tooltip": "+11 Mastery\n+5 Potency\n|c005ddf26Use: Spawns 3 Sheep within a targeted area that explode after 1,5 - 3 seconds, dealing 200 damage to all enemies in 250 range. Up to 3 additional Sheep can spawn, each with |cff33937f40%|c005ddf26 spawn chance. Sheep damage has |cff33937f25%|c005ddf26 chance to Stun for 1 second. (Cooldown: 60 seconds)|r\n|c00eccf11\"Baa.\"|r",
+			"icon": "btnsheepstick"
+		},
+		{
+			"id": "I0B5",
+			"name": "Shield of Death",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"armor",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+6 Mastery\n+5 Armor\n+15% Spell Damage Reduction\n|c005ddf26Equip: Attacks against you have |cff33937f8%|c005ddf26 chance to damage the attacker for 125 damage.|r\n|c00eccf11\"This ancient Demonic skull has been equipped with handles, turning it into a powerful shield.\"|r",
+			"icon": "btnshielddeath"
+		},
+		{
+			"id": "I0G3",
+			"name": "Shield of the Deathguard",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"armor"
+			],
+			"tooltip": "+275 Health\n+4 Armor\n|c005ddf26Equip: You take 4% less damage from attacks per debuff on the attacker.|r",
+			"icon": "btnadvancedunholyarmor"
+		},
+		{
+			"id": "rots",
+			"name": "Shugi Staff",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"mana"
+			],
+			"tooltip": "+10 to Primary Attribute\n+110 Mana\n|c005ddf26Use: Summons 4 Mur'gul Tidewarriors to fight for your hero for 45 seconds. (Cooldown: 45 seconds)|r\n|c00eccf11\"Once held by Shugi, the cruel warlord of the murlocs.\"|r",
+			"icon": "btnsceptersea"
+		},
+		{
+			"id": "I0FF",
+			"name": "Shugi's Swimsuit",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"luck",
+				"mana"
+			],
+			"tooltip": "+10% Pet Damage\n+7% Luck\n+70 Mana\n|c005ddf26Equip: The attacks of your summons have |cff33937f10%|c005ddf26 chance to cause 75 damage.|r\n|c00eccf11\"There is no pool party like a Shugi party.\"|r",
+			"icon": "btnshugiswimsuit"
+		},
+		{
+			"id": "modt",
+			"name": "Sigil of the Ancients",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"health-regen"
+			],
+			"tooltip": "+300 Health\n+7 Health per second\n|c005ddf26Equip: Increases your Health Regeneration by amount equal to 1% of your maximum health each second.|r\n|c00eccf11\"Symbolises the great link between the Ancients and the forces of Nature.\"|r",
+			"icon": "btnsigilancients"
+		},
+		{
+			"id": "I02B",
+			"name": "Signet of the Scourge",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"mastery"
+			],
+			"tooltip": "+10 Strength\n+10 Mastery\n|c005ddf26Equip: Increases your Health Regeneration by 15%.|r\n|c005ddf26Equip: Grants you and nearby allies Unholy Aura, which grants by 5 Health per second and 10% Movement Speed. Auras with the same name do not stack.|r",
+			"icon": "btnbonechimes"
+		},
+		{
+			"id": "I00W",
+			"name": "Silverplate Leggings",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"armor"
+			],
+			"tooltip": "+9 All Stats\n+5 Armor\n|c005ddf26Equip: Reduces the damage taken from Chaos Attacks by 15%.|r\n|c00eccf11\"Fear not child, as the armor of each and every fighter of the Silver Hand is impenetrable by the forces of Evil.\"|r",
+			"icon": "btnsilverplateleggings"
+		},
+		{
+			"id": "ram1",
+			"name": "Sinister Deathblade",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed",
+				"attack-damage",
+				"haste"
+			],
+			"tooltip": "+20% Attack Speed\n+10 Damage\n+5% Haste\n|c005ddf26Equip: Your attacks have |cff33937f6%|c005ddf26 chance to stab the target with darkness, dealing Attrition damage equal to 150% of your Attack Damage. This effect is registered as a Chaos type basic attack. As such it gains all benefits of basic attacks.|r\n|c005ddf26Equip: You take 20% more |cff83d5fcSpell|c005ddf26 damage.|r",
+			"icon": "btnsinisterdeathblade"
+		},
+		{
+			"id": "I071",
+			"name": "Skull of Ravius",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"health"
+			],
+			"tooltip": "+11 to Primary Attribute\n+200 Health\n|c005ddf26Equip: Each spellcast causes |cff83d5fcspell|c005ddf26 damage equal to 35% of your Primary Attribute to enemies within 500 range.|r\n|c00eccf11\"Once belonged to a powerful skeletal necromancer.\"|r",
+			"icon": "btnsacrificialskull"
+		},
+		{
+			"id": "I05B",
+			"name": "Sorceress Power Staff",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"haste",
+				"mana"
+			],
+			"tooltip": "+14% Haste\n+100 Mana\n|c005ddf26Use: Restores 200 mana to the hero when used. (40 seconds cooldown)|r",
+			"icon": "btnstaffofnegation"
+		},
+		{
+			"id": "olig",
+			"name": "Soulchain Talisman",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"haste"
+			],
+			"tooltip": "+12 Mastery\n+8% Haste\n|c005ddf26Use: Binds a targeted enemy unit to this item. (Cooldown: 20 seconds)|r\n|c005ddf26Equip: Whenever you cast a spell, the bound unit takes 50 damage. Each point of Mastery increases the damage dealt by 10%.|r",
+			"icon": "btnsoulchaintalisman"
+		},
+		{
+			"id": "I0D5",
+			"name": "Soulcrown",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"haste",
+				"armor"
+			],
+			"tooltip": "+170 Mana\n+7% Haste\n+3 Armor\n|c005ddf26Equip: While above 75% of maximum mana, you benefit from 10% Haste.|r",
+			"icon": "btnsoulcrown"
+		},
+		{
+			"id": "tlum",
+			"name": "Spellbinder's Vest",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"mastery"
+			],
+			"tooltip": "+275 Health\n+7 Mastery\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 5% plus additional amount equal to 50% of Mastery.|r",
+			"icon": "btnspellbindervest"
+		},
+		{
+			"id": "I0UM",
+			"name": "Spellbreaker's Shield",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"spell-damage-reduction",
+				"attack-speed"
+			],
+			"tooltip": "+200 Health\n+10% Spell Damage Reduction\n+10% Attack Speed\n|c005ddf26Equip: Reduces |cff83d5fcSpell|c005ddf26 damage by 10.|r\n|c005ddf26Equip: Your attacks remove all positive buffs from enemy units.|r",
+			"icon": "btnspellbreakersshield"
+		},
+		{
+			"id": "I0VF",
+			"name": "Spinecord Spear",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"haste"
+			],
+			"tooltip": "+6 Potency\n+8% Haste\n|c005ddf26Equip: Increases the damage dealt by Physical Type effects by 10%.|r",
+			"icon": "btnspinecordspear"
+		},
+		{
+			"id": "I07X",
+			"name": "Staff of the Emerald Keeper",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"healing-power",
+				"mana-regen",
+				"health"
+			],
+			"tooltip": "+10% Healing Power\n+10 Mana per 5 seconds\n+120 Health\n|c005ddf26Equip: Whenever you overheal a hero unit with your Healing Type effects, it will receive the Emerald Touch buff for 8 seconds which grants 20% Attack Speed and 15% Movement Speed. Cannot occur on units that are already full on health.|r",
+			"icon": "btnstaffgrovekeeper"
+		},
+		{
+			"id": "I08N",
+			"name": "Stillheart Elixir",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"health"
+			],
+			"tooltip": "+7 All Stats\n+200 Health\n|c005ddf26Use: Restores 500 health when used. (40 seconds cooldown)|r",
+			"icon": "btnsnazzypotion"
+		},
+		{
+			"id": "I0GL",
+			"name": "Stone of Jordan",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"all-stats",
+				"armor"
+			],
+			"tooltip": "+10 All Stats\n+4 Armor\n|c005ddf26Equip: All damage dealt by your hero is increased by 25% against bosses.|r\n|c00eccf11\"The Stone of Jordan is far more valuable than its appearance would suggest. Men have given much to possess it.\"|r",
+			"icon": "btnstoneofjordan"
+		},
+		{
+			"id": "I0CX",
+			"name": "Stormforged Axe",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"attack-speed"
+			],
+			"tooltip": "+12 Damage\n+20% Attack Speed\n|c005ddf26Equip: Grants your attacks 20% chance to release a Chain Lightning that deals 250 damage to up to 4 units. Each jump reduces damage dealt by 10%. (Orb Effect)|r",
+			"icon": "btnstormforged-axe"
+		},
+		{
+			"id": "sor8",
+			"name": "Sulfuron Hammer",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"strength",
+				"attack-speed"
+			],
+			"tooltip": "+10 to Primary Attribute\n+10 Strength\n+10% Attack Speed\n|c005ddf26Equip: Deals 20 |cff83d5fcSpell|c005ddf26 damage per second to nearby enemy units.|r",
+			"icon": "btnsulfuronhammer"
+		},
+		{
+			"id": "I0GG",
+			"name": "Sword of Blazing Light",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"agility",
+				"health",
+				"mana"
+			],
+			"tooltip": "+12 Agility\n+200 Health\n+115 Mana\n|c005ddf26Use: Makes the Hero invulnerable to damage for 6 seconds when used. An invulnerable Hero may not be the target of spells or effects. (Cooldown: 80 seconds)",
+			"icon": "btnswordblazinglight"
+		},
+		{
+			"id": "I0BC",
+			"name": "The Blockade",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [],
+			"tooltip": "|c005ddf26Equip: Reflects 10% of the incoming melee damage.|r\n|c005ddf26Equip: Reduces damage taken from attacks by 22.|r\n|c005ddf26Equip: Grants you and nearby allies Devotion Aura, which increases Armor by 5. Auras with the same name do not stack.|r",
+			"icon": "btntheblockade"
+		},
+		{
+			"id": "fgrd",
+			"name": "The Darkglaive",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"haste",
+				"agility"
+			],
+			"tooltip": "+12 to Primary Attribute\n+8% Haste\n+6 Agility\n|c005ddf26Equip: Increases the damage dealt by Magical Type effects by 30%.|r\n|c005ddf26Equip: Reduces the effectiveness of Healing Type effects on your hero by 30%.|r",
+			"icon": "btnthedarkglaive"
+		},
+		{
+			"id": "I079",
+			"name": "The Furnace",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"armor",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+10 to Primary Attribute\n+6 Armor\n+20% Spell Damage Reduction\n|c005ddf26Equip: Gain up to 20% increased damage based on your missing health.|r",
+			"icon": "btnthefurnace"
+		},
+		{
+			"id": "flag",
+			"name": "The Hive Ring",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"haste",
+				"armor"
+			],
+			"tooltip": "+14% Pet Damage\n+9% Haste\n+4 Armor\n|c005ddf26Equip: Your spellcasts have |cff33937f20%|c005ddf26 chance to increase the attack damage of all nearby summons by 30% for 10 seconds.|r",
+			"icon": "btnthehivering"
+		},
+		{
+			"id": "I0IA",
+			"name": "The Shadow Seal",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"mana",
+				"pet-damage"
+			],
+			"tooltip": "+200 Health\n+140 Mana\n+10% Pet Damage\n|c005ddf26Equip: Affects enemies within 400 range with Dread Aura which reduces armor by 2.|r",
+			"icon": "btntheshadowseal"
+		},
+		{
+			"id": "I0A8",
+			"name": "The Soul Collector",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"mastery"
+			],
+			"tooltip": "+100 Mana\n+5 Mastery\n|c005ddf26Equip: Killing an enemy unit resets your cooldowns. Does not function for Lesser Creatures.|r\n|c00eccf11\"Such powers are considered forbidden by many societies.\"|r",
+			"icon": "btnsoulcollector"
+		},
+		{
+			"id": "I0D2",
+			"name": "The White Ram",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"haste",
+				"health-regen"
+			],
+			"tooltip": "+20 Damage\n+8% Haste\n+5 Health per second\n|c005ddf26Equip: Your next attack within 4 seconds of casting a spell will cause damage equal to 125% of your Attack Damage. This is a Physical Type effect.|r\n|c00eccf11\"Legends speak of a black warrior wielding a legendary white weapon. But no one has ever seen him.\"|r",
+			"icon": "btnthewhiteram"
+		},
+		{
+			"id": "I0DF",
+			"name": "The Zircon Star",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"haste"
+			],
+			"tooltip": "+13 to Primary Attribute\n+13% Haste\n|c00eccf11\"Produces a quiet hum when placed on the finger.\"|r",
+			"icon": "btnzirconstar"
+		},
+		{
+			"id": "I03O",
+			"name": "Tidebringer",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"agility",
+				"intelligence",
+				"mana-regen"
+			],
+			"tooltip": "+10 Damage\n+10 Agility\n+10 Intelligence\n+5 Mana per 5 seconds\n|c005ddf26Equip: Your attacks have 20% chance to unleash a Water Wave that deals 100 damage to each enemy unit it hits. (Orb Effect)|r",
+			"icon": "btntidebringer"
+		},
+		{
+			"id": "schl",
+			"name": "Tiger's Visage",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"agility"
+			],
+			"tooltip": "+20% Pet Damage\n+10 Agility\n|c005ddf26Equip: Allows your hero to benefit from the effect of the Pet Damage stat at 50% effectiveness. Does not affect damage dealt by summons.|r",
+			"icon": "btntigervisage"
+		},
+		{
+			"id": "gldo",
+			"name": "Timelord's Hood",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"haste"
+			],
+			"tooltip": "+200 Mana\n+6% Haste\n|c005ddf26Equip: Heroes affected by Brilliance Aura benefit from 6% Haste.|r\n|c005ddf26Equip: Grants you and nearby allies Brilliance Aura, which provides 6 mana per 5 seconds. Auras with the same name do not stack.|r",
+			"icon": "btntimelordhood"
+		},
+		{
+			"id": "I025",
+			"name": "Titan's Breastplate",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health"
+			],
+			"tooltip": "+1000 Health\n|c005ddf26Equip: Your health regeneration is disabled.|r\n|c005ddf26Equip: You take 50% less healing from Healing Type effects.|r",
+			"icon": "btntitanbreastplate"
+		},
+		{
+			"id": "I0GD",
+			"name": "Titansteel Greaves",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"strength",
+				"movement-speed"
+			],
+			"tooltip": "+12 Strength\n+35 Movement Speed\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r\n|c005ddf26Equip: Absorbs a negative spell effect cast on you. (Cooldown: 30 seconds)|r",
+			"icon": "btntitansteelgreaves"
+		},
+		{
+			"id": "I0II",
+			"name": "Tol'vir Desert Ring",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"mana"
+			],
+			"tooltip": "+300 Health\n+120 Mana\n|c005ddf26Use: Boosts the armor of all nearby friendly units by 10 for 15 seconds. (Cooldown: 60 seconds)|r\n|c005ddf26Equip: Grants you Sand Aura which reduces the attack speed of enemy units within 800 range by 15%.|r\n|c005ddf26Equip: Your spellcasts refund 12% of their mana cost.|r",
+			"icon": "btntolvirring"
+		},
+		{
+			"id": "tbsm",
+			"name": "Tol'vir Elder's Mask",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"all-stats"
+			],
+			"tooltip": "+6 to Primary Attribute\n+6 All Stats\n|c005ddf26Equip: Affects enemies within 600 range with Pestilence Aura which causes them to lose 20 mana per 5 seconds.|r",
+			"icon": "btntolvireldermask"
+		},
+		{
+			"id": "I0BD",
+			"name": "Topaz Amulet",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"potency",
+				"intelligence",
+				"spell-damage-reduction"
+			],
+			"tooltip": "+6 Potency\n+6 Intelligence\n+8% Spell Damage Reduction\n|c005ddf26Equip: Dealing damage from any source has |cff33937f10%|c005ddf26 chance to restore 3 mana.|r\n|c005ddf26Equip: Grants you and nearby allies Thorns Aura, which reflects 5% of any incoming melee damage. Auras with the same name do not stack.|r",
+			"icon": "btntopazamulet"
+		},
+		{
+			"id": "I0VC",
+			"name": "Tribal Feather Crown",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"healing-power",
+				"haste",
+				"armor"
+			],
+			"tooltip": "+11% Healing Power\n+7% Haste\n+1 Armor\n|c005ddf26Equip: Restoring 250 health plus 75 times your Hero Level from Healing Type effects to another allied Hero grants them Tribal Blessing for 8 seconds, which grants them 12 Mastery.|r",
+			"icon": "btntribalfeathercrown"
+		},
+		{
+			"id": "I0HN",
+			"name": "Tribal Staff",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"healing-power",
+				"health"
+			],
+			"tooltip": "+10 to Primary Attribute\n+8% Healing Power\n+150 Health\n|c005ddf26Equip: Grants you and nearby allies Healing Aura, which increases Health Regeneration by 10. Auras with the same name do not stack.|r\n|c005ddf26Equip: Your spellcasts restore health equal to 25% of your Primary Attribute. This is a Healing Type effect.|r\n|c00eccf11\"Staves of such kind were used by generations of troll spellcasters to complete their magics.\"|r",
+			"icon": "btntribalstaff"
+		},
+		{
+			"id": "I01R",
+			"name": "Trident of Atal'ai",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": "Also drops from Atal'ai",
+			"stats": [
+				"agility",
+				"attack-damage",
+				"attack-speed"
+			],
+			"tooltip": "+12 Agility\n+15 Damage\n+20% Attack Speed\n|c005ddf26Use: Calls forth a water wave towards a targeted location. Deals 300 damage to all units that the wave passes through. (Cooldown: 50 seconds)|r",
+			"icon": "btnnagaweaponup3"
+		},
+		{
+			"id": "I0CY",
+			"name": "Tuskarr Shank",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"critical-strike",
+				"attack-speed"
+			],
+			"tooltip": "+15% Critical Strike\n+24% Attack Speed\n|c005ddf26Equip: Reduces damage taken from attacks by 14.|r\n|c00eccf11\"A traditional tuskarr shank that seems to belong to a tuskarr named Hadeis. Can be used both offensively and defensively to block incoming attacks.\"|r",
+			"icon": "btntuskar-shank"
+		},
+		{
+			"id": "I06V",
+			"name": "Tyr's Guard",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"armor",
+				"mastery"
+			],
+			"tooltip": "+6 Armor\n+10 Mastery\n|c005ddf26Equip: Increases the duration of your Taunting effects by 30%.|r\n|c00eccf11\"The mighty keeper's own creation.\"|r",
+			"icon": "btntyrsshield"
+		},
+		{
+			"id": "I0GX",
+			"name": "Ursal's Mighty Plate",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"health-regen"
+			],
+			"tooltip": "+10 to Primary Attribute\n+8 Health per second\n|c005ddf26Equip: Grants you and nearby allies Thorns Aura, which reflects 10% of any incoming melee damage. Auras with the same name do not stack.|r\n|c005ddf26Equip: Increases the duration of your Taunting effects by 20%.|r",
+			"icon": "btnancientsarmor"
+		},
+		{
+			"id": "I02M",
+			"name": "Vane's Fate",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"primary-attribute",
+				"spell-damage-reduction",
+				"mana-regen"
+			],
+			"tooltip": "+10 to Primary Attribute\n+10% Spell Damage Reduction\n+8 Mana per 5 seconds\n|c005ddf26Equip: Shoots 2 bolts of shadow per second, each dealing 25 |cff83d5fcSpell|c005ddf26 damage at a random nearby enemy.|r\n|c00eccf11\"The horrible deeds of Vane took her to a dark path which slowly but surely consumed her body and soul, until nothing was left but her dark, wicked skull.\"|r",
+			"icon": "btnvanesfate"
+		},
+		{
+			"id": "uflg",
+			"name": "Vial of Arcpower",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mana",
+				"mana-regen"
+			],
+			"tooltip": "+200 Mana\n+7 Mana per 5 seconds\n|c005ddf26Use: Resets the cooldown of your \"Q\" hotkey ability. (Cooldown: 25 seconds)|r",
+			"icon": "btnpotionofomniscience"
+		},
+		{
+			"id": "sor6",
+			"name": "Voidcrystal Vest",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"spell-damage-reduction",
+				"mana"
+			],
+			"tooltip": "+20% Spell Damage Reduction\n+180 Mana\n|c005ddf26Equip: Whenever your hero is attacked, the attacker will lose 4 mana.|r",
+			"icon": "btnvoidcrystalvest"
+		},
+		{
+			"id": "I07Y",
+			"name": "Voidseeker Hood",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"mastery",
+				"intelligence",
+				"armor"
+			],
+			"tooltip": "+15 Mastery\n+5 Intelligence\n+2 Armor\n|c005ddf26Equip: Magical Type damage ignores 2 of the target's Armor.|r",
+			"icon": "btnvoidseekerhood"
+		},
+		{
+			"id": "stre",
+			"name": "Volcanic Shield",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"armor"
+			],
+			"tooltip": "+200 Health\n+5 Armor\n|c005ddf26Equip: Reflects 15% of the incoming melee damage.|r\n|c00eccf11\"Incredibly heated on the outside.\"|r",
+			"icon": "btnblazingshield"
+		},
+		{
+			"id": "I0GE",
+			"name": "Warlord's Battlemask",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"health",
+				"armor"
+			],
+			"tooltip": "+300 Health\n+3 Armor\n|c005ddf26Equip: Taking damage has |cff33937f8%|c005ddf26 chance to give you 28% Attack Speed for 6 seconds.|r",
+			"icon": "btnwarlord-sbattlemask"
+		},
+		{
+			"id": "I0DJ",
+			"name": "Windcutter",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"agility",
+				"attack-speed"
+			],
+			"tooltip": "+10 Agility\n+16% Attack Speed\n|c005ddf26Equip: Causes 10% of the damage dealt by your melee and ranged attacks to splash within 250 range.|r",
+			"icon": "btnbloodfrenzy"
+		},
+		{
+			"id": "I0IJ",
+			"name": "Windseeker",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-damage",
+				"attack-speed",
+				"haste"
+			],
+			"tooltip": "+12 Attack Damage\n+12% Attack Speed\n+6% Haste\n|c005ddf26Equip: Your spellcasts have |cff33937f20%|c005ddf26 chance to grant you 18% Attack Speed for 6 seconds.|r",
+			"icon": "btnwindseeker"
+		},
+		{
+			"id": "I0TY",
+			"name": "Witchcraft Relic",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"pet-damage",
+				"mastery"
+			],
+			"tooltip": "+15% Pet Damage\n+5 Mastery\n|c005ddf26Equip: Whenever your summons attack, the lowest health Hero within 600 range of the summon will restore 12 health plus additional amount equal to 40% of Pet Damage. This is a Healing Type effect.|r\n|c005ddf26Equip: Grants you and nearby allies Endurance Aura, which increases Attack Speed by 12% and Movement Speed by 10%. Auras with the same name do not stack.|r",
+			"icon": "btnwitchcraftrelic"
+		},
+		{
+			"id": "I00Y",
+			"name": "Zandalari Kris",
+			"group": "epic",
+			"rarity": "epic",
+			"classId": null,
+			"source": null,
+			"stats": [
+				"attack-speed"
+			],
+			"tooltip": "+50% Attack Speed\n|c005ddf26Equip: Increases the cooldowns of all abilities by 1 second.|r",
+			"icon": "btnzandalarikris"
+		}
+	]
+}
