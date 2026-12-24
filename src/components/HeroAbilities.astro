@@ -8,7 +8,7 @@ const { lists } = Astro.props;
 const entries = [...new Map(lists.flat().map(entry => [entry.ability.id, entry])).values()];
 ---
 
-<section class="ability-box" aria-labelledby="abilities-heading">
+<section class="ability-box" data-abilities aria-labelledby="abilities-heading">
 	<header><h2 id="abilities-heading">Abilities</h2><span data-current-spec></span></header>
 	<div class="ability-set">
 		<div class="hero-stack">
@@ -18,7 +18,7 @@ const entries = [...new Map(lists.flat().map(entry => [entry.ability.id, entry])
 						<button type="button" class="hero-tile" id={`ability-tile-${position}-${ability.id}`} aria-controls={'ability-' + ability.id}>
 							{ability.hotkey && <kbd><span class="visually-hidden">Key </span>{ability.hotkey}</kbd>}
 							<Icon name={ability.icon} size={48} fallbackLabel={ability.name} />
-							<span>{ability.name}</span>
+							<span class="tile-name">{ability.name}</span>
 						</button>
 					))}
 				</div>

@@ -59,7 +59,7 @@ const statLine = [
 						<button type="button" class="hero-tile" id={`spec-tile-${position}`} aria-controls={specializationAnchor(position)}
 							data-spec-slug={name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}>
 							<Icon name={icon} size={48} fallbackLabel={name} />
-							<span>{name}</span>
+							<span class="tile-name">{name}</span>
 							{description.specializations[name]?.roles && <span set:html={tooltipToHtml(description.specializations[name].roles)} />}
 						</button>
 					))}
@@ -103,11 +103,12 @@ const statLine = [
 </script>
 
 <style>
+	:global(html:not(.js)) .spec-stack section + section { margin-top: var(--space-4); }
 	.hero-page { overflow-wrap: anywhere; }
 	.hero-box { display: grid; grid-template-columns: 346px minmax(0, 1fr) minmax(360px, 400px); margin-bottom: var(--space-3); border: 1px solid var(--color-border); background: var(--color-surface); }
 	.identity { padding: var(--space-3); min-width: 0; }
 	.hero-title { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-	.hero-title h1 { margin: 0; color: var(--color-accent); }
+	.hero-title h1 { margin: 0; color: var(--accent-text); }
 	.hero-title :global(.portrait) { width: 92px; }
 	.off-builds { margin: var(--space-2) 0 0; }
 	.off-builds b, .primary dt { color: var(--color-accent); }

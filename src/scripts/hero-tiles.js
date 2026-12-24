@@ -36,7 +36,7 @@ function initializeHero(hero) {
 		const { next, anchoredSpec, anchoredAbility } = readDestination(specTabs, specPanels, panels, abilityTabs);
 		select(Math.max(0, next), anchoredAbility);
 		if (anchoredSpec >= 0 || anchoredAbility) {
-			requestAnimationFrame(() => (anchoredAbility ?? specPanels[anchoredSpec]).scrollIntoView());
+			showTiles(hero, anchoredAbility);
 		}
 	}
 
@@ -56,6 +56,12 @@ function initializeHero(hero) {
 	for (const event of ['popstate', 'hashchange']) window.addEventListener(event, restore);
 	restore();
 	hero.dataset.ready = '';
+}
+
+// Scroll to the tiles together with the panel they opened.
+function showTiles(hero, isAbility) {
+	const region = isAbility ? hero.querySelector('[data-abilities]') : hero;
+	requestAnimationFrame(() => region.scrollIntoView());
 }
 
 function panelFor(tab) {

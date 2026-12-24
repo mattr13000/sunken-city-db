@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-36 (Steady loading and class colours on hero pages)
+
+- What: Give the page its final shape before the script runs, keep the tiles in view after a link to an ability, and restore the class colour of the hero name.
+- Why: The page showed every panel then collapsed, and search links hid the ability tiles.
+- Next: None.
+
 ## SCDB-36 (Hero page with specialization and ability tiles)
 
 - What: Add specialization and ability tiles, rank-one ability details and a compact stats table to hero pages.
