@@ -41,7 +41,14 @@ export function specializationAnchor(position) {
 	return 'specialization-' + (position + 1);
 }
 
-export function buildSearchIndex(classes, shop, glyphs, iconPath) {
+export function buildSearchIndex({ classes, shop, glyphs }, iconPath, drops = []) {
+	const classNames = new Map(classes.map(({ id, name }) => [id, name]));
+	const dropKinds = {
+		legendary: 'Legendary',
+		unique: 'Unique epic',
+		quest: 'Quest reward',
+		epic: 'Epic drop',
+	};
 	const record = (name, kind, href, icon) => ({ name: tooltipToPlainText(name), kind, href, icon: iconPath(icon) });
 	// Classes come first: results of the same rank keep this order.
 	return [
@@ -67,5 +74,13 @@ export function buildSearchIndex(classes, shop, glyphs, iconPath) {
 		}),
 		...shop.map(entry => record(entry.name, 'Item', 'items/#item-' + entry.id, entry.icon)),
 		...glyphs.map(glyph => record(glyph.name, 'Glyph', 'glyphs/#' + glyph.id, glyph.icon)),
+		...drops.map(drop =>
+			record(
+				drop.name,
+				drop.group === 'class' ? `${classNames.get(drop.classId)} epic` : dropKinds[drop.group],
+				'drops/#item-' + drop.id,
+				drop.icon,
+			),
+		),
 	];
 }

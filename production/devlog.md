@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-33 (Find drops and rewards from search and home)
+
+- What: Add all equipment drops and quest rewards to name search and link the full list from the home Items panel.
+- Why: Let players open a known item directly or browse the full list from home.
+- Next: None.
+
 ## SCDB-32 (Restore the drops page title separator)
 
 - What: Restore the en dash in the drops page title.

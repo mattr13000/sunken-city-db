@@ -4,6 +4,8 @@ A static website listing the 21 playable classes of the Warcraft III map **Sunke
 
 Built with [Astro](https://astro.build) as plain static HTML: one page per class (`/classes/rogue/`), a Mastery overview (`/mastery/`), the glyphs (`/glyphs/`) and the shop items with the in-game combinable filters (`/items/?categories=armor,health&match=any`). Hero pages list abilities, specializations and talents in one table. The glyph page lists every effect in one table with type and text filters. Drops & rewards (`/drops/`) lists 296 items with their full effects and sources, with type, class, stat and text filters.
 
+Site search includes every drop and reward by name and opens the matching row. The home Items panel also links to the full list.
+
 ## Develop
 
 Requires Node.js 22.23.4 or later.
