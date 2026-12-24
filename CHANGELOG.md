@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 2026-12-24
+
+- New hero pages: pick a specialization at the top to see its Mastery, then open its abilities one at a time from a row of icons. This replaces the class filters.
+- Abilities now show their mana cost and cooldown at rank 1.
+- 24 missing abilities added, mostly passives, such as Aspect of the Eagle, Dragon Form, Blood Fury and Presence.
+- New Drops & rewards page: 296 legendaries, epic drops and quest rewards, with their effects and where to get them. Filter by type, class, stat or text.
+- Items: effects, prices and recipes of all shop items are readable in one table, with nothing to open, and a new filter by type.
+- Search now finds drops and quest rewards.
+- Stability and performance improvements.
+
 ## 0.4.1 — 2026-12-22
 
 - Stability and performance improvements.

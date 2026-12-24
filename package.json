@@ -1,6 +1,6 @@
 {
 	"name": "sunken-city-db",
-	"version": "0.4.1",
+	"version": "0.5.0",
 	"private": true,
 	"description": "Static database of the classes, specializations, Mastery effects and talents of the Warcraft III map Sunken City.",
 	"type": "module",
