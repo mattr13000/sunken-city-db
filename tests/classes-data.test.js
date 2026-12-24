@@ -12,6 +12,7 @@ const MINIMUM_TALENTS = 15;
 const MAXIMUM_TALENTS = 18;
 const SPECIALIZATION_REPLACEMENT_COUNT = 21;
 const SPECIALIZATION_COUNT = 59;
+const EXTRA_ABILITY_COUNT = 24;
 const EXTRA_ABILITIES = {
 	warrior: ['A0KS'],
 	paladin: ['A08S', 'A0JL'],
@@ -26,7 +27,7 @@ const EXTRA_ABILITIES = {
 	berserker: ['A0L0', 'A016', 'A004'],
 	'demon-hunter': ['A0CK'],
 	siren: ['A0D2'],
-	priest: ['A0CP'],
+	priest: ['A0CP', 'A0KI', 'A0GS'],
 	mage: ['A04Z'],
 	necromancer: ['A0BS'],
 	'witch-doctor': ['A0QN'],
@@ -125,6 +126,7 @@ describe('class database', () => {
 	});
 
 	it('appends the additional unit abilities and filters stale and generic abilities', () => {
+		expect(Object.values(EXTRA_ABILITIES).flat()).toHaveLength(EXTRA_ABILITY_COUNT);
 		for (const [id, abilityIds] of Object.entries(EXTRA_ABILITIES)) {
 			const added = findClass(id).abilities.slice(-abilityIds.length);
 			expect(added.map(ability => ability.id)).toEqual(abilityIds);

@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from casc import GameStorage  # noqa: E402
-from classes import (append_specialization_abilities, append_unit_abilities, build_class,  # noqa: E402
+from classes import (append_priest_inner_faith, append_specialization_abilities, append_unit_abilities, build_class,  # noqa: E402
                      find_hero_branches, icon_paths, plain, specialization_icon_paths)
 from drops import build_drops  # noqa: E402
 from mpq import MapArchive  # noqa: E402
@@ -53,6 +53,7 @@ def main():
         sys.exit(str(error))
     paths.extend(item['icon'] for item in drops if item['icon'])
     append_unit_abilities(branches, objects)
+    append_priest_inner_faith(branches, script, objects['abilities'])
     spec_icons = specialization_icon_paths(script)
     specialization_paths = list(dict.fromkeys(path for levels in spec_icons.values() for path in levels.values()))
     paths.extend(icon_paths(branches, objects))

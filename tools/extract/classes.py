@@ -53,6 +53,22 @@ def append_unit_abilities(branches, objects):
                     added.append(ability_id)
 
 
+def append_priest_inner_faith(branches, script, abilities):
+    """Include the Inner Faith variants swapped without a specialization effect line."""
+    actions = function_body(script.replace('\r', ''), 'Trig_Specialization_Change_Actions')
+    candidates = re.findall(r"UnitAddAbilityBJ\('([\w]{4})',\s*udg_Hero_Priest\)", actions)
+    priest = next((branch for branch in branches if branch['hero_variable'] == 'udg_Hero_Priest'), None)
+    if priest is None:
+        return
+    added = priest['abilities']
+    for ability_id in candidates:
+        if ability_id in added:
+            continue
+        record = _ability(ability_id, abilities.get(ability_id), {})
+        if record['name'].startswith('Inner Faith: ') and plain(record['tooltip']).strip():
+            added.append(ability_id)
+
+
 def plain(text):
     return COLOR_CODE.sub('', text or '')
 

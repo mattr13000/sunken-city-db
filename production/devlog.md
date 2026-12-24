@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-35 (Complete the Priest Inner Faith variants)
+
+- What: Extract Apotheosis and Shadow Form from the Priest specialization trigger and list each Inner Faith variant in its own specialization.
+- Why: The Priest specialization effects omit the Inner Faith swap, so Holy and Shadow were missing their variants.
+- Next: None.
+
 ## SCDB-35 (Specialization icons, missing abilities, mana and cooldown in the class data)
 
 - What: Extract active specialization icons, append 22 class abilities, and record rank one mana costs and cooldowns.

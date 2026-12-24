@@ -4181,6 +4181,24 @@
 					"icon": "pasatonement",
 					"mana": null,
 					"cooldown": null
+				},
+				{
+					"id": "A0KI",
+					"name": "Inner Faith: Apotheosis",
+					"hotkey": null,
+					"tooltip": "The Priest’s devotion to his faith grants him different powers based on current |cfff6b687Specialization|r:\n\n- |cfff6b687Holy|r: |cffe74d3eApotheosis|r\n- |cfff6b687Discipline|r: |cffe74d3eAtonement|r\n- |cfff6b687Shadow|r: |cffe74d3eShadow Form|r\n\nHeroes always revive after |cffffcc002|r seconds. Overhealing applies |cff9482c9Apotheosis|r on Heroes for |cffffcc006|r seconds, granting |cffffcc0015|r Mastery and |cffffcc005%|r Haste.",
+					"icon": "pasapotheosis",
+					"mana": null,
+					"cooldown": null
+				},
+				{
+					"id": "A0GS",
+					"name": "Inner Faith: Shadow Form",
+					"hotkey": null,
+					"tooltip": "The Priest’s devotion to his faith grants him different powers based on current |cfff6b687Specialization|r:\n\n- |cfff6b687Holy|r: |cffe74d3eApotheosis|r\n- |cfff6b687Discipline|r: |cffe74d3eAtonement|r\n- |cfff6b687Shadow|r: |cffe74d3eShadow Form|r\n\nThe Priest shifts permanently in a Shadow Form which increases the damage dealt by |cff0099ffMagical|r Type effects by |cffffcc0020%|r, multiplicatively, and reduces damage taken by |cffffcc0012%|r, increased to |cffffcc0025%|r for |cff83d5fcSpell|r damage. In addition, |cff9482c9Shadow Word: Pain|r will reduce the damage dealt by affected enemies by |cffffcc0020%|r.",
+					"icon": "passhadowform",
+					"mana": null,
+					"cooldown": null
 				}
 			]
 		},
