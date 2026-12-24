@@ -1,9 +1,8 @@
 // Match reference rows and serialize the filters shared by reference tables.
 import { matchesSearch } from './item-filter.js';
 
-export function matchesRow(row, { q, spec, ...groups }, position) {
+export function matchesRow(row, { q, ...groups }) {
 	return (
-		(!spec || !row.spec || row.spec.includes(position)) &&
 		Object.entries(groups).every(([name, value]) => !value || [row[name]].flat().includes(value)) &&
 		matchesSearch(row.text, q)
 	);
