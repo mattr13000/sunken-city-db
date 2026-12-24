@@ -232,3 +232,37 @@ for (const [, type, body] of glyphGroups) {
 	}
 }
 console.log('Checked one glyph table, all 32 anchors, names, icons, types and map effects.');
+
+const dropsHtml = readFileSync('dist/drops/index.html', 'utf8');
+const dropsTables = [...dropsHtml.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)];
+assert.equal(dropsTables.length, 1, 'Expected one drops table');
+const dropGroups = [...dropsTables[0][1].matchAll(/<tbody\b[^>]*data-section="([^"]+)"[^>]*>([\s\S]*?)<\/tbody>/g)];
+assert.deepEqual(
+	dropGroups.map(([, group]) => group),
+	['legendary', 'unique', 'quest', 'class', 'epic'],
+);
+const { items: drops } = JSON.parse(readFileSync('src/data/drops.json', 'utf8'));
+const { classes: dropClasses } = JSON.parse(readFileSync('src/data/classes.json', 'utf8'));
+const DROP_COUNT = 296;
+assert.equal(drops.length, DROP_COUNT);
+for (const [, group, body] of dropGroups) {
+	const entries = drops.filter(drop => drop.group === group);
+	const [heading, ...rows] = rowsIn(body);
+	assert(visibleText(heading[2]).includes(entries.length + ' items'), group + ' heading count');
+	assert.equal(rows.length, entries.length, group + ' row count');
+	for (const [index, drop] of entries.entries()) {
+		const [, attributes, row] = rows[index];
+		assert(attributes.includes('id="item-' + drop.id + '"'), drop.id + ' anchor');
+		assert.equal(visibleText(entryPart(row, 'span', 'entry-name')), drop.name, drop.id + ' name');
+		assert.equal(visibleText(entryPart(row, 'div', 'effect')), mapText(drop.tooltip), drop.id + ' effect');
+		assert.match(cell(row, 'entry-icon'), /<img\b/, drop.id + ' icon');
+		const note = dropClasses.find(heroClass => heroClass.id === drop.classId)?.name ?? drop.source ?? '';
+		assert.equal(visibleText(row.match(/<small\b[^>]*>([^<]*)<\/small>/)?.[1] ?? ''), note, drop.id + ' source');
+		if (group === 'quest') {
+			assert.equal(visibleText(entryPart(row, 'span', 'type')).toLowerCase(), drop.rarity, drop.id + ' rarity');
+		}
+	}
+}
+assert(dropsTables[0][1].includes('Each player must own Pot of Greed to add their own class'));
+assert(dropsTables[0][1].includes('Random drops from creatures, bosses and chests'));
+console.log('Checked one drops table, all 296 anchors, names, icons, effects and source notes.');

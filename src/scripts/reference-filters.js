@@ -5,7 +5,7 @@ export function enhanceReferenceFilters(form) {
 	const root = form.closest('[data-filtered-reference]');
 	const table = root.querySelector('.reference-table');
 	const radios = [...form.querySelectorAll('input[type="radio"]')];
-	const groups = radioOptions(radios);
+	const groups = groupOptions(form, radios);
 	const sections = readSections(table);
 	const reset = form.querySelector('button[type="reset"]');
 	const announcement = root.querySelector('[data-reference-announcement]');
@@ -75,6 +75,9 @@ function setControls(form, radios, filters) {
 	for (const radio of radios) {
 		radio.checked = radio.value === (filters[radio.name] ?? '');
 	}
+	for (const select of form.querySelectorAll('select')) {
+		select.value = filters[select.name] ?? '';
+	}
 	form.elements.namedItem('q').value = filters.q ?? '';
 }
 
@@ -92,10 +95,13 @@ function hashRow(table) {
 	}
 }
 
-function radioOptions(radios) {
+function groupOptions(form, radios) {
 	const groups = {};
 	for (const { name, value } of radios) {
 		(groups[name] ??= []).push(value);
+	}
+	for (const select of form.querySelectorAll('select')) {
+		groups[select.name] = Array.from(select.options, option => option.value);
 	}
 	return groups;
 }
@@ -108,6 +114,8 @@ function readSections(table) {
 			match: {
 				show: element.dataset.section,
 				type: element.dataset.section,
+				class: element.dataset.class,
+				stat: element.dataset.stats?.split(' '),
 				spec: element.dataset.in?.split(' '),
 				text:
 					element.querySelector('.entry-name').textContent + ' ' + element.querySelector('.effect').innerText,

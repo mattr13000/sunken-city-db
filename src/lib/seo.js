@@ -1,5 +1,6 @@
 // Search titles and descriptions for the public HTML pages. The home also shows its description as the introduction.
 import { listClasses, mapVersion } from './classes.js';
+import { listDrops } from './drops.js';
 import { listGlyphs, listShopItems } from './shop.js';
 
 const mapLabel = 'Sunken City, the Warcraft III custom map';
@@ -23,6 +24,12 @@ export const glyphsSeo = {
 	breadcrumbName: 'Glyphs',
 	title: 'Sunken City Glyphs & Effects – Warcraft 3',
 	description: `Browse all ${glyphCount} glyphs by type and read their in-game effects in ${mapLabel}.`,
+};
+
+export const dropsSeo = {
+	breadcrumbName: 'Drops & rewards',
+	title: 'Sunken City Drops & Rewards ? Warcraft 3',
+	description: `Find the effects and sources of ${listDrops().length} drops and quest rewards in ${mapLabel}.`,
 };
 
 export const masterySeo = {

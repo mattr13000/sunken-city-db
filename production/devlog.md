@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-32 (Drops and rewards page with type, class and stat filters)
+
+- What: List all 296 drops and quest rewards with their effects and sources in one filterable table.
+- Why: Help players find equipment and see how to get it.
+- Next: None.
+
 ## SCDB-31 (Extract legendaries, epic drops and quest rewards from the map)
 
 - What: Extract 296 equipment drops and quest rewards with their icons, stats, effects and sources.
