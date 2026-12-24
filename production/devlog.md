@@ -2,6 +2,12 @@
 
 Newest first. Include the ticket ID and title, What, Why and Next.
 
+## SCDB-34 (Space the shop filter labels)
+
+- What: Leave a gap between the Type and Sort labels and their lists.
+- Why: The labels touched the lists they name.
+- Next: None.
+
 ## SCDB-34 (Shop items in the reference table layout)
 
 - What: Show all shop effects, prices and recipe links in one reference table, with a Type filter and sorting within each section.
